@@ -4,7 +4,7 @@
 
 Deploying is optional. Everything else in this project works on your machine.
 
-You can deploy from your machine with `pnpm vcr:dev`, or from GitHub Actions. Both start with sign-in off. To turn it on, see [Authentication](./AUTHENTICATION.md#quick-start).
+There are two ways: deploy from your machine with `pnpm vcr:dev`, or let GitHub Actions deploy whatever gets merged into `main`. Both start with sign-in off. To turn it on, see [Authentication](./AUTHENTICATION.md#quick-start).
 
 > Back to the [README](../README.md).
 
@@ -49,13 +49,12 @@ Good to know:
 - `backend/.env` needs working Vonage credentials and a `SESSION_KEY_SECRET`. It must **not** contain `VCR_PORT`; VCR sets that itself.
 - `frontend/.env` is included in the build too. Clear anything there you don't want deployed, and leave `API_URL` empty.
 - If your pnpm version isn't exactly 12.11.2, the build installs that version globally on your machine.
-- `vcr-gha.yml` is only used by CI. Don't deploy with it yourself.
 
 **Remove your instance:** `pnpm vcr:dev rm`. This only works for the default names (`vonage-video-react-app` / `vera-dev`). If you changed them, run `vcr instance rm --project-name <yours> --instance-name <yours>`.
 
 ## Deploy from GitHub Actions
 
-This uses the same build as `pnpm vcr:dev`. The values come from GitHub secrets and are written into the build's `.env` file, the same way `pnpm vcr:dev` writes your `backend/.env`.
+One workflow deploys every push to `main`, so whatever gets merged goes live. It uses the same build as `pnpm vcr:dev`. The values come from GitHub secrets and are written into the build's `.env` file, the same way `pnpm vcr:dev` writes your `backend/.env`.
 
 1. **Add these repository secrets** (Settings › Secrets and variables › Actions):
 

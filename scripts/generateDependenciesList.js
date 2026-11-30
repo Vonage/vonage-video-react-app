@@ -12,12 +12,12 @@ const generateDependenciesList = async () => {
   const devDependenciesMarkdownList = await createMarkdownList(devDependencies);
 
   const dependenciesSection = `# Dependencies
-${dependenciesMarkdownList.sort().join('\n')}
+${dependenciesMarkdownList.toSorted((first, second) => first.localeCompare(second)).join('\n')}
 `;
 
   const devDependenciesSection = `
 # Development Dependencies
-${devDependenciesMarkdownList.sort().join('\n')}
+${devDependenciesMarkdownList.toSorted((first, second) => first.localeCompare(second)).join('\n')}
 `;
 
   const markdownContent = dependenciesSection + devDependenciesSection;

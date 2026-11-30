@@ -98,8 +98,6 @@ OT_API_SECRET='your-api-secret'
 | CI (`run-tests.yml`) and backend unit tests | `*` |
 | Your own deployment ([Deploy to VCR](./DEPLOY_VCR.md)) | `*` from `backend/.env.example`, or the `https` origins your app is served from |
 
-The Vonage team's shared instances are listed in [Vonage CI](./VONAGE_CI.md#allowed-web-origins-on-the-teams-instances).
-
 Include the origin the app is served from when it differs from the backend's, and every site that embeds `<vera-room>`. Native mobile apps don't send an `Origin` header and aren't affected. With auth on, requests from an origin outside this list are also rejected with `403`.
 
 #### Live Captions Translation (optional, private beta)

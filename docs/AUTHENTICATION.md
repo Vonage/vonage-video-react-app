@@ -182,7 +182,6 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 
 - **`pnpm vcr:dev`** (personal instances) always deploys with auth off, since a personal instance has no registered redirect URI or cookie secret.
 - **Your own GitHub Actions deploy:** see [Quick start › With a real provider](#with-a-real-provider) and [Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md#deploy-from-github-actions).
-- **The Vonage team's instances** (`vcr-gha.yml`, per-PR instances): see [Vonage CI](./VONAGE_CI.md#sign-in-on-the-teams-instances).
 
 ## 5. Troubleshooting
 
