@@ -1,12 +1,46 @@
 # Configuration
 
-This document covers the environment variables, feature flags, theming, and Storybook usage for the Vonage Video API Reference App.
+This document covers the environment variables, feature flags and theming for the Vonage Video API Reference App.
+
+For initial setup instructions (creating `.env` files, obtaining credentials), see [Getting Started](./GETTING_STARTED.md).
+
+## Common changes
+
+Don't change code in `frontend/src` to turn a feature on or off. Change `app-config.json` (for everyone) or `frontend/.env` (only for you).
+
+| I want to… | Do this |
+|---|---|
+| Turn a feature on or off for everyone (chat, captions, recording, screen share, emojis, …) | Edit [`app-config.json`](../app-config.json), run `pnpm sync:env`, restart `pnpm dev`. See [Frontend](#frontend-app-configjson--envsh). |
+| Try a setting only on my machine | `cp frontend/.env.example frontend/.env` (not committed) and uncomment only what you need. Values there win over `env.sh`. |
+| Change the languages offered | Set `localizationSettings.supportedLanguages` in `app-config.json`, then `pnpm sync:env`. See [Internationalisation](#internationalisation). |
+| Change colours and fonts | Edit `theme.json`, run `pnpm sync:theme-tokens`, restart `pnpm dev`. See [UI Customization](#ui-customization). |
+| Change credentials, allowed origins or sign-in | Edit `backend/.env` and restart the backend. See [Backend](#backend-backendenv). |
+| Check my `app-config.json` and `theme.json` | `pnpm validate:config` checks them against the schemas in `specs/`, which the iOS and Android apps share. |
+
+```bash
+# 1. edit app-config.json
+pnpm sync:env
+git diff env.sh     # 2. should show only what you changed
+# 3. restart pnpm dev
+```
+
+Never edit `env.sh` by hand; the next sync overwrites it.
+
+### My change does nothing
+
+1. Did you run `pnpm sync:env` after editing `app-config.json`?
+2. Did you restart `pnpm dev` (or rebuild, for `pnpm start`)? Values are read once, when it starts.
+3. Does `frontend/.env` set the same name? It wins.
+4. Is it a mobile-only key? See [Things to know about the mapping](#things-to-know-about-the-mapping).
+5. Layout or "camera/mic on when joining"? Those apply when you join, so leave and rejoin the room.
+6. Theme? That needs `pnpm sync:theme-tokens`, not `sync:env`.
+7. Deployed app? It uses the files as they were when it was built.
+
+Unit tests ignore all of this and use the defaults in `frontend/src/env.ts`.
 
 ## Environment Configuration
 
-The app has two parts — a **backend** server and a **frontend** UI. The backend is configured through `backend/.env`. Frontend settings are defined in [`app-config.json`](../app-config.json) and compiled into [`env.sh`](../env.sh) via `yarn sync:env`. Project defaults that are not in `app-config.json` (web-only frontend values and backend auth settings) live in the hand-maintained [`env.defaults.sh`](../env.defaults.sh), which `env.sh` sources.
-
-For initial setup instructions (creating `.env` files, obtaining credentials), see [Getting Started](./GETTING_STARTED.md).
+The app has two parts — a **backend** server and a **frontend** UI. The backend is configured through `backend/.env`. Frontend settings are defined in [`app-config.json`](../app-config.json) and compiled into [`env.sh`](../env.sh) via `pnpm sync:env`. Project defaults that are not in `app-config.json` (web-only frontend values and backend auth settings) live in the hand-maintained [`env.defaults.sh`](../env.defaults.sh), which `env.sh` sources. It holds public defaults only, never secrets.
 
 ---
 
@@ -62,8 +96,9 @@ OT_API_SECRET='your-api-secret'
 |---|---|
 | Local (`backend/.env.example`) | `*` |
 | CI (`run-tests.yml`) and backend unit tests | `*` |
-| VCR main deploy (`vcr-gha.yml`) | `https://<APP_HOST>`, filled by the deploy workflow |
-| VCR per-PR deploy | The PR instance URL, set by the workflow |
+| Your own deployment ([Deploy to VCR](./DEPLOY_VCR.md)) | `*` from `backend/.env.example`, or the `https` origins your app is served from |
+
+The Vonage team's shared instances are listed in [Vonage CI](./VONAGE_CI.md#allowed-web-origins-on-the-teams-instances).
 
 Include the origin the app is served from when it differs from the backend's, and every site that embeds `<vera-room>`. Native mobile apps don't send an `Origin` header and aren't affected. With auth on, requests from an origin outside this list are also rejected with `403`.
 
@@ -114,10 +149,18 @@ To change a setting:
 2. Regenerate `env.sh`:
 
    ```bash
-   yarn sync:env
+   pnpm sync:env
    ```
 
 3. Restart the app or trigger a new build.
+
+How a setting gets to the app:
+
+1. You edit **`app-config.json`**. It has the same shape as the Android and iOS apps.
+2. **`pnpm sync:env`** writes **`env.sh`** from it. `env.sh` also loads **`env.defaults.sh`**.
+3. The frontend reads those values **when it starts**, plus anything in `frontend/.env` (which wins).
+4. Only names listed in `appEnvKeys` in `frontend/vite.config.ts` reach the browser.
+5. `frontend/src/env.ts` checks the values and fills in defaults. Components use `env.ALLOW_CHAT` and so on.
 
 `app-config.json` uses grouped, nested keys instead of flat variable names. For example:
 
@@ -135,13 +178,30 @@ To change a setting:
 
 The generator maps each key that has an `x-envVar` in [`specs/app-config.schema.json`](../specs/app-config.schema.json) to that `env.sh` variable, joins lists with `|`, and serializes types into shell format. An optional key missing from `app-config.json` is left out of `env.sh`, so the app uses its default. The tables below use the `env.sh` variable names.
 
-> **Note:** Changes are applied at build time. After `yarn sync:env`, restart `yarn dev` locally or create a new build/deployment for them to take effect.
+> **Note:** Changes are applied at build time. After `pnpm sync:env`, restart `pnpm dev` locally or create a new build/deployment for them to take effect.
+
+| `app-config.json` | Name in `env.sh` |
+|---|---|
+| `appSettings.enableReportIssue` / `showVideoStats` | `ENABLE_REPORT_ISSUE` / `SHOW_VIDEO_STATS` |
+| `localizationSettings.fallbackLanguage` / `supportedLanguages` | `I18N_FALLBACK_LANGUAGE` / `I18N_SUPPORTED_LANGUAGES` |
+| `videoSettings.allowBackgroundEffects` / `allowCameraControl` / `allowVideoOnJoin` / `defaultResolution` | `ALLOW_BACKGROUND_EFFECTS` / `ALLOW_CAMERA_CONTROL` / `ALLOW_VIDEO_ON_JOIN` / `DEFAULT_RESOLUTION` |
+| `audioSettings.allowAdvancedNoiseSuppression` / `allowAudioOnJoin` / `allowMicrophoneControl` | `ALLOW_ADVANCED_NOISE_SUPPRESSION` / `ALLOW_AUDIO_ON_JOIN` / `ALLOW_MICROPHONE_CONTROL` |
+| `waitingRoomSettings.allowDeviceSelection` / `allowSettings` / `bypassWaitingRoom` | `WAITING_ROOM_ALLOW_DEVICE_SELECTION` / `WAITING_ROOM_ALLOW_ADVANCED_SETTINGS` / `BYPASS_WAITING_ROOM` |
+| `meetingRoomSettings.allowArchiving` / `allowCaptions` / `allowChat` / `allowEmojis` / `allowScreenShare` / `showParticipantList` | `ALLOW_ARCHIVING` / `ALLOW_CAPTIONS` / `ALLOW_CHAT` / `ALLOW_EMOJIS` / `ALLOW_SCREEN_SHARE` / `SHOW_PARTICIPANT_LIST` |
+| `meetingRoomSettings.allowDeviceSelection` | `MEETING_ROOM_ALLOW_DEVICE_SELECTION` |
+| `meetingRoomSettings.allowSettings` | `MEETING_ROOM_ALLOW_ADVANCED_SETTINGS` |
+| `meetingRoomSettings.allowPostCallTranscription` (the Transcribe button) | `ALLOW_POST_CALL_TRANSCRIPTION` |
+| `meetingRoomSettings.allowPictureInPicture` (Mini Mode) | `ALLOW_MINI_MODE` |
+| `meetingRoomSettings.defaultLayoutMode` = `activeSpeaker` or `grid` | `DEFAULT_LAYOUT_MODE` = `active-speaker` or `grid` |
 
 #### Things to know about the mapping
 
 - **Layout mode value.** The shared schema uses `activeSpeaker` for `meetingRoomSettings.defaultLayoutMode`; the generator translates it to the web app's `active-speaker` in `env.sh`. Set `activeSpeaker` or `grid` in `app-config.json`.
+- **Mobile-only keys.** These keys are only used by the mobile apps and do nothing on web: `audioSettings.allowAudioDiagnostics`, `meetingRoomSettings.allowFeedback`, `baseApiUrl`, `connectionSettings.*`.
 - **Web-only settings.** A few frontend variables are not part of the shared cross-platform schema (the schema only allows boolean feature toggles as extra keys), so they do not live in `app-config.json`. They live in the hand-maintained [`env.defaults.sh`](../env.defaults.sh), which `env.sh` sources: `PUBLISHER_MAX_RESOLUTION`, `NOTIFICATION_DURATION_MS`, `MIN_CUSTOM_VIDEO_BITRATE_BPS`, `MAX_CUSTOM_VIDEO_BITRATE_BPS`, and `SUPPORTED_FRAME_RATES`. Override any of them for your machine in [`frontend/.env`](../frontend/.env.example).
-- **Network settings.** `API_URL`, `TUNNEL_DOMAIN`, and `VONAGE_VIDEO_HOST` are **not** generated from `app-config.json` by `yarn sync:env`. They are runtime/environment values, so set them via [`frontend/.env`](../frontend/.env.example) (which layers over `env.sh`) or by exporting them in your shell before running the app. See the [Network](#network) table below.
+- **Auth defaults.** The auth settings in `env.defaults.sh` (`AUTH_SESSION_COOKIE_NAME`, `OIDC_SCOPES`, …) reach tests and cloud builds, but not `pnpm dev`. With auth on, uncomment them in `backend/.env` (see [Authentication › Quick start](./AUTHENTICATION.md#quick-start)).
+- **Network settings.** `API_URL`, `TUNNEL_DOMAIN`, and `VONAGE_VIDEO_HOST` are **not** generated from `app-config.json` by `pnpm sync:env`. They are runtime/environment values, so set them via [`frontend/.env`](../frontend/.env.example) (which layers over `env.sh`) or by exporting them in your shell before running the app. See the [Network](#network) table below. `VONAGE_VIDEO_HOST` is only needed for a non-default Video API host.
+- **Log out button.** Set `AUTH_ENABLED=true` in `frontend/.env` to show it. The backend's own `AUTH_ENABLED` in `backend/.env` doesn't reach the frontend.
 
 #### Value types
 
@@ -169,7 +229,7 @@ These are runtime/environment values and are **not** generated from `app-config.
 
 | Variable | Type | Default | Accepted values | Description |
 |----------|------|---------|-----------------|-------------|
-| `I18N_FALLBACK_LANGUAGE` | `string` | `en` | `en` \| `en-US` \| `es` \| `es-MX` \| `it` | Language used when the user's locale is not supported |
+| `I18N_FALLBACK_LANGUAGE` | `string` | `en` | `en` \| `en-US` \| `es` \| `es-MX` \| `it` \| `de` \| `ja` \| `fr` | Language used when the user's locale is not supported |
 | `I18N_SUPPORTED_LANGUAGES` | `string-list` | `en` | Pipe-separated list, for example `en\|es\|it` | Languages offered in the UI |
 
 ---
@@ -226,6 +286,7 @@ These are runtime/environment values and are **not** generated from `app-config.
 | Variable | Type | Default | Accepted values | Description |
 |----------|------|---------|-----------------|-------------|
 | `ALLOW_ARCHIVING` | `boolean` | `true` | `true` \| `false` | Enable meeting recording |
+| `ALLOW_POST_CALL_TRANSCRIPTION` | `boolean` | `true` | `true` \| `false` | Show the Transcribe button |
 | `ARCHIVES_REFRESH_INTERVAL_MS` | `number` | `5000` | Positive integer, in milliseconds | Interval for refreshing archived meeting recordings |
 
 ---
@@ -265,7 +326,9 @@ The app theme is configured through the root `theme.json` file.
 2. Sync theme artifacts:
 
 ```bash
-yarn sync:theme-tokens
+pnpm sync:theme-tokens
 ```
 
 This command always regenerates `theme.example.json`, syncs `libs/ui/src/theme/helpers/designTokens/designTokens.json` from root `theme.json` when present, creates root `theme.json` from defaults when missing, rebuilds the Tailwind plugin, and formats the generated plugin file.
+
+Edit both the light and the dark parts of `theme.json`. Commit `theme.json` together with the files the command updates (`theme.example.json`, `designTokens.json` and `libs/ui/src/theme/helpers/tailwind/veraUI.cjs`), and restart `pnpm dev`. Screenshot tests change too; see [Testing › Screenshot tests](./TESTING.md#screenshot-tests).

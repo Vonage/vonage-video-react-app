@@ -1,0 +1,140 @@
+# Deploy to Vonage Cloud Runtime
+
+[Vonage Cloud Runtime](https://developer.vonage.com/en/vonage-cloud-runtime/overview) (VCR) runs the whole app on one HTTPS link: the backend serves the built frontend. That is the easiest way to share the app, to test on a phone (the camera needs HTTPS), or to give the mobile apps a backend.
+
+Deploying is optional. Everything else in this project works on your machine.
+
+You can deploy from your machine with `pnpm vcr:dev`, or from GitHub Actions. Both start with sign-in off. To turn it on, see [Authentication](./AUTHENTICATION.md#quick-start).
+
+> Back to the [README](../README.md).
+
+## Before you start
+
+1. **Install the VCR CLI.** Follow the [installation instructions](https://developer.vonage.com/en/vonage-cloud-runtime/getting-started/working-locally#cli-installation).
+2. **Configure it** with your Vonage API key and secret, and pick a region:
+
+   ```bash
+   vcr configure
+   ```
+
+3. **Make a separate Vonage application for VCR**, then generate its keys:
+
+   ```bash
+   vcr app generate-keys --app-id <vcr-app-id> --region <region>
+   ```
+
+   > ⚠️ Don't use the application from your `backend/.env` here. This command replaces that application's private key, and your local setup stops working.
+
+## Deploy from your machine
+
+1. **Create your config file** (it is not committed):
+
+   ```bash
+   cp vcr.yml.example vcr-dev.yml
+   ```
+
+   In `vcr-dev.yml`, replace `${DEV_VCR_APP_ID}` in `application-id` with your VCR application ID. Give `project.name` and `instance.name` your own names, so you don't overwrite someone else's instance.
+
+2. **Deploy:**
+
+   ```bash
+   pnpm vcr:dev
+   ```
+
+   This builds the app, writes the backend settings into the build (first `env.defaults.sh`, then your `backend/.env`), and uploads it. The link is printed at the end.
+
+Good to know:
+
+- **Sign-in is always off** on an instance deployed this way, whatever `backend/.env` says.
+- `backend/.env` needs working Vonage credentials and a `SESSION_KEY_SECRET`. It must **not** contain `VCR_PORT`; VCR sets that itself.
+- `frontend/.env` is included in the build too. Clear anything there you don't want deployed, and leave `API_URL` empty.
+- If your pnpm version isn't exactly 12.11.2, the build installs that version globally on your machine.
+- `vcr-gha.yml` is only used by CI. Don't deploy with it yourself.
+
+**Remove your instance:** `pnpm vcr:dev rm`. This only works for the default names (`vonage-video-react-app` / `vera-dev`). If you changed them, run `vcr instance rm --project-name <yours> --instance-name <yours>`.
+
+## Deploy from GitHub Actions
+
+This uses the same build as `pnpm vcr:dev`. The values come from GitHub secrets and are written into the build's `.env` file, the same way `pnpm vcr:dev` writes your `backend/.env`.
+
+1. **Add these repository secrets** (Settings › Secrets and variables › Actions):
+
+   | Secret | Value |
+   |---|---|
+   | `VONAGE_APP_ID` | The Vonage application the app uses for video, like the one in your `backend/.env` |
+   | `VONAGE_PRIVATE_KEY` | That application's private key, the whole file |
+   | `SESSION_KEY_SECRET` | A new `pnpm generate:secret` value |
+   | `VCR_APP_ID` | The separate VCR application from [Before you start](#before-you-start) |
+   | `VCR_API_KEY` | Your Vonage API key |
+   | `VCR_API_SECRET` | Your Vonage API secret |
+
+2. **Add `.github/workflows/deploy-vcr.yml`:**
+
+   ```yaml
+   name: Deploy to VCR
+   on:
+     push:
+       branches: [main]
+     workflow_dispatch:
+   permissions:
+     contents: read
+   jobs:
+     deploy:
+       runs-on: ubuntu-22.04
+       steps:
+         - uses: actions/checkout@v5
+         - uses: pnpm/action-setup@v6
+           with:
+             version: 12.11.2
+         - uses: actions/setup-node@v5
+           with:
+             node-version-file: .nvmrc
+             cache: pnpm
+         - name: Install the VCR CLI
+           run: |
+             curl -fsSL https://raw.githubusercontent.com/Vonage/cloud-runtime-cli/main/script/install.sh -o install.sh
+             sudo bash install.sh
+         - name: Write the backend settings and the VCR config
+           env:
+             VONAGE_APP_ID: ${{ secrets.VONAGE_APP_ID }}
+             VONAGE_PRIVATE_KEY: ${{ secrets.VONAGE_PRIVATE_KEY }}
+             SESSION_KEY_SECRET: ${{ secrets.SESSION_KEY_SECRET }}
+             VCR_APP_ID: ${{ secrets.VCR_APP_ID }}
+           run: |
+             cp backend/.env.example backend/.env
+             printf "VONAGE_APP_ID='%s'\nVONAGE_PRIVATE_KEY='%s'\nSESSION_KEY_SECRET='%s'\n" \
+               "$VONAGE_APP_ID" "$VONAGE_PRIVATE_KEY" "$SESSION_KEY_SECRET" >> backend/.env
+             sed -e "s/\${DEV_VCR_APP_ID}/$VCR_APP_ID/" -e "s/name: vera-dev/name: vera/" \
+               vcr.yml.example > vcr-dev.yml
+         - name: Build
+           run: bash vcrBuild.dev.sh
+         - name: Deploy
+           working-directory: backend/dist
+           run: |
+             vcr deploy --filename vcr-dev.yml \
+               --api-key "${{ secrets.VCR_API_KEY }}" \
+               --api-secret "${{ secrets.VCR_API_SECRET }}" \
+               --region aws.euw1 \
+               --graphql-endpoint https://graphql.euw1.runtime.vonage.cloud/v1/graphql \
+               --timeout 15m
+   ```
+
+3. **Push to `main`**, or run the workflow from the Actions tab. The link is printed in the log of the Deploy step.
+
+Good to know:
+
+- The workflow deploys to project `vonage-video-react-app`, instance `vera`, in region `aws.euw1`. To change them, edit the `sed` line and the `--region` and `--graphql-endpoint` values.
+- The other backend values (sign-in off, `CORS_ALLOWED_ORIGINS='*'`, the sign-in defaults) come from `backend/.env.example` and `env.defaults.sh`. To change one, add it to the `printf` line, with its value in a GitHub secret if it is sensitive.
+
+## Use it from the mobile apps
+
+Use the instance link without a slash at the end: Android `BASE_API_URL` in `local.properties`, iOS in its config.
+
+## Problems
+
+| You see | Fix |
+|---|---|
+| `./backend/.env file not found` or `./vcr-dev.yml not found` | Do the steps in [Deploy from your machine](#deploy-from-your-machine). |
+| The app opens but rooms fail | Check the instance logs for `Missing config values for Vonage`: the backend settings are missing credentials. |
+| Local setup broke right after VCR setup | You ran `generate-keys` on your local application. Make a new key for it, update `backend/.env`, and use a separate application for VCR. |
+| Build fails with `--frozen-lockfile` | `pnpm-lock.yaml` is out of date. Run `pnpm install` and commit it. |

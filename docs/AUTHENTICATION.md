@@ -1,5 +1,30 @@
 # Authentication
 
+## Quick start
+
+Sign-in is off by default. Turn it on when your app needs to know who is joining.
+
+### On your machine
+
+`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a minimal dev-only login server that approves every login without a form. [`backend/.env.example`](../backend/.env.example) is already set up for it.
+
+1. In `backend/.env`, set `AUTH_ENABLED='true'`.
+2. Set `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET`, each to a new `pnpm generate:secret` value. With sign-in on, the server refuses to start without `SESSION_KEY_SECRET`.
+3. Remove the `#` from every line in the "Project-level auth settings" block at the bottom of `backend/.env`. `pnpm dev` doesn't load `env.defaults.sh`, so without them the server stops with a `ZodError` naming the missing settings.
+4. Copy `frontend/.env.example` to `frontend/.env`. It already sets the same `OIDC_WEB_REDIRECT_URI` as `backend/.env`, so the dev server sends you back to itself after signing in. Add `AUTH_ENABLED=true` to it to show the Log out button.
+5. Run `pnpm dev`. Opening the app sends you through local-oidc and back.
+
+### With a real provider
+
+1. Register the app with your OIDC provider, such as Okta or Keycloak. Register two URIs on it: the sign-in redirect `https://<your-domain>/api/auth/callback/okta` and the sign-out redirect `https://<your-domain>/`.
+2. Set `AUTH_ENABLED='true'` and the provider values from [3.1 Per environment](#31-per-environment) where your backend reads its settings. Every endpoint URL is in the provider's discovery document.
+3. Set `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET` to new secrets for that environment.
+4. List the origin your app is served from in `CORS_ALLOWED_ORIGINS`. With an `https` redirect URI the server refuses to start with `*`.
+
+[Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md) covers where those settings go for a deployed app. `pnpm vcr:dev` always deploys with sign-in off. With the GitHub Actions deploy, add the values to the step that writes `backend/.env`, with the secrets in GitHub secrets.
+
+The rest of this page explains how sign-in works and lists every setting.
+
 ## 1. Introduction
 
 The backend can require a signed-in user on every route, validated through any OIDC provider that supports token introspection (RFC 7662), such as Okta or Keycloak. It's opt-in: with `AUTH_ENABLED` unset or not `true`, the app behaves exactly as before and `authMiddleware` is a no-op.
@@ -50,7 +75,7 @@ When a user isn't authenticated:
 - **Provider failures** never redirect, so an outage can't cause a sign-in loop. A failed or malformed introspection, and a refresh that fails for any reason other than a rejected refresh token (`invalid_grant`), are a `502`, never a `401`: the frontend sends every `401` to sign-in.
 - **Rejected refresh token** (`invalid_grant`): if the access token is still live, the request goes through (a parallel request already rotated it); if it has expired, the cookies are cleared and the user signs in again. Parallel requests after expiry therefore rely on the provider's refresh token rotation grace period (Okta has one; `apps/local-oidc` keeps a used refresh token valid for 30 seconds); without one, they cost a silent sign-in round trip.
 
-Requests carrying an `Origin` header outside `CORS_ALLOWED_ORIGINS` are rejected with `403` on both the cookie and Bearer paths, so other sites can't use a signed-in user's cookie. It's a `403`, not a `401`, because signing in again can't fix it, so the frontend doesn't redirect to sign-in. Per-PR hosts need this because other VCR customers' apps also live under `vonage.cloud`, which browsers treat as the same site. Requests without an `Origin` header (native apps, same-origin navigation) are allowed. See [Configuration](./CONFIGURATION.md#allowed-web-origins-cors).
+Requests carrying an `Origin` header outside `CORS_ALLOWED_ORIGINS` are rejected with `403` on both the cookie and Bearer paths, so other sites can't use a signed-in user's cookie. It's a `403`, not a `401`, because signing in again can't fix it, so the frontend doesn't redirect to sign-in. Apps deployed to VCR need this because other VCR customers' apps also live under `vonage.cloud`, which browsers treat as the same site. Requests without an `Origin` header (native apps, same-origin navigation) are allowed. See [Configuration](./CONFIGURATION.md#allowed-web-origins-cors).
 
 These paths skip the middleware, because their callers can't carry a user token:
 
@@ -117,7 +142,7 @@ Set in `backend/.env` locally, or in the deployment config. Never in `env.sh`.
 | `OIDC_INTROSPECTION_ENDPOINT` | `introspection_endpoint` | `https://your-org.okta.com/oauth2/v1/introspect` | Token validation on every request |
 | `OIDC_REVOCATION_ENDPOINT` | `revocation_endpoint` | `https://your-org.okta.com/oauth2/v1/revoke` | Token revocation at logout |
 | `OIDC_END_SESSION_ENDPOINT` | `end_session_endpoint` | `https://your-org.okta.com/oauth2/v1/logout` | Ends the provider's login session at logout |
-| `AUTH_COOKIE_SECRET` | | output of `yarn generate:secret` | **Secret.** 32 random bytes, base64, that encrypt the cookies. One per environment, never committed. Changing it signs every user out |
+| `AUTH_COOKIE_SECRET` | | output of `pnpm generate:secret` | **Secret.** 32 random bytes, base64, that encrypt the cookies. One per environment, never committed. Changing it signs every user out |
 
 ### 3.2 Project defaults
 
@@ -139,12 +164,10 @@ Set in [`env.defaults.sh`](../env.defaults.sh), which the generated `env.sh` sou
 
 ### 4.1 Local development
 
-`yarn dev` also starts `apps/local-oidc` on `localhost:3346`, a minimal dev-only provider that approves every login without a form. [`backend/.env.example`](../backend/.env.example) is pre-filled for it.
+The steps are in [Quick start › On your machine](#on-your-machine). Details:
 
-1. Copy `backend/.env.example` to `backend/.env`.
-2. Set `AUTH_ENABLED='true'` and fill `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET` with `yarn generate:secret`, one secret each. With sign-in on, the server refuses to start without `SESSION_KEY_SECRET`, because sessionKeys would otherwise be signed with the public `VONAGE_APP_ID`.
-3. Set the same `OIDC_WEB_REDIRECT_URI` in `frontend/.env` ([`frontend/.env.example`](../frontend/.env.example)). The Vite dev server proxies that path, `/auth/signin` and `/auth/signout` to the backend, so you land back on the dev server after signing in.
-4. Run `yarn dev`. Opening the app sends you through local-oidc and back.
+- With sign-in on, the server refuses to start without `SESSION_KEY_SECRET`, because sessionKeys would otherwise be signed with the public `VONAGE_APP_ID`.
+- The Vite dev server proxies the path of `OIDC_WEB_REDIRECT_URI`, `/auth/signin` and `/auth/signout` to the backend, so you land back on the dev server after signing in.
 
 To use a real provider instead, replace the `OIDC_*` values with its endpoints and register `http://localhost:5173/api/auth/callback/okta` and `http://localhost:5173/` with it.
 
@@ -153,24 +176,23 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 ### 4.2 Tests
 
 - **Backend unit tests** use their own fixed test secret and mocked provider calls.
-- **Auth E2E:** `yarn test:integration auth` runs the built app with auth on against local-oidc. It covers sign-in, Bearer access, cookie flags, refresh, tampered cookies and logout, and runs as its own CI job. The values come from the environment: in CI, the `auth-e2e` job in `run-tests.yml` sets them, with `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET` from the GitHub secrets of the same names; locally, export the same values or put them in `integration-tests/auth/backend.env` (gitignored), with an `AUTH_COOKIE_SECRET` and a `SESSION_KEY_SECRET` from `yarn generate:secret`.
+- **Auth E2E:** `pnpm test:integration auth` runs the built app with auth on against local-oidc. It covers sign-in, Bearer access, cookie flags, refresh, tampered cookies and logout, and runs as its own CI job. The values come from the environment: in CI, the `auth-e2e` job in `run-tests.yml` sets them, with `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET` from the GitHub secrets of the same names; locally, export the same values or put them in `integration-tests/auth/backend.env` (gitignored), with an `AUTH_COOKIE_SECRET` and a `SESSION_KEY_SECRET` from `pnpm generate:secret`.
 
 ### 4.3 VCR deployment
 
-[`vcr-gha.yml`](../vcr-gha.yml) sets the values inline, including the project defaults, since VCR doesn't run `env.sh`. The deploy workflow fills `<DOMAIN>` (VCR's `domains` value) from the `DOMAIN` secret, and `<APP_HOST>` in the redirect URIs with the first hostname in that secret; it fails before deploying if there isn't one. `AUTH_COOKIE_SECRET` must exist as a VCR secret (`vcr secret create`), like `SESSION_KEY_SECRET`; a GitHub secret isn't visible to the instance. To turn auth on, set `AUTH_ENABLED` to `'true'` in `vcr-gha.yml` and register the main host's redirect URIs with the provider.
-
-- **Per-PR instances** (`vcr:deploy` comment, or running the workflow manually) use the same values, except that `OIDC_WEB_REDIRECT_URI` points at the PR instance: `https://neru-<VCR API key>-vonage-video-react-app-vera-pr-<number>.euw1.runtime.vonage.cloud/api/auth/callback/okta`. Register that pattern in Okta as a wildcard sign-in redirect URI (`…-vera-pr-*.euw1.runtime.vonage.cloud/api/auth/callback/okta`). Okta doesn't allow wildcard sign-out URIs, so logout from a PR instance returns to the main host. Per-PR instances always run with `AUTH_ENABLED=true`, and the run fails if the deployed URL doesn't match the redirect URI it built.
-- **`yarn vcr:dev`** (personal instances) always deploys with auth off, since a personal instance has no registered redirect URI or cookie secret.
+- **`pnpm vcr:dev`** (personal instances) always deploys with auth off, since a personal instance has no registered redirect URI or cookie secret.
+- **Your own GitHub Actions deploy:** see [Quick start › With a real provider](#with-a-real-provider) and [Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md#deploy-from-github-actions).
+- **The Vonage team's instances** (`vcr-gha.yml`, per-PR instances): see [Vonage CI](./VONAGE_CI.md#sign-in-on-the-teams-instances).
 
 ## 5. Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | Server exits at startup with a config error | A required value is missing or invalid while `AUTH_ENABLED='true'` | Set the variable named in the error |
-| `authCookieSecret` startup error | `AUTH_COOKIE_SECRET` isn't 32 bytes, base64 | Regenerate it with `yarn generate:secret` |
-| `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | `SESSION_KEY_SECRET` is empty while sign-in is on | Set it to a secret from `yarn generate:secret` |
-| VCR: `environment secret references not found` | The `AUTH_COOKIE_SECRET` VCR secret doesn't exist | `vcr secret create --name AUTH_COOKIE_SECRET --value "$(yarn -s generate:secret)"` |
-| Provider shows `redirect_uri` mismatch | The redirect URI isn't registered with the provider | Register it (at Vonage: ask the IAM team) |
+| `authCookieSecret` startup error | `AUTH_COOKIE_SECRET` isn't 32 bytes, base64 | Regenerate it with `pnpm generate:secret` |
+| `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | `SESSION_KEY_SECRET` is empty while sign-in is on | Set it to a secret from `pnpm generate:secret` |
+| `ZodError` about `authSessionCookieName`, `oidcScopes`, … with `pnpm dev` | The "Project-level auth settings" block in `backend/.env` is still commented out | Remove the `#` from every line in that block |
+| Provider shows `redirect_uri` mismatch | The redirect URI isn't registered with the provider | Register it with the provider |
 | `invalid_client` | Wrong `OIDC_CLIENT_ID` | Confirm the client ID with your provider admin |
 | `access_denied: User is not assigned` | Your account isn't assigned to the app | Ask your provider admin to assign it |
 | Log out signs you straight back in | The provider session wasn't ended | Check `OIDC_END_SESSION_ENDPOINT` and the registered sign-out URI |

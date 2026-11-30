@@ -8,13 +8,15 @@ The Vonage Video API Reference App for React uses an [Nx](https://nx.dev/) monor
 
 ## Nx Workspace Overview
 
-The repository is structured as an Nx workspace with three deployable projects and four shared libraries. Nx manages build orchestration, dependency graphing, and caching across all packages.
+The repository is structured as an Nx workspace with two applications (frontend and backend), an integration test suite, a development-only login server and four shared libraries. Nx manages build orchestration, dependency graphing, and caching across all packages.
 
 ```
 /
-├── frontend/          # React web application
-├── backend/           # Node.js/Express API server
-├── integration-test/  # Playwright test suite
+├── frontend/           # React web application
+├── backend/            # Node.js/Express API server
+├── integration-tests/  # Playwright test suite
+├── apps/
+│   └── local-oidc/     # Login server for local development only
 └── libs/
     ├── ui/            # Reusable visual React components
     ├── core/          # Non-visual React logic and hooks
@@ -28,7 +30,8 @@ The repository is structured as an Nx workspace with three deployable projects a
 |---------|-------------|
 | `frontend` | React-based video conferencing web application — the main user-facing app providing the meeting room UI, waiting room, and all participant-facing features. |
 | `backend` | Node.js/Express server providing REST API endpoints for video session creation, token generation, archiving, and other server-side Vonage Video API operations. |
-| `integration-test` | Playwright-based integration and screenshot test suite that validates end-to-end user flows and visual consistency across browsers. |
+| `integration-tests` | Playwright-based integration and screenshot test suite that validates end-to-end user flows and visual consistency across browsers. |
+| `apps/local-oidc` | Minimal OIDC provider for local development only. `pnpm dev` starts it on port 3346, and it approves every login without a form. See [Authentication](./AUTHENTICATION.md#quick-start). |
 
 ## Libraries
 
@@ -62,8 +65,13 @@ The following rules determine where code belongs within the workspace:
 
 Client-side failures are reported through `frontend/src/logger/FrontendLogger.ts`. `publish`, `signal`, and the `forceMuteStream` moderation call use `async`/`await` with user-visible failure states.
 
+### SDK 2.35 Promises Migration
+
+The app is pinned to `@vonage/client-sdk-video@2.36.0`. `publish` and `signal` use `async`/`await`, reporting failures through a central frontend logger and showing the user a visible error message. `subscribe` and `initPublisher` deliberately keep their callback-based call shape. For `subscribe`, `.promise()` only resolves after `streamCreated` (or an error) has already fired (confirmed in the SDK's bundled source, `opentok.js:68371`); for `initPublisher`, it only resolves after the access-granted/denied outcome has already fired (`opentok.js:65337-65349`). Either way, listeners attached after that resolution could miss events that already happened, which is why both keep the synchronous callback form instead. The `forceMuteStream` moderation call had the same silent-failure gap and is fixed the same way.
+
 ## Related Documentation
 
 - [Getting Started](./GETTING_STARTED.md) — environment setup and local development
 - [Configuration](./CONFIGURATION.md) — environment variables, feature flags, and theming
+- [Testing](./TESTING.md) — unit, end-to-end and screenshot tests
 - [Back to README](../README.md)

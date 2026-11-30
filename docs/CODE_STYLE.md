@@ -22,12 +22,12 @@ Cmd + Shift + P > "ESLint: Fix all auto-fixable problems"
 
 | Command | Description |
 |---------|-------------|
-| `yarn lint` | Check for ESLint issues |
-| `yarn lint:fix` | Fix auto-fixable issues and run Prettier on all files |
+| `pnpm lint` | Check for ESLint issues |
+| `pnpm lint:fix` | Fix auto-fixable issues and run Prettier on all files |
 
 ## File Names
 
-All filenames in the project use `camelCase`.
+File names use `camelCase`. CI checks every `.ts` file added since `main` (`scripts/lintFileNames.sh`).
 
 ## Documentation Generation
 
@@ -35,9 +35,9 @@ The project uses [typedoc](https://typedoc.org/) to generate documentation from 
 
 | Command | Description |
 |---------|-------------|
-| `yarn nx run frontend:docs` | Generate documentation |
+| `pnpm nx run frontend:docs` | Generate documentation |
 
-Generated documents are output to the `frontend/dist` folder.
+Generated documents are output to the `frontend/docs` folder, which is not committed.
 
 ---
 

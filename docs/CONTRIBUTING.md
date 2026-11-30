@@ -36,7 +36,7 @@ print their target.
 ## Getting Started
 Before you begin, please review the following:
 - Read our [Code of Conduct](../CODE_OF_CONDUCT.md) to understand our community standards.
-- Check the [README.md](../README.md) for an overview of the project and setup instructions.
+- Check the [README.md](../README.md) for an overview of the project, and [Getting Started](./GETTING_STARTED.md) for the setup instructions.
 - Browse the [open issues](https://github.com/Vonage/vonage-video-react-app/issues) to see what needs attention.
 
 ## Contributing
@@ -116,6 +116,57 @@ We may close pull requests that appear abandoned, especially when they have unre
 ### Branching
 Our `main` branch is the evergreen source of truth for the Vonage Video React Reference App. All new development should be done in the `develop` branch. Contributions should be made by branching off `develop`, and pull requests should be submitted against `develop`. Periodically, `develop` will be merged into `main` as a batch.
 
-Internally, we use Jira for issue tracking. Internal branches use the format `DEVELOPERNAME/TICKETNUMBER-SHORTDESCRIPTION`, for example `alicesmith/VIDCS-123-fix-broken-icon`. If you'd like to contribute a pull request from your fork, please use a descriptive branch name, for example `fix-broken-icon`.
+Internally, we use Jira for issue tracking. Internal branches use the format `DEVELOPERNAME/TICKETNUMBER-SHORTDESCRIPTION`, for example `alicesmith/VIDSOL-123-fix-broken-icon`. If you'd like to contribute a pull request from your fork, please use a descriptive branch name, for example `fix-broken-icon`. Pull request titles must start with the ticket key, a colon and one space, for example `VIDSOL-123: Fix broken icon`; CI checks this.
 
-Release versions use the format `rc-RELEASENUMBER`, for example `rc-1.0.0`. We follow [Semantic Versioning](https://semver.org/).
+Releases are tagged `vMAJOR.MINOR.PATCH`, for example `v1.7.1`. We follow [Semantic Versioning](https://semver.org/).
+
+The team's CI and shared deployments are described in [Vonage CI](./VONAGE_CI.md).
+
+### Git hooks
+
+- Before each **commit**, the hook checks types, lint and formatting. Fix most problems with `pnpm lint:fix`.
+- Before each **push**, it runs all unit tests and the `libs/common` hash check.
+- Don't skip them with `--no-verify`; CI runs the same checks.
+- The hooks still call `yarn` internally, so install yarn until they are switched to pnpm.
+- **Push fails with `video-reference-apps-common hash check failed`:** you changed `libs/common`. Merge the latest `origin/develop`, run `pnpm nx run common:hash:update`, and commit `libs/common/manifest.json`.
+
+### Package manager
+
+Dependencies are installed with **pnpm**, and `pnpm-lock.yaml` is the only lockfile in the repository. Installing is covered in [Getting Started](./GETTING_STARTED.md#1-install-the-tools).
+
+pnpm links dependencies from a shared store instead of copying them, which is substantially faster than yarn on this dependency tree.
+
+pnpm 12 or newer is required, and the install is blocked below that. Earlier versions do not set the executable bit on package binaries, which makes `yarn prettier` and `yarn quality-check` fail with "Permission denied". Avoid `corepack enable` for this repository, since corepack currently ships pnpm 11.
+
+#### Still want to use yarn?
+
+You can, for running scripts. Only installing is pnpm-only.
+
+Once dependencies are installed with pnpm, yarn works as a task runner exactly as before:
+
+```bash
+yarn dev
+yarn test:frontend
+yarn nx run-many -t build
+```
+
+`yarn run` does not read the lockfile, so the absence of `yarn.lock` makes no difference to it. Installing is the exception: `yarn install` and `npm install` stop with a message pointing here, because a second lockfile would drift from `pnpm-lock.yaml`.
+
+If a [corepack](https://nodejs.org/api/corepack.html)-managed yarn refuses to run a script because `packageManager` is set to pnpm, run it with pnpm instead (`pnpm dev`), or use a globally installed yarn.
+
+#### Upgrading an existing checkout
+
+If you already had the project installed with yarn, the scripts detect it and tell you. Running `yarn dev` prints a notice that installs moved to pnpm, and offers to run `pnpm install` for you. Accept it, or run `pnpm install` yourself. Nothing else about your workflow changes.
+
+#### Going back to yarn entirely
+
+If the project ever needs to return to yarn as its package manager:
+
+```bash
+yarn migrate:yarn          # prints what it will do
+yarn migrate:yarn --yes    # applies it
+```
+
+This restores `resolutions` in `package.json` from the pnpm overrides, resets `packageManager`, removes the install guard, deletes `pnpm-lock.yaml` and `pnpm-workspace.yaml`, and runs `yarn install` to generate a fresh `yarn.lock`.
+
+Two caveats. The generated `yarn.lock` will not match the pnpm versions exactly, because yarn re-resolves the tree; direct dependencies are almost all pinned, so the drift is limited to transitive ones. And the CI workflows, git hooks and `vcrBuild.sh` still invoke pnpm: the script lists them on completion so they can be reverted from git history.
