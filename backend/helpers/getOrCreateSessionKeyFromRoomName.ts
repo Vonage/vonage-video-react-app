@@ -10,16 +10,14 @@ import type { RequestWithTokenAuth } from '../middleware/authMiddleware/authMidd
 
 const sessionService = getSessionStorageService();
 
-const getOrCreateSessionKeyFromRoomName = async ({
-  videoClient,
-  roomName,
-  user,
-}: {
+type GetOrCreateSessionKeyFromRoomNameArgs = {
   roomName: string;
   videoClient: VideoClient;
   user: RequestWithTokenAuth['user'];
-}) => {
-  return blockCallsForArgs(async () => {
+};
+
+const getOrCreateSessionKeyOncePerRoomName = blockCallsForArgs(
+  async (roomName: string, { videoClient, user }: GetOrCreateSessionKeyFromRoomNameArgs) => {
     const storedSessionKey = await sessionService.getSessionKeyByRoomName({ roomName });
 
     if (storedSessionKey) {
@@ -63,7 +61,9 @@ const getOrCreateSessionKeyFromRoomName = async ({
     });
 
     return session.sessionKey;
-  })(roomName);
-};
+  }
+);
 
-export default getOrCreateSessionKeyFromRoomName;
+export default (args: GetOrCreateSessionKeyFromRoomNameArgs) => {
+  return getOrCreateSessionKeyOncePerRoomName(args.roomName, args);
+};

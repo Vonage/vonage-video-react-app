@@ -15,7 +15,7 @@ import { isNotNil, isRecord } from '@common/assertions';
 
 const sessionService = getSessionStorageService();
 
-/** Only the sessionKey is checked: other IDs in the input (archiveId, captionsId) are not matched to its meeting. */
+/** Only the sessionKey is checked: a captionsId in the input is not matched to its meeting. */
 videoHandler.use$(function requireSignedInUserOrVerifiedSessionKey(opts) {
   const { videoAction, ctx, input, next } = opts;
 
@@ -121,27 +121,7 @@ videoHandler.override$('enableCaptions', async (opts) => {
       return { captionsId };
     })();
 
-    await sessionService.incrementCaptionsUserCount({
-      sessionKey,
-    });
-
     return captionsId;
-  } catch (error: unknown) {
-    throw makeInternalErrorHandler('Failed to enable captions')(error);
-  }
-});
-
-videoHandler.override$('disableCaptions', async (opts) => {
-  try {
-    const { assertInput, videoClient } = opts;
-    const { captionsId, sessionKey } = assertInput(opts.input);
-
-    const count = await sessionService.decrementCaptionsUserCount({ sessionKey });
-    const hasOtherUsers = count > 0;
-
-    if (hasOtherUsers) return;
-
-    await videoClient.disableCaptions({ sessionKey, captionsId });
   } catch (error: unknown) {
     throw makeInternalErrorHandler('Failed to enable captions')(error);
   }
