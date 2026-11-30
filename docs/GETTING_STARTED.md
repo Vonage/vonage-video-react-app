@@ -110,6 +110,10 @@ A copy downloaded from the Vonage dashboard leaves out files only the Vonage tea
 
 You need git with `user.name` and `user.email` configured.
 
+The command never pushes. Your repository stays on your machine until you add your own remote, for example a private GitHub repository: `git remote add origin <your-repo-url>`, then `git push -u origin main`.
+
+You can also skip it and run `git init` to start a project with no VERA history. Later VERA updates then can't be merged, and copying them in by hand produces conflicts. We recommend `pnpm sync:upstream`, which keeps VERA's history so updates merge cleanly.
+
 ---
 
 ## More ways to run
