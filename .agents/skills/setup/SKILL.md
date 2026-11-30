@@ -1,12 +1,11 @@
 ---
 name: setup
 description: First-time setup and "why won't it start" help for the Vonage Video React reference app (VERA web). Use when someone sets up the repo, installs dependencies with pnpm, runs the app for the first time, or hits errors like "Dependencies cannot be installed with yarn/npm", "pnpm … is too old", "Permission denied", "Missing config values for Vonage", a ZodError when the backend starts (authSessionCookieName, oidcScopes, authCookieSecret, sessionKeySecret, corsAllowedOrigins), "yarn: command not found", wrong Node version, git hook failures, the video-reference-apps-common hash check, or ports 3345/3346/5173 already in use. Also use when the Android or iOS VERA app needs a backend.
-inclusion: manual
 ---
 
 # VERA Web — Setup
 
-Use `/setup` in Claude Code, or `#vera-setup` in kiro.
+Use `/setup`.
 
 Check first, then fix only what is broken. Run every command from the repo root.
 
@@ -34,8 +33,8 @@ The steps live in `docs/GETTING_STARTED.md`. Follow the section for what the che
 
 - Sign-in on: `docs/AUTHENTICATION.md` › Quick start.
 - Phones, the Android or iOS backend, Storybook, `pnpm start`: "More ways to run" in `docs/GETTING_STARTED.md`.
-- Features, theme or backend URL: `/configure` (Claude Code) or `#vera-configure` (kiro).
-- Cloud deploy: `/deploy-vcr` or `#vera-deploy-vcr`.
+- Features, theme or backend URL: `/configure`.
+- Cloud deploy: `/deploy-vcr`.
 - Git hooks and the `libs/common` hash check: `docs/CONTRIBUTING.md` › Git hooks.
 
 ## Remember

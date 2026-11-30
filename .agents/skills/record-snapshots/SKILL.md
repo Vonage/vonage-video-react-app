@@ -1,13 +1,11 @@
 ---
 name: record-snapshots
 description: Update, check and review the Playwright screenshot tests (toHaveScreenshot) in the Vonage Video React reference app (VERA web). Use when a UI or theme change makes a screenshot test fail locally or in CI, someone asks to update or regenerate screenshots / baseline images, adds a new screenshot check, or sees *-snapshots/*.png files in a diff.
-inclusion: fileMatch
-fileMatchPattern: ['integration-tests/tests/**']
 ---
 
 # Screenshot tests in VERA Web
 
-In kiro this loads by itself for files in `integration-tests/tests/`; otherwise use `#vera-snapshot-tests`. For other tests see `/run-tests` (`#vera-testing`).
+Use `/record-snapshots`. For other tests see `/run-tests`.
 
 The steps live in `docs/TESTING.md` › Screenshot tests:
 
