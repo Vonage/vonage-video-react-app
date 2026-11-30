@@ -2,7 +2,7 @@
 
 ## Quick start
 
-Sign-in is off by default. Turn it on when your app needs to know who is joining.
+Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment's settings. When it's `'true'`, users must sign in before they can use the app. Otherwise they join without an account.
 
 ### On your machine
 

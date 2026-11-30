@@ -7,7 +7,7 @@ There are two ways to deploy:
 - **From GitHub Actions**, on every merge into `main`. Use this for production; sign-in can be turned on.
 - **From your machine**, with `pnpm vcr:dev`. It deploys your working copy, with sign-in off.
 
-Sign-in is off by default. To turn it on, see [Authentication](./AUTHENTICATION.md#quick-start).
+Sign-in follows `AUTH_ENABLED`; see [Authentication › Quick start](./AUTHENTICATION.md#quick-start).
 
 > Back to the [README](../README.md).
 

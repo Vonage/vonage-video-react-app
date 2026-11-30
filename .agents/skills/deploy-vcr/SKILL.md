@@ -21,4 +21,4 @@ Rules that always apply:
 
 - Use a separate Vonage application for VCR. `vcr app generate-keys` replaces the key of the application it runs on.
 - Never set `VCR_PORT` in `backend/.env`.
-- Sign-in starts off. To turn it on for a deployed app, see `docs/AUTHENTICATION.md` › Quick start.
+- `pnpm vcr:dev` always deploys with sign-in off. The GitHub Actions deploy follows `AUTH_ENABLED`; see `docs/AUTHENTICATION.md` › Quick start.

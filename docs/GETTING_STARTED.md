@@ -89,7 +89,7 @@ SESSION_KEY_SECRET='<the secret from pnpm generate:secret>'
 
 The rest of the example file already works locally:
 
-- Sign-in is off (`AUTH_ENABLED='false'`). To turn it on, see [Authentication › Quick start](./AUTHENTICATION.md#quick-start).
+- `backend/.env.example` sets `AUTH_ENABLED='false'`. To require sign-in, see [Authentication › Quick start](./AUTHENTICATION.md#quick-start).
 - `CORS_ALLOWED_ORIGINS='*'` is right for local work. An empty value stops the backend.
 - Never set `VCR_PORT` on your machine. It is only for Vonage Cloud Runtime.
 
