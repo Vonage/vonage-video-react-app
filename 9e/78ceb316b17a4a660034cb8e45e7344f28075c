@@ -1,0 +1,41 @@
+frontend/package.json
+  s_885149a80cf7a5::t_549824e909f175 3
+integration-tests/package.json
+  s_65a370c4d22d96::t_834929ef694d3f 3
+package.json
+  s_65a370c4d22d96::t_f2df19e26416fe 3
+backend/package.json
+  s_bc4e39d5e74d50::t_03f27f59ee3ec1 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "9e78ceb316b17a4a660034cb8e45e7344f28075c",
+  "prompts": {},
+  "sessions": {
+    "s_65a370c4d22d96": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_3fe0c2aa-c55e-4c02-ac99-1fb39c8d475d",
+        "model": "auto"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_885149a80cf7a5": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1796050804743257000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    },
+    "s_bc4e39d5e74d50": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1796050808650866000",
+        "model": "unknown"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
