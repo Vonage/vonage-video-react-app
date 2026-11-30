@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execSync } from 'child_process';
+import findVcrDeployProblems from './vcr/findVcrDeployProblems';
 
 /**
  * Builds and deploys the backend to VCR dev instance.
@@ -8,6 +9,17 @@ import { execSync } from 'child_process';
  * line appended to the bundled .env wins over the one copied from backend/.env.
  */
 function runDeploy() {
+  const { errors, warnings } = findVcrDeployProblems();
+
+  warnings.forEach((warning) => console.warn(`⚠️  ${warning}`));
+
+  if (errors.length > 0) {
+    console.error('\n❌ Not deploying. Fix these first:\n');
+    errors.forEach((error) => console.error(`  • ${error}`));
+    console.error('');
+    process.exit(1);
+  }
+
   console.log('Deploying to VCR dev instance (auth off)...');
   execSync(
     String.raw`AUTH_ENABLED=false bash vcrBuild.dev.sh && printf "\nAUTH_ENABLED='false'\n" >> ./backend/dist/.env && cd ./backend/dist && vcr deploy -f vcr-dev.yml && cd ../..`,
