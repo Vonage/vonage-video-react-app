@@ -5,6 +5,7 @@ const ENTRY_EXPIRATION_TIME = 60 * 60 * 4; // 4 hours in seconds
 
 enum StorageResource {
   SessionKeyByRoomName = 'sessionKey',
+  SessionKeyCandidatesByRoomName = 'sessionKeyCandidates',
   SessionKeyBySessionId = 'sessionKeyById',
   CaptionsId = 'captionsId',
   ArchiveIds = 'archiveIds',
@@ -26,6 +27,13 @@ class VcrSessionStorage implements SessionStorage {
     await this.dbState.expire(key, expirationTime);
   }
   async getSessionKeyByRoomName({ roomName }: { roomName: string }): Promise<string | null> {
+    const candidatesKey = makeKey(StorageResource.SessionKeyCandidatesByRoomName, roomName);
+    const [claimedSessionKey] = await this.dbState.listRange<string>(candidatesKey, 0, 0);
+    if (claimedSessionKey) {
+      await this.setKeyExpiry(candidatesKey);
+      return claimedSessionKey;
+    }
+
     const key = makeKey(StorageResource.SessionKeyByRoomName, roomName);
     const session: string | null = await this.dbState.get(key);
     if (!session) {
@@ -53,14 +61,33 @@ class VcrSessionStorage implements SessionStorage {
     sessionId: string;
   }): Promise<void> {
     if (roomName) {
-      const roomKey = makeKey(StorageResource.SessionKeyByRoomName, roomName);
-      await this.dbState.set(roomKey, sessionKey);
-      await this.setKeyExpiry(roomKey);
+      const candidatesKey = makeKey(StorageResource.SessionKeyCandidatesByRoomName, roomName);
+      await this.dbState.delete(candidatesKey);
+      await this.dbState.listAppend(candidatesKey, sessionKey);
+      await this.setKeyExpiry(candidatesKey);
     }
 
     const sessionIdKey = makeKey(StorageResource.SessionKeyBySessionId, sessionId);
     await this.dbState.set(sessionIdKey, sessionKey);
     await this.setKeyExpiry(sessionIdKey);
+  }
+
+  /** Appending to a State list is atomic, so every pod reads the same first candidate after its own append. */
+  async claimSessionKeyForRoomName({
+    roomName,
+    sessionKey,
+  }: {
+    roomName: string;
+    sessionKey: string;
+  }): Promise<string> {
+    const candidatesKey = makeKey(StorageResource.SessionKeyCandidatesByRoomName, roomName);
+    const candidatesCount = await this.dbState.listAppend(candidatesKey, sessionKey);
+    const isFirstCandidate = Number(candidatesCount) === 1;
+    if (isFirstCandidate) await this.setKeyExpiry(candidatesKey);
+
+    await this.dbState.listTrim(candidatesKey, 0, 0);
+    const [claimedSessionKey] = await this.dbState.listRange<string>(candidatesKey, 0, 0);
+    return claimedSessionKey;
   }
 
   async setCaptionsId({
