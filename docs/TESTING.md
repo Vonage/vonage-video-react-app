@@ -8,7 +8,7 @@ Run the smallest test that proves your change. One file takes seconds.
 
 | Your file is in | One file | Everything there |
 |---|---|---|
-| `frontend/src/` | `pnpm test:frontend <file path or name>` | `pnpm test:frontend` |
+| `frontend/src/` | `pnpm test:frontend Button.spec` (a path, or a name with a dot) | `pnpm test:frontend` |
 | `backend/` | `pnpm test:backend tests/session.test.ts` | `pnpm nx test backend` |
 | `libs/ui/` | `pnpm nx test ui <file name>` | `pnpm nx test ui` |
 | `libs/core/` | `pnpm nx test core <file name>` | `pnpm nx test core` |
@@ -20,7 +20,7 @@ Run the smallest test that proves your change. One file takes seconds.
 
 - **Backend:** give the path **from inside `backend/`** (`tests/health.test.ts`). A path starting with `backend/` finds no tests, and a bare name like `health` is rejected.
 - **Libs:** a file name (`tryCatch`) or a path from inside the lib (`src/execution/tryCatch`) both work. A path starting with `libs/…` finds no tests.
-- **Frontend:** any form works.
+- **Frontend:** give a path or a name containing a dot or a slash (`Button.spec`, `src/components/Button`). A bare word like `Button` is rejected as an unknown mode.
 - **Watch mode and debugging:** `pnpm test:frontend watch <path>`, `pnpm test:backend watch <path>`, `pnpm test:backend debug <path>` (then attach VS Code).
 - **All unit tests at once:** `pnpm test`.
 

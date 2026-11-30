@@ -227,6 +227,8 @@ These are runtime/environment values and are **not** generated from `app-config.
 
 #### Internationalisation
 
+To add a string or a new language, see [Localization](./LOCALIZATION.md).
+
 | Variable | Type | Default | Accepted values | Description |
 |----------|------|---------|-----------------|-------------|
 | `I18N_FALLBACK_LANGUAGE` | `string` | `en` | `en` \| `en-US` \| `es` \| `es-MX` \| `it` \| `de` \| `ja` \| `fr` | Language used when the user's locale is not supported |

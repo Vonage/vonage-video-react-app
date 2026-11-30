@@ -86,6 +86,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 | [Authentication](./docs/AUTHENTICATION.md) | Turn sign-in on, and how the OIDC/BFF sign-in works |
 | [Testing](./docs/TESTING.md) | Unit tests, end-to-end tests and screenshot tests |
 | [Architecture](./docs/ARCHITECTURE.md) | Nx workspace structure, projects, libraries and their boundaries |
+| [Localization](./docs/LOCALIZATION.md) | Shipped languages, adding strings and adding a language |
 | [Session Migration](./docs/SESSION_MIGRATION.md) | Server rotation support and archive recovery |
 | [Code Style](./docs/CODE_STYLE.md) | Linting, formatting, file names and doc generation |
 | [Known Issues](./docs/KNOWN_ISSUES.md) | Known issues and workarounds |

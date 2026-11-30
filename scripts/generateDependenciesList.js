@@ -6,32 +6,21 @@ const readFile = (path) => {
 };
 
 const generateDependenciesList = async () => {
-  const frontendPackageJson = readFile('frontend/package.json');
-  const backendPackageJson = readFile('backend/package.json');
+  const { dependencies, devDependencies } = readFile('package.json');
 
-  const frontendDependencies = {
-    ...frontendPackageJson.dependencies,
-    ...frontendPackageJson.devDependencies,
-  };
+  const dependenciesMarkdownList = await createMarkdownList(dependencies);
+  const devDependenciesMarkdownList = await createMarkdownList(devDependencies);
 
-  const backendDependencies = {
-    ...backendPackageJson.dependencies,
-    ...backendPackageJson.devDependencies,
-  };
-
-  const frontendMarkdownList = await createMarkdownList(frontendDependencies);
-  const backendMarkdownList = await createMarkdownList(backendDependencies);
-
-  const frontendSection = `# Frontend Dependencies
-${frontendMarkdownList.sort().join('\n')}
+  const dependenciesSection = `# Dependencies
+${dependenciesMarkdownList.sort().join('\n')}
 `;
 
-  const backendSection = `
-# Backend Dependencies
-${backendMarkdownList.sort().join('\n')}
+  const devDependenciesSection = `
+# Development Dependencies
+${devDependenciesMarkdownList.sort().join('\n')}
 `;
 
-  const markdownContent = frontendSection + backendSection;
+  const markdownContent = dependenciesSection + devDependenciesSection;
   fs.writeFileSync('docs/DEPENDENCIES.md', markdownContent, 'utf8');
 };
 
