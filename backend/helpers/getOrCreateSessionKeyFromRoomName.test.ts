@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TEST_AUTH_COOKIE_SECRET } from '../tests/helpers/testAuthCookieSecret';
 import mockVonageVideoSdk, { DEFAULT_VALID_SESSION_ID } from '../tests/helpers/mockVonageVideoSdk';
 
@@ -76,6 +76,26 @@ describe('getOrCreateSessionKeyFromRoomName with a stored legacy sessionKey', ()
   );
 });
 
+describe('getOrCreateSessionKeyFromRoomName with concurrent requests', () => {
+  it('creates one session when two requests for a new room name arrive together', async () => {
+    const videoClient = makeVideoClient$();
+    const createSessionSpy = vi.spyOn(videoClient, 'createSession');
+    const [firstSessionKey, secondSessionKey] = await Promise.all([
+      getOrCreateSessionKeyFromRoomName({
+        videoClient,
+        roomName: 'concurrent-room',
+        user: undefined,
+      }),
+      getOrCreateSessionKeyFromRoomName({
+        videoClient,
+        roomName: 'concurrent-room',
+        user: undefined,
+      }),
+    ]);
+    expect(createSessionSpy).toHaveBeenCalledTimes(1);
+    expect(secondSessionKey).toEqual(firstSessionKey);
+  });
+});
 async function storeLegacySessionKey(): Promise<string> {
   const legacySessionKey = jwt.sign(legacyClaims, LEGACY_SIGNING_SECRET);
 

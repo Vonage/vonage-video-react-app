@@ -5,7 +5,7 @@ import delay from '../helpers/delay';
 
 describe('blockCallsForArgs', () => {
   it('executes function with args', async () => {
-    const fn = vi.fn<[], Promise<string>>().mockResolvedValue('result');
+    const fn = vi.fn<[key: string], Promise<string>>().mockResolvedValue('result');
     const blockedFn = blockCallsForArgs(fn);
     const result = await blockedFn('someKey');
     expect(result).toBe('result');
@@ -15,10 +15,12 @@ describe('blockCallsForArgs', () => {
     const fn1Promise = Promise.withResolvers();
     const mockInternalFn = vi.fn<[], number>().mockReturnValueOnce(1).mockReturnValueOnce(2);
 
-    const fn = vi.fn<[], Promise<number>>().mockImplementation(async () => {
-      await fn1Promise.promise;
-      return mockInternalFn();
-    });
+    const fn = vi
+      .fn<[key: string, value: number], Promise<number>>()
+      .mockImplementation(async () => {
+        await fn1Promise.promise;
+        return mockInternalFn();
+      });
     const blockedFn = blockCallsForArgs(fn);
     const asyncResult1 = blockedFn('someKey', 1);
     const asyncResult2 = blockedFn('someKey', 2);
@@ -46,10 +48,12 @@ describe('blockCallsForArgs', () => {
     const fn1Promise = Promise.withResolvers();
     const mockInternalFn = vi.fn<[], number>().mockReturnValueOnce(1).mockReturnValueOnce(2);
 
-    const fn = vi.fn<[], Promise<number>>().mockImplementation(async () => {
-      await fn1Promise.promise;
-      return mockInternalFn();
-    });
+    const fn = vi
+      .fn<[key: string, value: number], Promise<number>>()
+      .mockImplementation(async () => {
+        await fn1Promise.promise;
+        return mockInternalFn();
+      });
     const blockedFn = blockCallsForArgs(fn);
     const asyncResults = [...Array(5).keys()].map((i) => {
       return blockedFn('someKey', i + 1);
@@ -75,15 +79,26 @@ describe('blockCallsForArgs', () => {
     expect(fn).toHaveBeenCalledTimes(5);
   });
 
+  it('runs the next call for a key after the previous call rejects', async () => {
+    const fn = vi
+      .fn<[key: string], Promise<string>>()
+      .mockRejectedValueOnce(new Error('first call failed'))
+      .mockResolvedValueOnce('second call result');
+    const blockedFn = blockCallsForArgs(fn);
+    await expect(blockedFn('someKey')).rejects.toThrow('first call failed');
+    expect(await blockedFn('someKey')).toBe('second call result');
+  });
   it('does not block calls for other keys', async () => {
     const fn1Promise = Promise.withResolvers();
-    const fn = vi.fn<[key: string], Promise<string>>().mockImplementation(async (key: string) => {
-      // In this mock function we make the fn wait if key is 'someKey'
-      if (key === 'someKey') {
-        await fn1Promise.promise;
-      }
-      return key;
-    });
+    const fn = vi
+      .fn<[key: string, value: number], Promise<string>>()
+      .mockImplementation(async (key: string) => {
+        // In this mock function we make the fn wait if key is 'someKey'
+        if (key === 'someKey') {
+          await fn1Promise.promise;
+        }
+        return key;
+      });
     const blockedFn = blockCallsForArgs(fn);
     const asyncResult1 = blockedFn('someKey', 1);
     const result2 = await blockedFn('someOtherKey', 2);
