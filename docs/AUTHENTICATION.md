@@ -6,7 +6,7 @@ Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment
 
 ### On your machine
 
-`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a minimal dev-only login server that approves every login without a form. [`backend/.env.example`](../backend/.env.example) is already set up for it.
+`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local OIDC provider with the endpoints the backend calls on a real one (authorize, token, introspect, revoke and logout) and the same 30-second grace period Okta gives a rotated refresh token. The backend runs the same sign-in code on your machine as it does against Okta. It signs in one local user, with no login form. [`backend/.env.example`](../backend/.env.example) is already set up for it.
 
 1. In `backend/.env`, set `AUTH_ENABLED='true'`.
 2. Set `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET`, each to a new `pnpm generate:secret` value. With sign-in on, the server refuses to start without `SESSION_KEY_SECRET`.
@@ -171,7 +171,7 @@ The steps are in [Quick start › On your machine](#on-your-machine). Details:
 
 To use a real provider instead, replace the `OIDC_*` values with its endpoints and register `http://localhost:5173/api/auth/callback/okta` and `http://localhost:5173/` with it.
 
-`local-oidc` doesn't check client IDs, redirect URIs or PKCE, so those checks are only exercised against a real provider.
+`local-oidc` doesn't verify the client ID or the PKCE code verifier, and accepts any loopback redirect URI, so those checks are only exercised against a real provider.
 
 ### 4.2 Tests
 

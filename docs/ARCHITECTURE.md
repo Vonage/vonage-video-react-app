@@ -8,7 +8,7 @@ The Vonage Video API Reference App for React uses an [Nx](https://nx.dev/) monor
 
 ## Nx Workspace Overview
 
-The repository is structured as an Nx workspace with two applications (frontend and backend), an integration test suite, a development-only login server and four shared libraries. Nx manages build orchestration, dependency graphing, and caching across all packages.
+The repository is structured as an Nx workspace with two applications (frontend and backend), an integration test suite, a local OIDC provider and four shared libraries. Nx manages build orchestration, dependency graphing, and caching across all packages.
 
 ```
 /
@@ -16,7 +16,7 @@ The repository is structured as an Nx workspace with two applications (frontend 
 ├── backend/            # Node.js/Express API server
 ├── integration-tests/  # Playwright test suite
 ├── apps/
-│   └── local-oidc/     # Login server for local development only
+│   └── local-oidc/     # Local OIDC provider for development and tests
 └── libs/
     ├── ui/            # Reusable visual React components
     ├── core/          # Non-visual React logic and hooks
@@ -31,7 +31,7 @@ The repository is structured as an Nx workspace with two applications (frontend 
 | `frontend` | React-based video conferencing web application — the main user-facing app providing the meeting room UI, waiting room, and all participant-facing features. |
 | `backend` | Node.js/Express server providing REST API endpoints for video session creation, token generation, archiving, and other server-side Vonage Video API operations. |
 | `integration-tests` | Playwright-based integration and screenshot test suite that validates end-to-end user flows and visual consistency across browsers. |
-| `apps/local-oidc` | Minimal OIDC provider for local development only. `pnpm dev` starts it on port 3346, and it approves every login without a form. See [Authentication](./AUTHENTICATION.md#quick-start). |
+| `apps/local-oidc` | Local OIDC provider for development and the sign-in end-to-end tests. It implements the endpoints the backend calls on a real provider, so sign-in runs the same code locally as against Okta. `pnpm dev` starts it on port 3346. Never deploy it. See [Authentication](./AUTHENTICATION.md#quick-start). |
 
 ## Libraries
 

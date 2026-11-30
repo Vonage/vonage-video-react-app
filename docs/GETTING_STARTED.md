@@ -101,11 +101,11 @@ Never commit `backend/.env`, and never share the key or the secrets. Every other
 pnpm dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). The backend runs on port **3345** and the local login server on **3346**.
+Open [http://localhost:5173](http://localhost:5173). The backend runs on port **3345** and the local OIDC provider on **3346**.
 
 **Check it runs:** create a room, allow your camera and microphone, then open the room link in a second tab. When both tabs show both videos, the app is running.
 
-- `pnpm dev frontend` or `pnpm dev backend` runs only one part, without the login server.
+- `pnpm dev frontend` or `pnpm dev backend` runs only one part, without the local OIDC provider.
 - `pnpm dev debug` lets you attach a debugger to the backend on port 9229.
 
 ## Something went wrong?
@@ -118,7 +118,7 @@ Open [http://localhost:5173](http://localhost:5173). The backend runs on port **
 | `ZodError` about `authSessionCookieName`, `oidcScopes`, … | Sign-in is on but not fully set up. Turn it off (`AUTH_ENABLED='false'`) or follow [Authentication › Quick start](./AUTHENTICATION.md#quick-start). |
 | `authCookieSecret: must be 32 bytes` | Put a new `pnpm generate:secret` value in `AUTH_COOKIE_SECRET`. |
 | `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | Put a new `pnpm generate:secret` value in `SESSION_KEY_SECRET`. |
-| The page can't reach `localhost:3346` | Sign-in is on but the login server isn't running. Use plain `pnpm dev`, or turn sign-in off. |
+| The page can't reach `localhost:3346` | Sign-in is on but the local OIDC provider isn't running. Use plain `pnpm dev`, or turn sign-in off. |
 | `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going. Find and stop it: `lsof -iTCP:3345 -sTCP:LISTEN`. |
 | `yarn: command not found` | The git hooks, a few scripts (`ts-check`, `quality-check`, `test:ui`, `test:core`, `test:common`, `test:api`, `common:hash:update`, and `test:backend` without a file) and the Playwright auto-start still call `yarn` internally. Use the pnpm commands in [Testing](./TESTING.md), which avoid it. For the git hooks and the sign-in tests there is no pnpm-only way yet, so install yarn until those are switched to pnpm. |
 | A setting change does nothing | See [Configuration › My change does nothing](./CONFIGURATION.md#my-change-does-nothing). |
