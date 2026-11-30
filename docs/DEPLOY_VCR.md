@@ -1,10 +1,13 @@
 # Deploy to Vonage Cloud Runtime
 
-[Vonage Cloud Runtime](https://developer.vonage.com/en/vonage-cloud-runtime/overview) (VCR) runs the whole app on one HTTPS link: the backend serves the built frontend. That is the easiest way to share the app, to test on a phone (the camera needs HTTPS), or to give the mobile apps a backend.
+[Vonage Cloud Runtime](https://developer.vonage.com/en/vonage-cloud-runtime/overview) (VCR) hosts VERA in production. One instance serves the backend and the built frontend over HTTPS, and is also the backend for the iOS and Android apps. On VCR, the backend stores room sessions in VCR's storage. On any other host it keeps them in memory, so to host elsewhere, implement the `SessionStorage` interface in `backend/storage/sessionStorage.ts` for your datastore.
 
-Deploying is optional. Everything else in this project works on your machine.
+There are two ways to deploy:
 
-There are two ways: deploy from your machine with `pnpm vcr:dev`, or let GitHub Actions deploy whatever gets merged into `main`. Both start with sign-in off. To turn it on, see [Authentication](./AUTHENTICATION.md#quick-start).
+- **From GitHub Actions**, on every merge into `main`. Use this for production; sign-in can be turned on.
+- **From your machine**, with `pnpm vcr:dev`. It deploys your working copy, with sign-in off.
+
+Sign-in is off by default. To turn it on, see [Authentication](./AUTHENTICATION.md#quick-start).
 
 > Back to the [README](../README.md).
 
@@ -33,7 +36,7 @@ There are two ways: deploy from your machine with `pnpm vcr:dev`, or let GitHub 
    cp vcr.yml.example vcr-dev.yml
    ```
 
-   In `vcr-dev.yml`, replace `${DEV_VCR_APP_ID}` in `application-id` with your VCR application ID. Give `project.name` and `instance.name` your own names, so you don't overwrite someone else's instance.
+   In `vcr-dev.yml`, replace `${DEV_VCR_APP_ID}` in `application-id` with your VCR application ID. Set `project.name` and `instance.name` to the project and instance you deploy to.
 
 2. **Deploy:**
 
@@ -45,7 +48,7 @@ There are two ways: deploy from your machine with `pnpm vcr:dev`, or let GitHub 
 
 Good to know:
 
-- **Sign-in is always off** on an instance deployed this way, whatever `backend/.env` says.
+- **Sign-in is always off** on an instance deployed this way, whatever `backend/.env` says. Deploy from GitHub Actions to run with sign-in.
 - `backend/.env` needs working Vonage credentials and a `SESSION_KEY_SECRET`. It must **not** contain `VCR_PORT`; VCR sets that itself.
 - `frontend/.env` is included in the build too. Clear anything there you don't want deployed, and leave `API_URL` empty.
 - If your pnpm version isn't exactly 12.11.2, the build installs that version globally on your machine.

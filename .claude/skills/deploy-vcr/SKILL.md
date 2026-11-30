@@ -1,6 +1,6 @@
 ---
 name: deploy-vcr
-description: Deploy the Vonage Video React reference app (VERA web) to Vonage Cloud Runtime (VCR) — from your machine with pnpm vcr:dev, or with a simple GitHub Actions workflow that deploys whatever gets merged into main, using GitHub secrets. Use when someone wants a shareable HTTPS link, a cloud backend for the Android or iOS VERA app, asks about vcr-dev.yml, vcr.yml.example, vcrBuild.sh, the vcr command, setting up a deploy workflow, or a deploy that fails.
+description: Deploy the Vonage Video React reference app (VERA web) to Vonage Cloud Runtime (VCR) — from your machine with pnpm vcr:dev, or with a GitHub Actions workflow that deploys whatever gets merged into main, using GitHub secrets. Use when someone wants to deploy to production, a cloud backend for the Android or iOS VERA app, asks about vcr-dev.yml, vcr.yml.example, vcrBuild.sh, the vcr command, setting up a deploy workflow, or a deploy that fails.
 inclusion: manual
 ---
 
@@ -8,7 +8,7 @@ inclusion: manual
 
 Use `/deploy-vcr` in Claude Code, or `#vera-deploy-vcr` in kiro.
 
-A VCR deploy gives you the whole app on one HTTPS link. That's the easiest way to test on a phone (the camera needs HTTPS) or to give the mobile apps a backend.
+VCR hosts VERA in production: one instance serves the backend and the built frontend over HTTPS, and is the backend for the iOS and Android apps.
 
 There are two ways, both in `docs/DEPLOY_VCR.md`. Do "Before you start" first for either one.
 

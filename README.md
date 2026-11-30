@@ -2,7 +2,7 @@
 
 <img src="https://developer.nexmo.com/assets/images/Vonage_Nexmo.svg" height="48px" alt="Nexmo is now known as Vonage" />
 
-The Vonage Video API Reference App for React (VERA) is an open-source video conferencing app built with the [Vonage Video API](https://developer.vonage.com/en/video/client-sdks/web/overview) and React. Run it as it is, turn its features on or off, change its theme, and extend it for your own use case. Everything it already does follows best practices for scalability and security.
+The Vonage Video API Reference App for React (VERA) is an open-source video conferencing app built with the [Vonage Video API](https://developer.vonage.com/en/video/client-sdks/web/overview) and React, maintained by the Vonage Video team. Deploy it as it is, turn its features on or off, apply your brand's theme, and extend it for your use case. It ships with OIDC sign-in, security headers, rate limiting and end-to-end tests on every change. See [Features › Why build on it](./docs/FEATURES.md#why-build-on-it).
 
 Also available for [iOS](https://github.com/Vonage/vonage-video-ios-app) and [Android](https://github.com/Vonage/vonage-video-android-app). All three apps share the backend in this repository. New to Vonage? [Sign up for a Vonage API account](https://dashboard.vonage.com/?utm_source=DEV_REL&utm_medium=github&utm_campaign=vonage-video-react-app) and get some free credit to get you started.
 
@@ -30,7 +30,7 @@ cp backend/.env.example backend/.env   # add your application ID, private key an
 pnpm dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173), create a room, allow your camera and microphone, then open the room link in a second tab. If you see two videos, everything works.
+Open [http://localhost:5173](http://localhost:5173), create a room, allow your camera and microphone, then open the room link in a second tab. When both tabs show both videos, the app is running.
 
 [Getting Started](./docs/GETTING_STARTED.md) walks through every step, including exactly what goes in `backend/.env`.
 
@@ -70,7 +70,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 |---|---|
 | Set up and run the app step by step | [Getting Started](./docs/GETTING_STARTED.md) |
 | Turn features on or off, change the theme or the languages | [Configuration](./docs/CONFIGURATION.md) |
-| Put the app online | [Deploy to Vonage Cloud Runtime](./docs/DEPLOY_VCR.md) |
+| Deploy to production | [Deploy to Vonage Cloud Runtime](./docs/DEPLOY_VCR.md) |
 | Require users to sign in | [Authentication](./docs/AUTHENTICATION.md) |
 | Run the tests | [Testing](./docs/TESTING.md) |
 | Understand how the code is organised | [Architecture](./docs/ARCHITECTURE.md) |
@@ -82,7 +82,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 | [Getting Started](./docs/GETTING_STARTED.md) | Install, configure and run the app on your machine, then test it on other devices |
 | [Features](./docs/FEATURES.md) | Every feature with a screenshot, and why to build on VERA |
 | [Configuration](./docs/CONFIGURATION.md) | Feature flags, languages, theme, and every backend and frontend setting |
-| [Deploy to Vonage Cloud Runtime](./docs/DEPLOY_VCR.md) | Put the app online from your machine or from GitHub Actions |
+| [Deploy to Vonage Cloud Runtime](./docs/DEPLOY_VCR.md) | Deploy to production from GitHub Actions or from your machine |
 | [Authentication](./docs/AUTHENTICATION.md) | Turn sign-in on, and how the OIDC/BFF sign-in works |
 | [Testing](./docs/TESTING.md) | Unit tests, end-to-end tests and screenshot tests |
 | [Architecture](./docs/ARCHITECTURE.md) | Nx workspace structure, projects, libraries and their boundaries |

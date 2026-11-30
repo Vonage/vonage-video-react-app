@@ -103,7 +103,7 @@ pnpm dev
 
 Open [http://localhost:5173](http://localhost:5173). The backend runs on port **3345** and the local login server on **3346**.
 
-**Quick test:** create a room, allow your camera and microphone, then open the room link in a second tab. If you see two videos, everything works.
+**Check it runs:** create a room, allow your camera and microphone, then open the room link in a second tab. When both tabs show both videos, the app is running.
 
 - `pnpm dev frontend` or `pnpm dev backend` runs only one part, without the login server.
 - `pnpm dev debug` lets you attach a debugger to the backend on port 9229.
@@ -126,7 +126,7 @@ Open [http://localhost:5173](http://localhost:5173). The backend runs on port **
 ## Next steps
 
 - [Turn features on or off, change the theme or the languages](./CONFIGURATION.md)
-- [Put the app online](./DEPLOY_VCR.md)
+- [Deploy to production](./DEPLOY_VCR.md)
 - [Require users to sign in](./AUTHENTICATION.md#quick-start)
 - [Run the tests](./TESTING.md)
 
@@ -142,9 +142,9 @@ pnpm start
 
 This builds everything and serves it on port 3345. It copies `backend/.env` into the build, so run it again after you change `.env`.
 
-### Testing on multiple devices
+### Open your local app on other devices
 
-To test the video API across multiple devices, you can use **ngrok** to expose your frontend and backend publicly. Phones need HTTPS for the camera, and ngrok provides it.
+To join calls from phones and other computers while you develop, expose your local frontend and backend with **ngrok**. Phones need HTTPS for the camera, and ngrok provides it.
 
 1. Create an account at [ngrok](https://dashboard.ngrok.com/signup) if you haven't already.
 
@@ -203,7 +203,6 @@ To test the video API across multiple devices, you can use **ngrok** to expose y
 
 6. **Open the provided frontend Forwarding URL** in your browser. This exposes your entire application publicly, allowing devices on any network to access it.
 
-Enjoy testing!
 
 ### Backend for the Android or iOS app
 

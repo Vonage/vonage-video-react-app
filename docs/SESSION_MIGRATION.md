@@ -52,7 +52,7 @@ Because Vonage calls the webhooks from the public internet, it can't reach a bac
 
 1. Start the app locally (`pnpm dev`) — backend on port `3345`, frontend on `5173`.
 
-2. Tunnel the backend with [ngrok](https://dashboard.ngrok.com/get-started/setup/). If you haven't set it up yet, see [Getting Started › Testing on multiple devices](./GETTING_STARTED.md#testing-on-multiple-devices).
+2. Tunnel the backend with [ngrok](https://dashboard.ngrok.com/get-started/setup/). If you haven't set it up yet, see [Getting Started › Open your local app on other devices](./GETTING_STARTED.md#open-your-local-app-on-other-devices).
 
     ``` bash
     ngrok http 3345
