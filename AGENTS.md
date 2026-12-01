@@ -30,8 +30,7 @@ The rest of this document describes **how** to write code. This section describe
 - **Rule:** Review your own diff before opening a PR and be able to justify every removed or modified line. If a line cannot be tied to the task, revert it.
 - **Rule:** No abstraction beyond the task. Three similar lines are better than a premature helper.
 - **Rule:** When you spot a genuine improvement that is out of scope, describe it in the PR description or a review comment and propose it as a follow-up. Do not include it.
-- **Rule:** One concern per PR. If a change covers several topics — a bug fix, a hardening change and a refactor — split it by topic into separate PRs branched from `develop`. A PR that does several things at once cannot be reviewed or partially reverted.
-- **Rule:** A large feature and the infrastructure it needs are two PRs, not one. Land the feature on its own first.
+- **Rule:** A PR has one cohesive goal. Size is not the problem: a 1,500-line PR with a clear goal is easy to review, while a PR mixing unrelated changes is not. If a change looks unrelated to the goal, suggest it to the developer as a separate PR. If the work will go past the 1,500 added lines CI allows, propose a split into stacked PRs that build toward the goal, where each one can be merged and deployed without disrupting `develop` and either delivers part of the value or merges cleanly as groundwork. Temporary changes that let an earlier PR in the stack deliver value are allowed, as long as a later PR in the stack reconciles them. Suggest a feature flag only when no such split is possible.
 
 **Why:** Reviewers here read diffs line by line. Every unrequested line is review cost they did not sign up for, and it obscures the change actually under review. Extra tidying does not read as care — it reads as noise, and it slows every PR down.
 
