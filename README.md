@@ -86,10 +86,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 
 ## Getting Help
 
-- Open an issue on this repository: [GitHub issues](https://github.com/Vonage/vonage-video-react-app/issues)
-- Tweet at us: [@VonageDev on Twitter](https://twitter.com/VonageDev)
-- [Join the Vonage Developer Community Slack](https://developer.vonage.com/community/slack)
-- Email support: [support@api.vonage.com](mailto:support@api.vonage.com)
+If you need help or have questions, reach out to [support@api.vonage.com](mailto:support@api.vonage.com).
 
 ## Contributing
 
