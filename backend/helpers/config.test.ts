@@ -107,13 +107,13 @@ describe('loadConfig', () => {
     expect(config.authEnabled).toBe(false);
   });
 
-  test('should accept an empty SESSION_KEY_SECRET when AUTH_ENABLED is not true', () => {
+  test('should throw when SESSION_KEY_SECRET is empty, even with AUTH_ENABLED unset', () => {
     process.env.VIDEO_SERVICE_PROVIDER = 'opentok';
     process.env.OT_API_KEY = 'test-key';
     process.env.OT_API_SECRET = 'test-secret';
     process.env.SESSION_KEY_SECRET = '';
 
-    expect(loadConfig().sessionKeySecret).toBe('');
+    expect(() => loadConfig()).toThrow(/SESSION_KEY_SECRET is required/);
   });
 
   describe('when AUTH_ENABLED is true', () => {
@@ -141,14 +141,6 @@ describe('loadConfig', () => {
       process.env.AUTH_HEADER_NAME = 'authorization';
       process.env.AUTH_SCHEME = 'Bearer';
       process.env.SESSION_KEY_SECRET = 'test-session-key-secret';
-    });
-
-    test('should throw when SESSION_KEY_SECRET is empty', () => {
-      process.env.SESSION_KEY_SECRET = '';
-
-      expect(() => loadConfig()).toThrow(
-        /SESSION_KEY_SECRET is required when AUTH_ENABLED is true/
-      );
     });
 
     test.each([

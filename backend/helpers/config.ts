@@ -7,7 +7,7 @@ import CorsConfigSchema, {
 } from '../middleware/corsMiddleware/schemas/CorsConfig.schema';
 import { fileURLToPath } from 'node:url';
 import assertCorsMatchesAuth from './assertCorsMatchesAuth';
-import assertSessionKeySecretMatchesAuth from './assertSessionKeySecretMatchesAuth';
+import assertSessionKeySecret from './assertSessionKeySecret';
 
 /**
  * The runtimeDirectory works different on CJS and ESM
@@ -33,7 +33,7 @@ const loadConfig = (): Config => {
   const corsConfig = loadCorsConfig();
 
   assertCorsMatchesAuth({ authConfig, corsConfig });
-  assertSessionKeySecretMatchesAuth({ authConfig, sessionKeySecret });
+  assertSessionKeySecret(sessionKeySecret);
 
   const feedbackConfig: FeedbackConfig = {
     url: process.env.JIRA_URL,

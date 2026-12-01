@@ -7,8 +7,11 @@ import createVideoHandler from '../videoHandler/createVideoHandler';
 import { TokenRole } from '@api-lib/types';
 
 const mockApiKey = 'test-api-key';
+const mockSigningSecret = 'test-signing-secret';
 const mockSessionId = '1_MX4xMjM0NTY3OH4-VGh1IEZlYiAyNyAwODozMjozNCBQU1QgMjAyMH4wLjI0NDYxMjE';
-const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockApiKey, { algorithm: 'HS256' });
+const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockSigningSecret, {
+  algorithm: 'HS256',
+});
 
 const h = vi.hoisted(() => ({
   createSessionSpy: vi.fn(),
@@ -156,6 +159,7 @@ describe('createVideoHandler', () => {
         '/video',
         createVideoHandler({
           auth: { authType: 'apiKey', apiKey: mockApiKey, apiSecret: 'test-api-secret' },
+          sessionSigning: { secret: mockSigningSecret },
           handlersConfig: {
             createSession: { addDefaults: () => ({ isPastStartAllowed: false }) },
           },
@@ -788,6 +792,7 @@ function createTestApp(
       apiKey: mockApiKey,
       apiSecret: 'test-api-secret',
     },
+    sessionSigning: { secret: mockSigningSecret },
   });
 
   if (setupHandler) {

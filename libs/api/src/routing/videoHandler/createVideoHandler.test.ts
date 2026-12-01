@@ -8,8 +8,11 @@ import { TokenRole } from '@api-lib/types';
 import type { NextResult } from '../videoRouter';
 
 const mockApiKey = 'test-api-key';
+const mockSigningSecret = 'test-signing-secret';
 const mockSessionId = '1_MX4xMjM0NTY3OH4-VGh1IEZlYiAyNyAwODozMjozNCBQU1QgMjAyMH4wLjI0NDYxMjE';
-const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockApiKey, { algorithm: 'HS256' });
+const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockSigningSecret, {
+  algorithm: 'HS256',
+});
 
 const h = vi.hoisted(() => ({
   createSessionSpy: vi.fn(),
@@ -460,6 +463,7 @@ describe('createVideoHandler', () => {
             apiKey: mockApiKey,
             apiSecret: 'test-api-secret',
           },
+          sessionSigning: { secret: mockSigningSecret },
         })
           .transform$('createSession', () => ({
             sessionOptions: { location: '12.34.56.78' },
@@ -493,6 +497,7 @@ describe('createVideoHandler', () => {
             apiKey: mockApiKey,
             apiSecret: 'test-api-secret',
           },
+          sessionSigning: { secret: mockSigningSecret },
         })
           .use$('searchArchives', actionMiddlewareSpy)
           .override$('searchArchives', () => ({ items: [], count: 0 }))
@@ -539,6 +544,7 @@ function createTestApp() {
       apiKey: mockApiKey,
       apiSecret: 'test-api-secret',
     },
+    sessionSigning: { secret: mockSigningSecret },
   });
 
   app.use('/video', handler);

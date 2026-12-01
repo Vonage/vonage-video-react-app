@@ -33,9 +33,7 @@ export const videoHandler = createVideoHandler<VideoRouteContext, object>({
   videoParams: {
     videoHost: process.env.VONAGE_VIDEO_HOST,
   },
-  sessionSigning: process.env.SESSION_KEY_SECRET
-    ? { secret: process.env.SESSION_KEY_SECRET }
-    : undefined,
+  sessionSigning: { secret: process.env.SESSION_KEY_SECRET! },
 
   /**
    * Adds the default values for the different video methods.
