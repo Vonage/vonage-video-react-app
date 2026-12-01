@@ -9,7 +9,7 @@ Use `/deploy-vcr`.
 
 VCR hosts VERA in production: one instance serves the backend and the built frontend over HTTPS, and is the backend for the iOS and Android apps.
 
-There are two ways, both in `docs/DEPLOY_VCR.md`. Do "Before you start" first for either one.
+`docs/DEPLOY_VCR.md` shows two ways to deploy. Do "Before you start" first for either one.
 
 | Way | Section |
 |---|---|
@@ -21,4 +21,4 @@ Rules that always apply:
 
 - Use a separate Vonage application for VCR. `vcr app generate-keys` replaces the key of the application it runs on.
 - Never set `VCR_PORT` in `backend/.env`.
-- `pnpm vcr:dev` always deploys with sign-in off. The GitHub Actions deploy follows `AUTH_ENABLED`; see `docs/AUTHENTICATION.md` › Quick start.
+- `pnpm vcr:dev` sets `AUTH_ENABLED='false'` in the build. The GitHub Actions deploy follows `AUTH_ENABLED`; see `docs/AUTHENTICATION.md` › Quick start.

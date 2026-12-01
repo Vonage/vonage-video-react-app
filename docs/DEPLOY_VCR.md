@@ -2,10 +2,10 @@
 
 [Vonage Cloud Runtime](https://developer.vonage.com/en/vonage-cloud-runtime/overview) (VCR) hosts VERA in production. One instance serves the backend and the built frontend over HTTPS, and is also the backend for the iOS and Android apps. On VCR, the backend stores room sessions in VCR's storage. On any other host it keeps them in memory, so to host elsewhere, implement the `SessionStorage` interface in `backend/storage/sessionStorage.ts` for your datastore.
 
-There are two ways to deploy:
+This guide shows two ways to deploy:
 
-- **From GitHub Actions**, on every merge into `main`. Use this for production; sign-in can be turned on.
-- **From your machine**, with `pnpm vcr:dev`. It deploys your working copy, with sign-in off.
+- **From GitHub Actions**, with a workflow that deploys every merge into `main`.
+- **From your machine**, with `pnpm vcr:dev`, which deploys your working copy.
 
 Sign-in follows `AUTH_ENABLED`; see [Authentication › Quick start](./AUTHENTICATION.md#quick-start).
 
@@ -48,7 +48,7 @@ Sign-in follows `AUTH_ENABLED`; see [Authentication › Quick start](./AUTHENTIC
 
 Good to know:
 
-- **Sign-in is always off** on an instance deployed this way, whatever `backend/.env` says. Deploy from GitHub Actions to run with sign-in.
+- `pnpm vcr:dev` sets `AUTH_ENABLED='false'` in the build, whatever `backend/.env` says.
 - `backend/.env` needs working Vonage credentials and a `SESSION_KEY_SECRET`. It must **not** contain `VCR_PORT`; VCR sets that itself.
 - `frontend/.env` is included in the build too. Clear anything there you don't want deployed, and leave `API_URL` empty.
 - If your pnpm version isn't exactly 12.11.2, the build installs that version globally on your machine.
@@ -126,7 +126,7 @@ One workflow deploys every push to `main`, so whatever gets merged goes live. It
 Good to know:
 
 - The workflow deploys to project `vonage-video-react-app`, instance `vera`, in region `aws.euw1`. To change them, edit the `sed` line and the `--region` and `--graphql-endpoint` values.
-- The other backend values (sign-in off, `CORS_ALLOWED_ORIGINS='*'`, the sign-in defaults) come from `backend/.env.example` and `env.defaults.sh`. To change one, add it to the `printf` line, with its value in a GitHub secret if it is sensitive.
+- The other backend values (`AUTH_ENABLED`, `CORS_ALLOWED_ORIGINS`, the sign-in defaults) come from `backend/.env.example` and `env.defaults.sh`. To change one, add it to the `printf` line, with its value in a GitHub secret if it is sensitive.
 
 ## Use it from the mobile apps
 

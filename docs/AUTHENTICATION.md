@@ -26,7 +26,7 @@ Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment
 3. Set `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET` to new secrets for that environment.
 4. List the origin your app is served from in `CORS_ALLOWED_ORIGINS`. With an `https` redirect URI the server refuses to start with `*`.
 
-[Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md) covers where those settings go for a deployed app. `pnpm vcr:dev` always deploys with sign-in off. With the GitHub Actions deploy, add the values to the step that writes `backend/.env`, with the secrets in GitHub secrets.
+[Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md) covers where those settings go for a deployed app. `pnpm vcr:dev` sets `AUTH_ENABLED='false'` in the build. With the GitHub Actions deploy, add the values to the step that writes `backend/.env`, with the secrets in GitHub secrets.
 
 The rest of this page explains how sign-in works and lists every setting.
 
