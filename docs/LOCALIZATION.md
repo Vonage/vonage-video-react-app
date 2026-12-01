@@ -54,4 +54,4 @@ Set `localizationSettings.supportedLanguages` and `localizationSettings.fallback
 7. Add it to the accepted values in [Configuration › Internationalisation](./CONFIGURATION.md#internationalisation) and to the table above.
 8. Run `pnpm test:frontend localeParity.spec` and `pnpm test:frontend detectLanguage.spec`.
 
-Changing `libs/common` also changes its package hash. See [Contributing › Git hooks](./CONTRIBUTING.md#git-hooks).
+Changing `libs/common` also changes its package hash. See [Testing › What runs automatically](./TESTING.md#what-runs-automatically).

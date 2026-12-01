@@ -13,30 +13,11 @@ To set expectations clearly, contributions are accepted when they:
 
 Contributions are declined or returned when they arrive as large undiscussed diffs, skip the issue-first step, bundle multiple unrelated changes, or cannot be explained by the contributor.
 
-## Agent instructions and symlinks
-
-The coding conventions live in `AGENTS.md` at the repository root. `CLAUDE.md`, `GEMINI.md`,
-`.cursorrules`, `.windsurfrules` and `.github/copilot-instructions.md` are symlinks to it, so every
-assistant reads the same rules. The task guides are [Agent Skills](https://agentskills.io/specification)
-in `.agents/skills/`, and `.claude/skills` and `.kiro/skills` are symlinks to that folder.
-
-Git only checks symlinks out as links when `core.symlinks` is enabled, which on Windows also
-requires Developer Mode. Without it, each of those paths is checked out as a small text file whose
-contents are the target path, and an assistant reading one silently gets no rules at all, with no
-error. If you work on Windows, confirm with:
-
-```sh
-git config --get core.symlinks
-readlink AGENTS.md
-```
-
-`AGENTS.md` is a regular file and should print nothing for `readlink`; `readlink CLAUDE.md` and
-`readlink .claude/skills` should each print their target.
-
 ## Getting Started
 Before you begin, please review the following:
 - Read our [Code of Conduct](../CODE_OF_CONDUCT.md) to understand our community standards.
-- Check the [README.md](../README.md) for an overview of the project, and [Getting Started](./GETTING_STARTED.md) for the setup instructions.
+- Check the [README.md](../README.md) for an overview of the project, and [Getting Started](./GETTING_STARTED.md) for the setup instructions, including the [package manager](./GETTING_STARTED.md#package-manager).
+- Read [Testing › What runs automatically](./TESTING.md#what-runs-automatically) for the git hooks and [Code Style › AI assistants](./CODE_STYLE.md#ai-assistants) for the agent instructions.
 - Browse the [open issues](https://github.com/Vonage/vonage-video-react-app/issues) to see what needs attention.
 
 ## Contributing
@@ -120,27 +101,4 @@ Internally, we use Jira for issue tracking. Internal branches use the format `DE
 
 Releases are tagged `vMAJOR.MINOR.PATCH`, for example `v1.7.1`. We follow [Semantic Versioning](https://semver.org/).
 
-The team's CI and shared deployments are described in [Vonage CI](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/VONAGE_CI.md).
-
-### Git hooks
-
-- Commits and pushes run the checks in [Testing › What runs automatically](./TESTING.md#what-runs-automatically); `pnpm lint:fix` fixes most commit failures. Don't skip them with `--no-verify`; CI runs the same checks.
-- **`video-reference-apps-common hash check failed`:** you changed `libs/common`. Merge `origin/develop`, run `pnpm nx run common:hash:update` and commit `libs/common/manifest.json`.
-- **`docs/DEPENDENCIES.md does not match package.json`:** run `pnpm install` and `pnpm dependencies:update`, then commit `docs/DEPENDENCIES.md`.
-- **`<package> is not installed`:** run `pnpm install`.
-
-### Package manager
-
-pnpm installs the dependencies, and `pnpm-lock.yaml` is the only lockfile ([setup](./GETTING_STARTED.md#1-install-the-tools)). pnpm 12+ is required: earlier versions don't set the executable bit on package binaries, so scripts fail with "Permission denied". Don't use `corepack enable`, which ships pnpm 11.
-
-#### Still want to use yarn?
-
-Once pnpm has installed the dependencies, yarn can run the scripts (`yarn dev`, `yarn test:frontend`, `yarn nx run-many -t build`); `yarn run` doesn't read the lockfile. `yarn install` and `npm install` stop with a message pointing here. If a [corepack](https://nodejs.org/api/corepack.html)-managed yarn refuses because `packageManager` is pnpm, use pnpm or a global yarn.
-
-#### Upgrading an existing checkout
-
-If `node_modules` was installed with yarn or npm, any script offers to run `pnpm install` for you.
-
-#### Going back to yarn entirely
-
-`yarn migrate:yarn` prints the plan, and `yarn migrate:yarn --yes` applies it: it restores `resolutions` from the pnpm overrides, resets `packageManager`, removes the install guard, deletes `pnpm-lock.yaml` and `pnpm-workspace.yaml`, and runs `yarn install`. The new `yarn.lock` can differ from the pnpm versions in transitive dependencies. The script doesn't change the files that call pnpm (CI workflows, git hooks, test scripts); it lists them so you can restore their yarn versions from git history.
+The team's CI and shared deployments are described in [Vonage team](./VONAGE_TEAM.md).

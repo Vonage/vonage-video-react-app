@@ -90,7 +90,7 @@ If you need help or have questions, reach out to [support@api.vonage.com](mailto
 
 ## Contributing
 
-We welcome contributions. Read the [Contributing guide](./docs/CONTRIBUTING.md) and the [Code of Conduct](./CODE_OF_CONDUCT.md) first. The Vonage Video team maintains this repository ([MAINTAINERS.md](https://github.com/Vonage/vonage-video-react-app/blob/main/MAINTAINERS.md)); its CI and shared deployments are in [Vonage CI](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/VONAGE_CI.md).
+We welcome contributions. Read the [Contributing guide](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/CONTRIBUTING.md) and the [Code of Conduct](https://github.com/Vonage/vonage-video-react-app/blob/main/CODE_OF_CONDUCT.md) first. The Vonage Video team maintains this repository ([MAINTAINERS.md](https://github.com/Vonage/vonage-video-react-app/blob/main/MAINTAINERS.md)); its CI and shared deployments are in [Vonage team](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/VONAGE_TEAM.md).
 
 ## Further Reading
 

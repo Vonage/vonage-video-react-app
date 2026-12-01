@@ -35,7 +35,7 @@ The steps live in `docs/GETTING_STARTED.md`. Follow the section for what the che
 - Phones, the Android or iOS backend, Storybook, `pnpm start`: "More ways to run" in `docs/GETTING_STARTED.md`.
 - Features, theme or backend URL: `/configure`.
 - Cloud deploy: `/deploy-vcr`.
-- Git hooks and the `libs/common` hash check: `docs/CONTRIBUTING.md` › Git hooks.
+- Git hooks and the `libs/common` hash check: `docs/TESTING.md` › What runs automatically.
 
 ## Remember
 

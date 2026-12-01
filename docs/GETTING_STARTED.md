@@ -7,7 +7,7 @@ From a fresh copy of the code to a video call on your machine. Run every command
 ## 1. Install the tools
 
 - **Node.js 22.13+ or 24+.** With [nvm](https://github.com/creationix/nvm): `nvm install && nvm use` (reads `.nvmrc`).
-- **pnpm 12+:** `npm i -g pnpm@12.11.2`. Not `corepack enable`, which installs pnpm 11 ([why](./CONTRIBUTING.md#package-manager)).
+- **pnpm 12+:** `npm i -g pnpm@12.11.2`. Not `corepack enable`, which installs pnpm 11 ([why](#package-manager)).
 
 Check with `node -v` and `pnpm -v`.
 
@@ -202,3 +202,19 @@ pnpm storybook ui
 ```
 
 This will start the Storybook dev server at [http://localhost:6007](http://localhost:6007).
+
+## Package manager
+
+pnpm installs the dependencies, and `pnpm-lock.yaml` is the only lockfile ([setup](#1-install-the-tools)). pnpm 12+ is required: earlier versions don't set the executable bit on package binaries, so scripts fail with "Permission denied". Don't use `corepack enable`, which ships pnpm 11.
+
+### Still want to use yarn?
+
+Once pnpm has installed the dependencies, yarn can run the scripts (`yarn dev`, `yarn test:frontend`, `yarn nx run-many -t build`); `yarn run` doesn't read the lockfile. `yarn install` and `npm install` stop with a message pointing here. If a [corepack](https://nodejs.org/api/corepack.html)-managed yarn refuses because `packageManager` is pnpm, use pnpm or a global yarn.
+
+### Upgrading an existing checkout
+
+If `node_modules` was installed with yarn or npm, any script offers to run `pnpm install` for you.
+
+### Going back to yarn entirely
+
+`yarn migrate:yarn` prints the plan, and `yarn migrate:yarn --yes` applies it: it restores `resolutions` from the pnpm overrides, resets `packageManager`, removes the install guard, deletes `pnpm-lock.yaml` and `pnpm-workspace.yaml`, and runs `yarn install`. The new `yarn.lock` can differ from the pnpm versions in transitive dependencies. The script doesn't change the files that call pnpm (CI workflows, git hooks, test scripts); it lists them so you can restore their yarn versions from git history.
