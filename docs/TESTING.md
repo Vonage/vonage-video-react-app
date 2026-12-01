@@ -101,7 +101,7 @@ Wait until the page is ready (fonts loaded, videos playing, no tooltips), run `p
 | When | What runs | Run it yourself with |
 |---|---|---|
 | Before a commit | type check, lint, formatting check | `pnpm nx run-many -t ts-check`, `pnpm lint`, `pnpm prettier . --check` (fix: `pnpm lint:fix`) |
-| Before a push | all unit tests + `libs/common` hash check (VERA repository only) + `docs/DEPENDENCIES.md` check | `pnpm test`, `pnpm nx run common:hash:check`, `pnpm dependencies:check` |
+| Before a push | all unit tests + `docs/DEPENDENCIES.md` check | `pnpm test`, `pnpm dependencies:check` |
 | Pull request CI | unit tests for every project, end-to-end on Chrome, Firefox and Mobile Chrome, sign-in tests, lint, types, formatting, file names, licences | same as above |
 
 For one project: `pnpm nx run-many -t ts-check -p frontend` or `pnpm lint:fix frontend`.
@@ -109,7 +109,6 @@ For one project: `pnpm nx run-many -t ts-check -p frontend` or `pnpm lint:fix fr
 The commit and push checks are git hooks. Don't skip them with `--no-verify`; CI runs the same checks. When one fails:
 
 - **Commit check:** `pnpm lint:fix` fixes most failures.
-- **`video-reference-apps-common hash check failed`:** you changed `libs/common`. Merge `origin/develop`, run `pnpm nx run common:hash:update` and commit `libs/common/manifest.json`.
 - **`docs/DEPENDENCIES.md does not match package.json`:** run `pnpm install` and `pnpm dependencies:update`, then commit `docs/DEPENDENCIES.md`.
 - **`<package> is not installed`:** run `pnpm install`.
 
@@ -117,5 +116,5 @@ The commit and push checks are git hooks. Don't skip them with `--no-verify`; CI
 
 - **Screenshot test** → [Screenshot tests](#screenshot-tests).
 - **Only Firefox or Mobile Chrome** → run `cd integration-tests && npx playwright test <spec> --project=firefox`.
-- **Hash or `docs/DEPENDENCIES.md` check** → [What runs automatically](#what-runs-automatically).
+- **`docs/DEPENDENCIES.md` check** → [What runs automatically](#what-runs-automatically).
 - **End-to-end tests skipped on a fork** → expected; they need repo secrets.

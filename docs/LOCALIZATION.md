@@ -53,5 +53,3 @@ Set `localizationSettings.supportedLanguages` and `localizationSettings.fallback
 6. Add the code to `localizationSettings.supportedLanguages` in `app-config.json` and run `pnpm sync:env`.
 7. Add it to the accepted values in [Configuration › Internationalisation](./CONFIGURATION.md#internationalisation) and to the table above.
 8. Run `pnpm test:frontend localeParity.spec` and `pnpm test:frontend detectLanguage.spec`.
-
-Changing `libs/common` also changes its package hash. See [Testing › What runs automatically](./TESTING.md#what-runs-automatically).

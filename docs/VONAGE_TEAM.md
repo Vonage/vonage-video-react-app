@@ -27,6 +27,10 @@ This page is for the Vonage Video team: the deploys on Vonage's own VCR account.
 | VCR main deploy (`vcr-gha.yml`) | `https://<APP_HOST>`, filled by the deploy workflow |
 | VCR per-PR deploy | The PR instance URL, set by the workflow |
 
+## `libs/common` hash check
+
+The pre-push hook also runs `pnpm nx run common:hash:check`, which fails with `video-reference-apps-common hash check failed` when you changed `libs/common`, for example when adding a language. Merge `origin/develop`, run `pnpm nx run common:hash:update` and commit `libs/common/manifest.json`.
+
 ## Problems
 
 | You see | Fix |
