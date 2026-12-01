@@ -6,7 +6,7 @@ For initial setup instructions (creating `.env` files, obtaining credentials), s
 
 ## Common changes
 
-Don't change code in `frontend/src` to turn a feature on or off. Change `app-config.json` (for everyone) or `frontend/.env` (only for you).
+Features such as chat, captions and recording are turned on or off with the settings in the tables below. Set one in `app-config.json` to change it for everyone, or in `frontend/.env` to change it only on your machine. To add a setting for a new feature, follow [`.agents/skills/feature-flag/SKILL.md`](../.agents/skills/feature-flag/SKILL.md).
 
 | I want to… | Do this |
 |---|---|

@@ -22,7 +22,7 @@ The steps live in `docs/CONFIGURATION.md`:
 
 Rules that always apply:
 
-- Don't change code in `frontend/src` to turn a feature on or off.
+- An existing feature is turned on or off through its setting in `app-config.json` (everyone) or `frontend/.env` (this machine only). Adding a setting for new code is `/feature-flag`.
 - Never edit `env.sh` by hand. Edit `app-config.json`, then `pnpm sync:env`.
 - Restart `pnpm dev` after every change.
 - A theme change also changes screenshot tests: `/record-snapshots`.
