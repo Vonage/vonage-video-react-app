@@ -75,17 +75,11 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 | Run the tests | [Testing](./docs/TESTING.md) |
 | Understand how the code is organised | [Architecture](./docs/ARCHITECTURE.md) |
 
-## Documentation
+## More guides
 
 | Guide | Description |
 |---|---|
-| [Getting Started](./docs/GETTING_STARTED.md) | Install, configure and run the app on your machine, then test it on other devices |
 | [Features](./docs/FEATURES.md) | Every feature with a screenshot, and why to build on VERA |
-| [Configuration](./docs/CONFIGURATION.md) | Feature flags, languages, theme, and every backend and frontend setting |
-| [Deploy to Vonage Cloud Runtime](./docs/DEPLOY_VCR.md) | Deploy to production from GitHub Actions or from your machine |
-| [Authentication](./docs/AUTHENTICATION.md) | Turn sign-in on, and how the OIDC/BFF sign-in works |
-| [Testing](./docs/TESTING.md) | Unit tests, end-to-end tests and screenshot tests |
-| [Architecture](./docs/ARCHITECTURE.md) | Nx workspace structure, projects, libraries and their boundaries |
 | [Localization](./docs/LOCALIZATION.md) | Shipped languages, adding strings and adding a language |
 | [Session Migration](./docs/SESSION_MIGRATION.md) | Server rotation support and archive recovery |
 | [Code Style](./docs/CODE_STYLE.md) | Linting, formatting, file names and doc generation |
