@@ -16,7 +16,7 @@ VCR hosts VERA in production: one instance serves the backend and the built fron
 | From your machine: `cp vcr.yml.example vcr-dev.yml`, set `application-id`, `pnpm vcr:dev` | Deploy from your machine |
 | From GitHub Actions: add six repository secrets and one workflow file; every push to `main` deploys | Deploy from GitHub Actions |
 | A deploy that fails | Problems |
-| Pull request previews (`vcr:deploy` / `vcr:remove` comments), the shared `dev` and production instances (Vonage team) | `docs/VONAGE_TEAM.md` |
+| [VONAGE] Pull request previews (`vcr:deploy` / `vcr:remove` comments), the shared `dev` and production instances (Vonage team) | `docs/VONAGE_TEAM.md` |
 
 Rules that always apply:
 

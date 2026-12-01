@@ -35,10 +35,11 @@ The steps live in `docs/GETTING_STARTED.md`. Follow the section for what the che
 - Phones, the Android or iOS backend, Storybook, `pnpm start`: "More ways to run" in `docs/GETTING_STARTED.md`.
 - Features, theme or backend URL: `/configure`.
 - Cloud deploy: `/deploy-vcr`.
-- Git hooks: `docs/TESTING.md` › What runs automatically. The `libs/common` hash check: `docs/VONAGE_TEAM.md`.
+- Git hooks: `docs/TESTING.md` › What runs automatically.
+- [VONAGE] The `libs/common` hash check: `docs/VONAGE_TEAM.md`.
 
 ## Remember
 
 - Never commit `backend/.env`, `frontend/.env`, `vcr-dev.yml` or `integration-tests/auth/backend.env`.
 - Don't edit `env.sh` by hand; it is generated.
-- Pull requests go to `develop`, not `main`.
+- [VONAGE] Pull requests go to `develop`, not `main`.

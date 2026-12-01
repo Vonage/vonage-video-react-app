@@ -42,5 +42,6 @@
     { "file": "package.json", "path": ["scripts", "common:hash:update"] },
     { "file": "package.json", "path": ["scriptsInfo", "publish:package"] },
     { "file": "package.json", "path": ["scriptsInfo", "prepare:package"] }
-  ]
+  ],
+  "removeTaggedLines": "[VONAGE]"
 }
