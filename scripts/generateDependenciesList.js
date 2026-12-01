@@ -36,8 +36,8 @@ ${createMarkdownList(devDependencies).join('\n')}
 
 const createMarkdownList = (dependencies) => {
   return Object.keys(dependencies)
-    .toSorted((first, second) => first.localeCompare(second))
-    .map((name) => {
+    .toSorted((first, second) => first.localeCompare(second, 'en'))
+    .map(function toMarkdownLine(name) {
       const description = readInstalledDescription(name);
       const link = `- [${name}](https://www.npmjs.com/package/${name})`;
       return description ? `${link} ${description}` : link;

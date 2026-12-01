@@ -6,19 +6,19 @@ This guide takes you from a fresh copy of the code to a video call running on yo
 
 ## 1. Install the tools
 
-- **Node.js 22.** With [nvm](https://github.com/creationix/nvm), run `nvm install && nvm use`; it reads the version from `.nvmrc`.
+- **Node.js 22.13 or newer, or 24 or newer.** With [nvm](https://github.com/creationix/nvm), run `nvm install && nvm use`; it reads the version from `.nvmrc`.
 - **pnpm 12 or newer:**
 
   ```bash
   npm i -g pnpm@12.11.2
   ```
 
-  Avoid `corepack enable` for this project. Corepack currently ships pnpm 11, which does not set the executable bit on package binaries, so scripts fail with "Permission denied".
+  Don't use `corepack enable`: it installs pnpm 11, which is too old for this project. See [Contributing › Package manager](./CONTRIBUTING.md#package-manager).
 
 Check what you have:
 
 ```bash
-node -v   # v22.x
+node -v   # v22.13 or newer, or v24 or newer
 pnpm -v   # 12 or newer
 ```
 
@@ -61,9 +61,9 @@ You need two things from it in step 4: the **Application ID** and the **private 
 pnpm install
 ```
 
-- pnpm is the only way to install. `yarn install` and `npm install` are blocked on purpose and tell you so, because a second lockfile would drift from `pnpm-lock.yaml`.
+- pnpm is the only way to install. `yarn install` and `npm install` stop with an error.
 - The first install also downloads the browsers for the end-to-end tests, so it can take a few minutes.
-- Installed an older checkout with yarn? Any `pnpm` script notices and offers to run `pnpm install` for you. Accept it.
+- If `node_modules` was installed with yarn or npm, any `pnpm` script offers to run `pnpm install` for you. Accept it.
 
 ## 4. Create `backend/.env`
 
@@ -72,10 +72,9 @@ cp backend/.env.example backend/.env
 pnpm generate:secret     # prints a random secret on the last line
 ```
 
-Open `backend/.env` and fill in:
+Open `backend/.env` and fill in these three values:
 
 ```ini
-VIDEO_SERVICE_PROVIDER='vonage'
 VONAGE_APP_ID='<your application id>'
 VONAGE_PRIVATE_KEY='-----BEGIN PRIVATE KEY-----
 ...paste the whole key file here...
@@ -85,10 +84,11 @@ SESSION_KEY_SECRET='<the secret from pnpm generate:secret>'
 
 - **`VONAGE_APP_ID`** is on the [Applications page](https://dashboard.vonage.com/applications).
 - **`VONAGE_PRIVATE_KEY`** is the content of the key file you downloaded, inside single quotes. Paste the key itself, not the path to the file.
-- **`SESSION_KEY_SECRET`** signs session keys. Use a new secret for each variable and each environment.
+- **`SESSION_KEY_SECRET`** signs the session key in each room link. Use a different secret on each machine and deployment, and a different one again for `AUTH_COOKIE_SECRET` if you turn on sign-in.
 
 The rest of the example file already works locally:
 
+- `VIDEO_SERVICE_PROVIDER='vonage'` is already set.
 - `backend/.env.example` sets `AUTH_ENABLED='false'`. To require sign-in, see [Authentication › Quick start](./AUTHENTICATION.md#quick-start).
 - `CORS_ALLOWED_ORIGINS='*'` is right for local work. An empty value stops the backend.
 - Never set `VCR_PORT` on your machine. It is only for Vonage Cloud Runtime.
@@ -101,11 +101,11 @@ Never commit `backend/.env`, and never share the key or the secrets. Every other
 pnpm dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). The backend runs on port **3345** and the local OIDC provider on **3346**.
+Open [http://localhost:5173](http://localhost:5173). The backend runs on port **3345**. `apps/local-oidc`, a local sign-in server used only when sign-in is on (see [Authentication › On your machine](./AUTHENTICATION.md#on-your-machine)), runs on **3346**.
 
 **Check it runs:** create a room, allow your camera and microphone, then open the room link in a second tab. When both tabs show both videos, the app is running.
 
-- `pnpm dev frontend` or `pnpm dev backend` runs only one part, without the local OIDC provider.
+- `pnpm dev frontend` or `pnpm dev backend` runs only one part, without `apps/local-oidc`.
 - `pnpm dev debug` lets you attach a debugger to the backend on port 9229.
 
 ## Something went wrong?
@@ -116,9 +116,9 @@ Open [http://localhost:5173](http://localhost:5173). The backend runs on port **
 | `pnpm … is too old` or `Permission denied` | `npm i -g pnpm@12.11.2`, then `pnpm install`. |
 | `Missing config values for Vonage` | Fill `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY` in `backend/.env`. |
 | `ZodError`, `authCookieSecret` or `SESSION_KEY_SECRET` error at startup | See [Authentication › Troubleshooting](./AUTHENTICATION.md#5-troubleshooting). |
-| The page can't reach `localhost:3346` | Sign-in is on but the local OIDC provider isn't running. Use plain `pnpm dev`, or turn sign-in off. |
+| The page can't reach `localhost:3346` | Sign-in is on but `apps/local-oidc` isn't running. Use plain `pnpm dev`, or turn sign-in off. |
 | `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going. Find and stop it: `lsof -iTCP:3345 -sTCP:LISTEN`. |
-| `yarn: command not found` | The git hooks, a few scripts (`ts-check`, `quality-check`, `test:ui`, `test:core`, `test:common`, `test:api`, `common:hash:update`, and `test:backend` without a file) and the Playwright auto-start still call `yarn` internally. Use the pnpm commands in [Testing](./TESTING.md), which avoid it. For the git hooks and the sign-in tests there is no pnpm-only way yet, so install yarn until those are switched to pnpm. |
+| `yarn: command not found` | The git hooks, the Playwright auto-start and these scripts call `yarn`: `ts-check`, `quality-check`, `test:ui`, `test:core`, `test:common`, `test:api`, and `test:backend` without a file or with `coverage`. Use the pnpm commands in [Testing](./TESTING.md) instead. To commit, push or run the sign-in tests, install yarn. |
 | A setting change does nothing | See [Configuration › My change does nothing](./CONFIGURATION.md#my-change-does-nothing). |
 
 ## Next steps

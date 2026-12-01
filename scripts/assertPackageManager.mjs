@@ -69,7 +69,7 @@ process.stderr.write(
     '  run the script with pnpm instead (for example `pnpm dev`), or use a globally installed',
     '  classic yarn.',
     '',
-    '  Setup guide: README.md → Package manager',
+    '  Setup guide: docs/CONTRIBUTING.md → Package manager',
     '',
     '',
   ].join('\n')

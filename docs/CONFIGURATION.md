@@ -6,7 +6,7 @@ For initial setup instructions (creating `.env` files, obtaining credentials), s
 
 ## Common changes
 
-Features such as chat, captions and recording are turned on or off with the settings in the tables below. Set one in `app-config.json` to change it for everyone, or in `frontend/.env` to change it only on your machine. To add a setting for a new feature, follow [`.agents/skills/feature-flag/SKILL.md`](../.agents/skills/feature-flag/SKILL.md).
+Frontend settings live in `app-config.json`, and `pnpm sync:env` turns it into the generated `env.sh` that the app reads. Features such as chat, captions and recording are turned on or off with the settings in the tables below. Set one in `app-config.json` to change it for everyone, or in `frontend/.env` to change it only on your machine. To add a setting for a new feature, follow the step-by-step guide in [`.agents/skills/feature-flag/SKILL.md`](../.agents/skills/feature-flag/SKILL.md), which AI assistants also use.
 
 | I want to… | Do this |
 |---|---|
@@ -96,7 +96,7 @@ OT_API_SECRET='your-api-secret'
 |---|---|
 | Local (`backend/.env.example`) | `*` |
 | CI (`run-tests.yml`) and backend unit tests | `*` |
-| Your own deployment ([Deploy to VCR](./DEPLOY_VCR.md)) | `*` from `backend/.env.example`, or the `https` origins your app is served from |
+| Your own deployment ([Deploy to VCR](./DEPLOY_VCR.md)) | The `https` origins your app is served from |
 
 Include the origin the app is served from when it differs from the backend's, and every site that embeds `<vera-room>`. Native mobile apps don't send an `Origin` header and aren't affected. With auth on, requests from an origin outside this list are also rejected with `403`.
 
@@ -141,16 +141,7 @@ Frontend settings control the browser application. They define which features ar
 
 The source of truth is [`app-config.json`](../app-config.json), a unified, platform-agnostic config shared across the Vonage Video web, iOS, and Android apps. The build tooling (dev/build/test) reads [`env.sh`](../env.sh), which is **generated** from `app-config.json`. Do not edit `env.sh` by hand — it is overwritten on every sync.
 
-To change a setting:
-
-1. Edit the relevant value in [`app-config.json`](../app-config.json).
-2. Regenerate `env.sh`:
-
-   ```bash
-   pnpm sync:env
-   ```
-
-3. Restart the app or trigger a new build.
+To change a setting, see [Common changes](#common-changes).
 
 How a setting gets to the app:
 
@@ -176,8 +167,6 @@ How a setting gets to the app:
 
 The generator maps each key that has an `x-envVar` in [`specs/app-config.schema.json`](../specs/app-config.schema.json) to that `env.sh` variable, joins lists with `|`, and serializes types into shell format. An optional key missing from `app-config.json` is left out of `env.sh`, so the app uses its default. The tables below use the `env.sh` variable names.
 
-> **Note:** Changes are applied at build time. After `pnpm sync:env`, restart `pnpm dev` locally or create a new build/deployment for them to take effect.
-
 | `app-config.json` | Name in `env.sh` |
 |---|---|
 | `appSettings.enableReportIssue` / `showVideoStats` | `ENABLE_REPORT_ISSUE` / `SHOW_VIDEO_STATS` |
@@ -189,6 +178,7 @@ The generator maps each key that has an `x-envVar` in [`specs/app-config.schema.
 | `meetingRoomSettings.allowDeviceSelection` | `MEETING_ROOM_ALLOW_DEVICE_SELECTION` |
 | `meetingRoomSettings.allowSettings` | `MEETING_ROOM_ALLOW_ADVANCED_SETTINGS` |
 | `meetingRoomSettings.allowPostCallTranscription` (the Transcribe button) | `ALLOW_POST_CALL_TRANSCRIPTION` |
+| `meetingRoomSettings.allowCaptionTranslation` | `ALLOW_CAPTION_TRANSLATION` |
 | `meetingRoomSettings.allowPictureInPicture` (Mini Mode) | `ALLOW_MINI_MODE` |
 | `meetingRoomSettings.defaultLayoutMode` = `activeSpeaker` or `grid` | `DEFAULT_LAYOUT_MODE` = `active-speaker` or `grid` |
 

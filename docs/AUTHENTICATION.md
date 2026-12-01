@@ -6,7 +6,7 @@ Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment
 
 ### On your machine
 
-`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local OIDC provider with the endpoints the backend calls on a real one (authorize, token, introspect, revoke and logout) and the same 30-second grace period Okta gives a rotated refresh token. The backend runs the same sign-in code on your machine as it does against Okta. It signs in one local user, with no login form. [`backend/.env.example`](../backend/.env.example) already has the client ID, the provider endpoints and the redirect URIs for it. The other sign-in settings, such as the cookie names and scopes, come from [`env.defaults.sh`](../env.defaults.sh), which every backend command loads.
+`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local sign-in provider that signs in one test user with no login form. [`backend/.env.example`](../backend/.env.example) already has the client ID, the provider endpoints and the redirect URIs for it. The other sign-in settings, such as the cookie names and scopes, come from [`env.defaults.sh`](../env.defaults.sh), which every backend command loads.
 
 1. In `backend/.env`, set these three fields:
 
@@ -26,7 +26,7 @@ Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment
 3. Set `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET` to new secrets for that environment.
 4. List the origin your app is served from in `CORS_ALLOWED_ORIGINS`. With an `https` redirect URI the server refuses to start with `*`.
 
-[Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md) covers where those settings go for a deployed app. `pnpm vcr:dev` sets `AUTH_ENABLED='false'` in the build. With the GitHub Actions deploy, add the values to the step that writes `backend/.env`, with the secrets in GitHub secrets.
+For a deployed app, [Deploy to Vonage Cloud Runtime › Deploy from GitHub Actions](./DEPLOY_VCR.md#deploy-from-github-actions) shows where each of these values goes.
 
 The rest of this page explains how sign-in works and lists every setting.
 
@@ -171,6 +171,7 @@ Set in [`env.defaults.sh`](../env.defaults.sh), which the generated `env.sh` sou
 
 The steps are in [Quick start › On your machine](#on-your-machine). Details:
 
+- `apps/local-oidc` has the endpoints the backend calls on a real provider (authorize, token, introspect, revoke and logout) and the same 30-second grace period Okta gives a rotated refresh token, so the backend runs the same sign-in code on your machine as it does against Okta.
 - With sign-in on, the server refuses to start without `SESSION_KEY_SECRET`, because sessionKeys would otherwise be signed with the public `VONAGE_APP_ID`.
 - The Vite dev server proxies the path of `OIDC_WEB_REDIRECT_URI`, `/auth/signin` and `/auth/signout` to the backend, so you land back on the dev server after signing in.
 
@@ -185,7 +186,7 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 
 ### 4.3 VCR deployment
 
-- **`pnpm vcr:dev`** always deploys with auth off, since a deploy from your machine has no registered redirect URI or cookie secret.
+- **`pnpm vcr:dev`** sets `AUTH_ENABLED='false'` in the build. See [Deploy from your machine](./DEPLOY_VCR.md#deploy-from-your-machine).
 - **Your own GitHub Actions deploy:** see [Quick start › With a real provider](#with-a-real-provider) and [Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md#deploy-from-github-actions).
 
 ## 5. Troubleshooting

@@ -63,11 +63,11 @@ The following rules determine where code belongs within the workspace:
 
 ## Error Reporting
 
-Client-side failures are reported through `frontend/src/logger/FrontendLogger.ts`. `publish`, `signal`, and the `forceMuteStream` moderation call use `async`/`await` with user-visible failure states.
+Client-side failures are reported through `frontend/src/logger/FrontendLogger.ts`.
 
-### SDK 2.35 Promises Migration
+### Promise and callback SDK calls
 
-The app is pinned to `@vonage/client-sdk-video@2.36.0`. `publish` and `signal` use `async`/`await`, reporting failures through a central frontend logger and showing the user a visible error message. `subscribe` and `initPublisher` deliberately keep their callback-based call shape. For `subscribe`, `.promise()` only resolves after `streamCreated` (or an error) has already fired (confirmed in the SDK's bundled source, `opentok.js:68371`); for `initPublisher`, it only resolves after the access-granted/denied outcome has already fired (`opentok.js:65337-65349`). Either way, listeners attached after that resolution could miss events that already happened, which is why both keep the synchronous callback form instead. The `forceMuteStream` moderation call had the same silent-failure gap and is fixed the same way.
+The app is pinned to `@vonage/client-sdk-video@2.36.0`. `publish`, `signal` and the `forceMuteStream` moderation call use `async`/`await`: failures go to the frontend logger and the user sees an error message. `subscribe` and `initPublisher` use the callback form. Their `.promise()` variants resolve only after `streamCreated` or an error (`subscribe`, `opentok.js:71575`) or after the access-granted or access-denied outcome (`initPublisher`, `opentok.js:68445-68457`) has fired, so listeners attached once the promise resolves would miss those events.
 
 ## Related Documentation
 

@@ -2,7 +2,7 @@
 
 <img src="https://developer.nexmo.com/assets/images/Vonage_Nexmo.svg" height="48px" alt="Nexmo is now known as Vonage" />
 
-The Vonage Video API Reference App for React (VERA) is an open-source video conferencing app built with the [Vonage Video API](https://developer.vonage.com/en/video/client-sdks/web/overview) and React, maintained by the Vonage Video team. Deploy it as it is, turn its features on or off, apply your brand's theme, and extend it for your use case. It ships with OIDC sign-in, security headers, rate limiting and end-to-end tests on every change. See [Features › Why build on it](./docs/FEATURES.md#why-build-on-it).
+The Vonage Video API Reference App for React (VERA) is an open-source video conferencing app built with the [Vonage Video API](https://developer.vonage.com/en/video/client-sdks/web/overview) and React, maintained by the Vonage Video team. Deploy it as it is, turn its features on or off, apply your brand's theme, and extend it for your use case. It ships with OIDC sign-in, security headers, rate limiting, and unit and end-to-end tests. See [Features › Why build on it](./docs/FEATURES.md#why-build-on-it).
 
 Also available for [iOS](https://github.com/Vonage/vonage-video-ios-app) and [Android](https://github.com/Vonage/vonage-video-android-app). All three apps share the backend in this repository. New to Vonage? [Sign up for a Vonage API account](https://dashboard.vonage.com/?utm_source=DEV_REL&utm_medium=github&utm_campaign=vonage-video-react-app) and get some free credit to get you started.
 
@@ -12,7 +12,7 @@ Also available for [iOS](https://github.com/Vonage/vonage-video-ios-app) and [An
 
 | Requirement | Version |
 |---|---|
-| Node.js | 22 |
+| Node.js | 22.13 or newer, or 24 or newer (`.nvmrc` pins 22.23) |
 | Package manager | [pnpm](https://pnpm.io) 12 or newer, see [Getting Started](./docs/GETTING_STARTED.md#1-install-the-tools) |
 | Version manager (optional) | [nvm](https://github.com/creationix/nvm) |
 | Vonage Video SDK | `@vonage/client-sdk-video` 2.36.0 |
@@ -26,7 +26,7 @@ You need a Vonage application with Video turned on, and its private key. [Gettin
 
 ```bash
 pnpm install
-cp backend/.env.example backend/.env   # add your application ID, private key and a secret
+cp backend/.env.example backend/.env   # set VONAGE_APP_ID, VONAGE_PRIVATE_KEY and SESSION_KEY_SECRET (pnpm generate:secret)
 pnpm dev
 ```
 
@@ -38,7 +38,7 @@ Open [http://localhost:5173](http://localhost:5173), create a room, allow your c
 
 ## Features
 
-Vonage Video SDK capabilities this app demonstrates, grouped the same way as the cross-platform [VERA feature matrix](https://api.support.vonage.com/hc/en-us/articles/25623618204444-What-is-the-Vonage-Video-Reference-App). Every feature can be turned on or off in [Configuration](./docs/CONFIGURATION.md). [Features](./docs/FEATURES.md) has larger screenshots and more detail.
+Vonage Video SDK capabilities this app demonstrates, grouped the same way as the cross-platform [VERA feature matrix](https://api.support.vonage.com/hc/en-us/articles/25623618204444-What-is-the-Vonage-Video-Reference-App). Most features can be turned on or off in [Configuration](./docs/CONFIGURATION.md). [Features](./docs/FEATURES.md) has larger screenshots and more detail.
 
 | Category | Feature | Description | Screenshot |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 
 ## Contributing
 
-We welcome contributions from the community. Read the [Contributing guide](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/CONTRIBUTING.md) and our [Code of Conduct](https://github.com/Vonage/vonage-video-react-app/blob/main/CODE_OF_CONDUCT.md) before you start.
+We welcome contributions from the community. Read the [Contributing guide](./docs/CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md) before you start.
 
 This repository is maintained by the Vonage Video team. See [MAINTAINERS.md](https://github.com/Vonage/vonage-video-react-app/blob/main/MAINTAINERS.md). The team's CI and shared deployments are described in [Vonage CI](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/VONAGE_CI.md).
 
