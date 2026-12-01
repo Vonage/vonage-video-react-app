@@ -115,7 +115,7 @@ Open [http://localhost:5173](http://localhost:5173). The backend runs on port **
 | `Dependencies cannot be installed with yarn` / `npm` | Use `pnpm install`. |
 | `pnpm … is too old` or `Permission denied` | `npm i -g pnpm@12.11.2`, then `pnpm install`. |
 | `Missing config values for Vonage` | Fill `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY` in `backend/.env`. |
-| `ZodError` about `authSessionCookieName`, `oidcScopes`, … | Sign-in is on but not fully set up. Turn it off (`AUTH_ENABLED='false'`) or follow [Authentication › Quick start](./AUTHENTICATION.md#quick-start). |
+| `ZodError` about `authSessionCookieName`, `oidcScopes`, … | Sign-in is on and `backend/.env` lacks the project-level auth settings named in the error. Add them (`backend/.env.example` has all of them with their default values), or set `AUTH_ENABLED='false'`. |
 | `authCookieSecret: must be 32 bytes` | Put a new `pnpm generate:secret` value in `AUTH_COOKIE_SECRET`. |
 | `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | Put a new `pnpm generate:secret` value in `SESSION_KEY_SECRET`. |
 | The page can't reach `localhost:3346` | Sign-in is on but the local OIDC provider isn't running. Use plain `pnpm dev`, or turn sign-in off. |

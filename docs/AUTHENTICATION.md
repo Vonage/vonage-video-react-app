@@ -6,13 +6,18 @@ Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment
 
 ### On your machine
 
-`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local OIDC provider with the endpoints the backend calls on a real one (authorize, token, introspect, revoke and logout) and the same 30-second grace period Okta gives a rotated refresh token. The backend runs the same sign-in code on your machine as it does against Okta. It signs in one local user, with no login form. [`backend/.env.example`](../backend/.env.example) is already set up for it.
+`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local OIDC provider with the endpoints the backend calls on a real one (authorize, token, introspect, revoke and logout) and the same 30-second grace period Okta gives a rotated refresh token. The backend runs the same sign-in code on your machine as it does against Okta. It signs in one local user, with no login form. [`backend/.env.example`](../backend/.env.example) already has every other sign-in value for it: the client ID, the provider endpoints, the redirect URIs and the project-level auth settings.
 
-1. In `backend/.env`, set `AUTH_ENABLED='true'`.
-2. Set `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET`, each to a new `pnpm generate:secret` value. With sign-in on, the server refuses to start without `SESSION_KEY_SECRET`.
-3. Remove the `#` from every line in the "Project-level auth settings" block at the bottom of `backend/.env`. `pnpm dev` doesn't load `env.defaults.sh`, so without them the server stops with a `ZodError` naming the missing settings.
-4. Copy `frontend/.env.example` to `frontend/.env`. It already sets the same `OIDC_WEB_REDIRECT_URI` as `backend/.env`, so the dev server sends you back to itself after signing in. Add `AUTH_ENABLED=true` to it to show the Log out button.
-5. Run `pnpm dev`. Opening the app sends you through local-oidc and back.
+1. In `backend/.env`, set these three fields:
+
+   | Field | Value |
+   |---|---|
+   | `AUTH_ENABLED` | `'true'` |
+   | `AUTH_COOKIE_SECRET` | A new `pnpm generate:secret` value |
+   | `SESSION_KEY_SECRET` | Another new `pnpm generate:secret` value. With sign-in on, the server refuses to start without it. |
+
+2. Copy `frontend/.env.example` to `frontend/.env`. It already sets the same `OIDC_WEB_REDIRECT_URI` as `backend/.env`, so the dev server sends you back to itself after signing in. Add `AUTH_ENABLED=true` to it to show the Log out button.
+3. Run `pnpm dev`. Opening the app sends you through local-oidc and back.
 
 ### With a real provider
 
@@ -190,7 +195,7 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 | Server exits at startup with a config error | A required value is missing or invalid while `AUTH_ENABLED='true'` | Set the variable named in the error |
 | `authCookieSecret` startup error | `AUTH_COOKIE_SECRET` isn't 32 bytes, base64 | Regenerate it with `pnpm generate:secret` |
 | `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | `SESSION_KEY_SECRET` is empty while sign-in is on | Set it to a secret from `pnpm generate:secret` |
-| `ZodError` about `authSessionCookieName`, `oidcScopes`, … with `pnpm dev` | The "Project-level auth settings" block in `backend/.env` is still commented out | Remove the `#` from every line in that block |
+| `ZodError` about `authSessionCookieName`, `oidcScopes`, … with `pnpm dev` | `backend/.env` lacks the project-level auth settings named in the error | Add them to `backend/.env`. `backend/.env.example` has all of them with their default values. |
 | Provider shows `redirect_uri` mismatch | The redirect URI isn't registered with the provider | Register it with the provider |
 | `invalid_client` | Wrong `OIDC_CLIENT_ID` | Confirm the client ID with your provider admin |
 | `access_denied: User is not assigned` | Your account isn't assigned to the app | Ask your provider admin to assign it |
