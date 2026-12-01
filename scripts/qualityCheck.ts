@@ -77,15 +77,15 @@ function main() {
   const resolvedProjectName = projectName ? PROJECT_ROOTS[projectName] : null;
 
   const taskRunnerCommand = (() => {
-    if (!projectName) return 'yarn nx run-many -t ts-check,lint --parallel';
-    return `yarn nx run-many -t ts-check,lint -p ${resolvedProjectName} --parallel`;
+    if (!projectName) return 'pnpm nx run-many -t ts-check,lint --parallel';
+    return `pnpm nx run-many -t ts-check,lint -p ${resolvedProjectName} --parallel`;
   })();
 
   runCommand(taskRunnerCommand);
 
   const prettierTarget = resolvedProjectName ?? '.';
 
-  runCommand(`yarn prettier ${prettierTarget} --check --log-level warn`);
+  runCommand(`pnpm prettier ${prettierTarget} --check --log-level warn`);
 }
 
 main();

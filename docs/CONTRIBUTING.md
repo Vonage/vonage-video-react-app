@@ -126,7 +126,6 @@ The team's CI and shared deployments are described in [Vonage CI](./VONAGE_CI.md
 
 - The hooks run the checks listed in [Testing › What runs automatically](./TESTING.md#what-runs-automatically) before each commit and push. Fix most commit failures with `pnpm lint:fix`.
 - Don't skip them with `--no-verify`; CI runs the same checks.
-- The hooks call `yarn`, so install yarn to commit and push. Other commands that call yarn are listed in [Getting Started › Something went wrong?](./GETTING_STARTED.md#something-went-wrong).
 - **Push fails with `video-reference-apps-common hash check failed`:** you changed `libs/common`. Merge the latest `origin/develop`, run `pnpm nx run common:hash:update`, and commit `libs/common/manifest.json`.
 - **Push fails with `docs/DEPENDENCIES.md does not match package.json`:** you added, removed or upgraded a root dependency. Run `pnpm install`, then `pnpm dependencies:update`, and commit `docs/DEPENDENCIES.md`.
 - **Push fails with `<package> is not installed. Run pnpm install first.`:** run `pnpm install`, then push again.
@@ -168,4 +167,4 @@ yarn migrate:yarn --yes    # applies it
 
 This restores `resolutions` in `package.json` from the pnpm overrides, resets `packageManager`, removes the install guard, deletes `pnpm-lock.yaml` and `pnpm-workspace.yaml`, and runs `yarn install` to generate a fresh `yarn.lock`.
 
-Two caveats. The generated `yarn.lock` will not match the pnpm versions exactly, because yarn re-resolves the tree; direct dependencies are almost all pinned, so the drift is limited to transitive ones. And the script doesn't change the CI workflows, the git hooks or `vcrBuild.sh`. It lists them when it finishes, so you can restore their yarn versions from git history.
+Two caveats. The generated `yarn.lock` will not match the pnpm versions exactly, because yarn re-resolves the tree; direct dependencies are almost all pinned, so the drift is limited to transitive ones. And the script doesn't change the files that call pnpm, such as the CI workflows and git hooks. It lists them when it finishes, so you can restore their yarn versions from git history.

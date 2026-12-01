@@ -278,7 +278,7 @@ async function main(): Promise<void> {
   }
 
   console.log('\nBuilding package...');
-  run({ command: 'yarn nx run common:build', cwd: MONOREPO_ROOT });
+  run({ command: 'pnpm nx run common:build', cwd: MONOREPO_ROOT });
 
   if (!fs.existsSync(DIST_PACKAGE_JSON_PATH)) {
     console.error('dist/package.json not found. The build may have failed to copy it.');

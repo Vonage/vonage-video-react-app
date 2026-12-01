@@ -49,7 +49,7 @@ function main() {
   const projectName = firstArgument;
 
   if (!projectName) {
-    runCommand('yarn nx run-many -t ts-check --parallel');
+    runCommand('pnpm nx run-many -t ts-check --parallel');
     return;
   }
 
@@ -61,7 +61,7 @@ function main() {
     process.exit(1);
   }
 
-  runCommand(`yarn nx run-many -t ts-check -p ${resolvedProjectName}`);
+  runCommand(`pnpm nx run-many -t ts-check -p ${resolvedProjectName}`);
 }
 
 main();

@@ -46,7 +46,7 @@ Full rules: the **Test Authoring** section of [AGENTS.md](../AGENTS.md) and [`.g
 End-to-end tests use [Playwright](https://playwright.dev/). The [Playwright VS Code extension](https://playwright.dev/docs/getting-started-vscode) runs them from the editor.
 
 1. **Use real Vonage credentials** in `backend/.env` and set `AUTH_ENABLED='false'` there. Otherwise every page goes to the login screen and the tests fail.
-2. **Start the app yourself** in another terminal. Playwright reuses it, and its own auto-start calls yarn. `pnpm start` serves a build, so restart it after changing frontend code.
+2. **Start the app yourself** in another terminal. Playwright reuses it. `pnpm start` serves a build, so restart it after changing frontend code.
 
    ```bash
    # In one terminal
@@ -56,7 +56,7 @@ End-to-end tests use [Playwright](https://playwright.dev/). The [Playwright VS C
    pnpm test:integration playwright
    ```
 
-- **Sign-in tests** (`pnpm test:integration auth`) need the sign-in settings in your shell or in `integration-tests/auth/backend.env` (not committed). Copy the values from the `auth-e2e` job in `.github/workflows/run-tests.yml` and add an `AUTH_COOKIE_SECRET` from `pnpm generate:secret`. This suite always starts its own app, with yarn. See [Authentication › Tests](./AUTHENTICATION.md#42-tests).
+- **Sign-in tests** (`pnpm test:integration auth`) need the sign-in settings in your shell or in `integration-tests/auth/backend.env` (not committed). Copy the values from the `auth-e2e` job in `.github/workflows/run-tests.yml` and add an `AUTH_COOKIE_SECRET` from `pnpm generate:secret`. This suite always starts its own app. See [Authentication › Tests](./AUTHENTICATION.md#42-tests).
 - End-to-end tests use real video sessions with a fake camera and microphone. They're slower and sometimes flaky; CI retries them twice.
 
 ## Screenshot tests

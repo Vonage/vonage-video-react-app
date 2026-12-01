@@ -19,7 +19,7 @@ const isFilePath = (str: string): boolean => {
  */
 function runAllTests(lib: LibraryName) {
   console.log(`\n🤖 Running all ${lib} tests...\n`);
-  execSync(`yarn nx test ${lib}`, {
+  execSync(`pnpm nx test ${lib}`, {
     stdio: 'inherit',
   });
 }
@@ -30,7 +30,7 @@ function runAllTests(lib: LibraryName) {
  */
 function runSpecificTest(lib: LibraryName, testPattern: string) {
   console.log(`\n🤖 Running specific ${lib} test: ${testPattern}\n`);
-  execSync(`yarn nx test ${lib} --reporter=verbose --run ${testPattern}`, {
+  execSync(`pnpm nx test ${lib} --reporter=verbose --run ${testPattern}`, {
     stdio: 'inherit',
   });
 }
@@ -43,7 +43,7 @@ function runWatch(lib: LibraryName, testPattern?: string) {
   const target = testPattern ? `file: ${testPattern}` : 'all tests';
   console.log(`\n👀 Watch mode activated for ${lib} ${target}\n`);
   const pattern = testPattern ? ` ${testPattern}` : '';
-  execSync(`yarn nx test ${lib} --watch${pattern}`, {
+  execSync(`pnpm nx test ${lib} --watch${pattern}`, {
     stdio: 'inherit',
   });
 }
@@ -57,7 +57,7 @@ function runCoverage(lib: LibraryName, testPattern?: string) {
   const target = testPattern ? `file: ${testPattern}` : 'all tests';
   console.log(`\n📊 Coverage mode activated for ${lib} ${target}\n`);
   const pattern = testPattern ? ` --run ${testPattern}` : '';
-  execSync(`yarn nx test ${lib} --coverage${pattern}`, {
+  execSync(`pnpm nx test ${lib} --coverage${pattern}`, {
     stdio: 'inherit',
   });
 }

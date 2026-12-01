@@ -10,6 +10,14 @@ const FILES_TO_REVERT_MANUALLY = [
   '.husky/pre-commit',
   '.husky/pre-push',
   'vcrBuild.sh',
+  'nx.json',
+  'integration-tests/playwright.config.ts',
+  'integration-tests/playwright.auth.config.ts',
+  'libs/common/scripts/publishPackage.dev.ts',
+  'scripts/qualityCheck.ts',
+  'scripts/testBackend.ts',
+  'scripts/testLibs.ts',
+  'scripts/tsCheck.ts',
 ];
 
 const repositoryRoot = process.cwd();
@@ -119,7 +127,7 @@ function printFollowUp() {
       '',
       ...remainingFiles.map((path) => `  • ${path}`),
       '',
-      'Those run installs in CI, the git hooks and the VCR build. Revert them from git history,',
+      'Those run pnpm in CI, the git hooks, the test scripts and the VCR build. Revert them from git history,',
       'for example: git log --oneline -- .github/workflows, then git checkout <commit> -- <path>.',
       '',
       'Then commit yarn.lock and remove scripts/assertPackageManager.mjs.',

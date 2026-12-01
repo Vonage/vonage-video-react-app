@@ -118,7 +118,6 @@ Open [http://localhost:5173](http://localhost:5173). The backend runs on port **
 | `ZodError`, `authCookieSecret` or `SESSION_KEY_SECRET` error at startup | See [Authentication › Troubleshooting](./AUTHENTICATION.md#5-troubleshooting). |
 | The page can't reach `localhost:3346` | Sign-in is on but `apps/local-oidc` isn't running. Use plain `pnpm dev`, or turn sign-in off. |
 | `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going. Find and stop it: `lsof -iTCP:3345 -sTCP:LISTEN`. |
-| `yarn: command not found` | The git hooks, the Playwright auto-start and these scripts call `yarn`: `ts-check`, `quality-check`, `test:ui`, `test:core`, `test:common`, `test:api`, and `test:backend` without a file or with `coverage`. Use the pnpm commands in [Testing](./TESTING.md) instead. To commit, push or run the sign-in tests, install yarn. |
 | A setting change does nothing | See [Configuration › My change does nothing](./CONFIGURATION.md#my-change-does-nothing). |
 
 ## Next steps

@@ -58,7 +58,7 @@
   ],
   "release": {
     "version": {
-      "preVersionCommand": "yarn nx run-many -t build"
+      "preVersionCommand": "pnpm nx run-many -t build"
     }
   },
   "generators": {

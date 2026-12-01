@@ -50,7 +50,7 @@ jobs:
         run: pnpm install --ignore-scripts --frozen-lockfile
 
       - name: Run ${{ matrix.project }} unit tests
-        run: NX_DAEMON=false yarn nx test ${{ matrix.project }} --configuration=coverage
+        run: NX_DAEMON=false pnpm nx test ${{ matrix.project }} --configuration=coverage
 
       - name: Upload coverage
         uses: actions/upload-artifact@v4

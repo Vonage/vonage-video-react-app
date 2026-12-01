@@ -3,7 +3,7 @@ import { APP_URL, LOCAL_OIDC_URL } from './tests-auth/constants';
 
 /**
  * Auth E2E suite: the built app with AUTH_ENABLED=true against apps/local-oidc.
- * Run: yarn test:integration auth
+ * Run: pnpm test:integration auth
  */
 export default defineConfig({
   testDir: './tests-auth',
@@ -35,7 +35,7 @@ export default defineConfig({
   ],
   // Both servers are always started fresh: this suite shares port 3345 with the main suite, and
   // reusing a server started without auth would make every test meaningless. They inherit the
-  // environment of `yarn test:integration auth`.
+  // environment of `pnpm test:integration auth`.
   webServer: [
     {
       command: 'bash -c "cd .. && npx nx run local-oidc:start"',
@@ -44,7 +44,7 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      command: 'bash -c "cd .. && BYPASS_WAITING_ROOM=false yarn start"',
+      command: 'bash -c "cd .. && BYPASS_WAITING_ROOM=false pnpm start"',
       url: `${APP_URL}/_/health`,
       reuseExistingServer: false,
       timeout: 180_000,

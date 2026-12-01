@@ -18,7 +18,7 @@ const isFilePath = (str: string): boolean => {
  */
 function runAllTests() {
   console.log('\n🤖 Running all backend tests...\n');
-  execSync('yarn nx test backend', {
+  execSync('pnpm nx test backend', {
     stdio: 'inherit',
   });
 }
@@ -78,7 +78,7 @@ function runCoverage(testFilePath?: string, html = false) {
   const hasCustomArguments = Boolean(testFilePath) || html;
 
   if (!hasCustomArguments) {
-    execSync('yarn nx test backend --configuration=coverage', {
+    execSync('pnpm nx test backend --configuration=coverage', {
       stdio: 'inherit',
     });
     return;

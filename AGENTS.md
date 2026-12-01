@@ -1777,7 +1777,7 @@ const Component = () => {
 - **Rule:** Before re-requesting review, walk every open review thread and confirm it is actually addressed. A reviewer having to repeat "this feedback has not been addressed" is a process failure, not a misunderstanding.
 - **Rule:** Do not add a dependency, and do not load code, models or assets from an external CDN at runtime. Both need explicit approval and a justification written in the PR description. A dynamic `import()` of a package that is not in `package.json` is never acceptable.
 - **Rule:** Commit messages are one short paragraph: what was wrong and what the fix is. No bullet-list changelogs, no `Result:` / `Symptom:` sections, no chains of consequences.
-- **Rule:** Run `yarn quality-check` and `yarn test` before pushing. The husky `pre-commit` and `pre-push` hooks run these for you; if you bypass them with `--no-verify`, you must have run both manually first.
+- **Rule:** Run `pnpm quality-check` and `pnpm test` before pushing. The husky `pre-commit` and `pre-push` hooks run these for you; if you bypass them with `--no-verify`, you must have run both manually first.
 - **Rule:** Keep the PR to one concern. If a second concern appears, branch it off `develop` separately — see [Scope of Changes](#scope-of-changes).
 
 ---
