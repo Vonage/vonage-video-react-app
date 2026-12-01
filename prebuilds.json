@@ -9,7 +9,6 @@
     "CODE_OF_CONDUCT.md",
     "docs/CONTRIBUTING.md",
     "docs/VONAGE_TEAM.md",
-    "scripts/codegraph.sh",
     "scripts/commonPackage/",
     "scripts/publishPackage.ts",
     "scripts/preparePackage.ts",
