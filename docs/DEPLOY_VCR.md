@@ -51,7 +51,7 @@ A deployed VERA uses two Vonage applications:
 Good to know:
 
 - `backend/.env` needs `VIDEO_SERVICE_PROVIDER`, its credentials (`VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY`, or `OT_API_KEY` and `OT_API_SECRET`) and a `SESSION_KEY_SECRET`, and must **not** contain `VCR_PORT`, which VCR sets.
-- If `vcr-dev.yml` uses the same application as `backend/.env`, you get a warning but the deploy goes ahead.
+- If `application-id` is the video application from `backend/.env`, `pnpm vcr:dev` warns and deploys anyway. Use a separate VCR application ([Before you start](#before-you-start)).
 - `frontend/.env` goes into the build too: clear what you don't want deployed, and leave `API_URL` empty.
 
 **Remove it:** `pnpm vcr:dev rm` for the default names (`vonage-video-react-app` / `vera-dev`), otherwise `vcr instance rm --project-name <yours> --instance-name <yours>`.
