@@ -2,10 +2,10 @@
  * Root dispatcher for publishing dev packages to GitHub Packages.
  *
  * Usage:
- *   yarn publish:package <target>
- *   yarn publish:package <target> --owner=<org>   (publish under an org, e.g. vonage)
- *   yarn publish:package <target> <token>   (discouraged, visible in shell history/process list)
- *   GH_TOKEN=... yarn publish:package <target>   (recommended for CI)
+ *   pnpm publish:package <target>
+ *   pnpm publish:package <target> --owner=<org>   (publish under an org, e.g. vonage)
+ *   pnpm publish:package <target> <token>   (discouraged, visible in shell history/process list)
+ *   GH_TOKEN=... pnpm publish:package <target>   (recommended for CI)
  *
  * Flow:
  * - Reads target project name from CLI arguments
@@ -133,7 +133,7 @@ async function main(): Promise<void> {
     console.error(
       `Invalid or missing target "${target ?? '(none)'}". Available targets: ${availableTargets}`
     );
-    console.error('Usage: yarn publish:package <target> [dry]');
+    console.error('Usage: pnpm publish:package <target> [dry]');
     process.exit(1);
   }
 

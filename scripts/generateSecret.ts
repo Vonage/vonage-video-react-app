@@ -8,7 +8,7 @@ const SECRET_LENGTH_BYTES = 32;
  * AUTH_COOKIE_SECRET. Run it once per secret and per environment.
  *
  * Usage:
- * - yarn generate:secret
+ * - pnpm generate:secret
  */
 function main() {
   console.log(randomBytes(SECRET_LENGTH_BYTES).toString('base64'));
