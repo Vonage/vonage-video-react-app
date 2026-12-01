@@ -58,7 +58,6 @@ Good to know:
 - `pnpm vcr:dev` sets `AUTH_ENABLED='false'` in the build, whatever `backend/.env` says.
 - `backend/.env` needs working Vonage credentials and a `SESSION_KEY_SECRET`. It must **not** contain `VCR_PORT`; VCR sets that itself.
 - `frontend/.env` is included in the build too. Clear anything there you don't want deployed, and leave `API_URL` empty.
-- If your pnpm version isn't exactly 12.11.2, the build installs that version globally on your machine.
 
 **Remove your instance:** `pnpm vcr:dev rm`. This only works for the default names (`vonage-video-react-app` / `vera-dev`). If you changed them, run `vcr instance rm --project-name <yours> --instance-name <yours>`.
 
