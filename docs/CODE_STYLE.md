@@ -59,8 +59,6 @@ readlink AGENTS.md
 `AGENTS.md` is a regular file and should print nothing for `readlink`; `readlink CLAUDE.md` and
 `readlink .claude/skills` should each print their target.
 
----
+## [VONAGE] Related Documentation
 
-## Related Documentation
-
-- [Contributing](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/CONTRIBUTING.md) — Contribution workflow and guidelines
+- [VONAGE] [Contributing](./CONTRIBUTING.md) — Contribution workflow and guidelines

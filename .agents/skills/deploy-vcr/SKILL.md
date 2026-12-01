@@ -22,4 +22,4 @@ Rules that always apply:
 
 - A deploy uses two Vonage applications: the video application in `backend/.env`, and the VCR application in `application-id` of `vcr-dev.yml`. Never run `vcr app generate-keys` on the video application; it replaces that application's keys.
 - Never set `VCR_PORT` in `backend/.env`.
-- `pnpm vcr:dev` sets `AUTH_ENABLED='false'` in the build. The GitHub Actions deploy follows `AUTH_ENABLED`; see `docs/AUTHENTICATION.md` › Quick start.
+- To turn on sign-in with the GitHub Actions deploy, set `AUTH_ENABLED='true'` in two places: the `printf` line that writes `backend/.env` (backend), and the Build step's `env` (Log out button). See `docs/DEPLOY_VCR.md` › Deploy from GitHub Actions.

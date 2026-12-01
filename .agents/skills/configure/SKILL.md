@@ -1,6 +1,6 @@
 ---
 name: configure
-description: Change how the Vonage Video React reference app (VERA web) behaves without writing code — turn features on or off (chat, captions, recording, post-call transcription, screen share, emojis, background effects, noise suppression, device selection, waiting room, advanced settings, report issue, video stats), change languages, default layout or resolution, change colours with theme.json, point the frontend at another backend, or try a setting only on your machine with frontend/.env. Use when someone edits app-config.json, env.sh, env.defaults.sh, theme.json or frontend/.env, mentions pnpm sync:env or pnpm sync:theme-tokens, or says a setting "isn't taking effect". To ADD a new setting use the feature-flag guide.
+description: Change how the Vonage Video React reference app (VERA web) behaves through its settings: turn features on or off (chat, captions, recording, post-call transcription, screen share, emojis, background effects, noise suppression, device selection, waiting room, advanced settings, report issue, video stats), change languages, default layout or resolution, change colours with theme.json, point the frontend at another backend, or try a setting only on your machine with frontend/.env. Use when someone edits app-config.json, env.sh, env.defaults.sh, theme.json or frontend/.env, mentions pnpm sync:env or pnpm sync:theme-tokens, or says a setting "isn't taking effect". To ADD a new setting use the feature-flag guide.
 ---
 
 # Changing VERA Web settings
