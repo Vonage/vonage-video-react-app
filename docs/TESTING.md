@@ -58,7 +58,6 @@ End-to-end tests use [Playwright](https://playwright.dev/). The [Playwright VS C
 
 - **Sign-in tests** (`pnpm test:integration auth`) need the sign-in settings in your shell or in `integration-tests/auth/backend.env` (not committed). Copy the values from the `auth-e2e` job in `.github/workflows/run-tests.yml` and add an `AUTH_COOKIE_SECRET` from `pnpm generate:secret`. This suite always starts its own app and still does that with yarn. See [Authentication › Tests](./AUTHENTICATION.md#42-tests).
 - End-to-end tests use real video sessions with a fake camera and microphone. They're slower and sometimes flaky; CI retries them twice.
-- **Fails only in Firefox or Mobile Chrome?** You probably only ran Chrome. Try `cd integration-tests && npx playwright test <spec> --project=firefox`.
 
 ## Screenshot tests
 
@@ -128,5 +127,5 @@ To check only one project: `pnpm nx run-many -t ts-check -p frontend` or `pnpm l
 
 1. **Screenshot test fails** → see [Screenshot tests](#screenshot-tests).
 2. **Fails only in Firefox or Mobile Chrome** → you probably only ran Chrome. Try `cd integration-tests && npx playwright test <spec> --project=firefox`.
-3. **Hash check fails** → you changed `libs/common`. Merge the latest `develop`, run `pnpm nx run common:hash:update`, commit `libs/common/manifest.json`.
+3. **Hash check fails** → see [Contributing › Git hooks](./CONTRIBUTING.md#git-hooks).
 4. **End-to-end tests skipped on a fork** → normal. They need repo secrets.

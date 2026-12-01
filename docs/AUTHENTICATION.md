@@ -195,7 +195,7 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 | Server exits at startup with a config error | A required value is missing or invalid while `AUTH_ENABLED='true'` | Set the variable named in the error |
 | `authCookieSecret` startup error | `AUTH_COOKIE_SECRET` isn't 32 bytes, base64 | Regenerate it with `pnpm generate:secret` |
 | `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | `SESSION_KEY_SECRET` is empty while sign-in is on | Set it to a secret from `pnpm generate:secret` |
-| `ZodError` about `authSessionCookieName`, `oidcScopes`, … with `pnpm dev` | `backend/.env` lacks the project-level auth settings named in the error | Add them to `backend/.env`. `backend/.env.example` has all of them with their default values. |
+| `ZodError` about `authSessionCookieName`, `oidcScopes`, … with `pnpm dev` | `backend/.env` lacks the project-level auth settings named in the error | Add them to `backend/.env` (`backend/.env.example` has all of them with their default values), or set `AUTH_ENABLED='false'`. |
 | Provider shows `redirect_uri` mismatch | The redirect URI isn't registered with the provider | Register it with the provider |
 | `invalid_client` | Wrong `OIDC_CLIENT_ID` | Confirm the client ID with your provider admin |
 | `access_denied: User is not assigned` | Your account isn't assigned to the app | Ask your provider admin to assign it |

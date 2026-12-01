@@ -115,9 +115,7 @@ Open [http://localhost:5173](http://localhost:5173). The backend runs on port **
 | `Dependencies cannot be installed with yarn` / `npm` | Use `pnpm install`. |
 | `pnpm … is too old` or `Permission denied` | `npm i -g pnpm@12.11.2`, then `pnpm install`. |
 | `Missing config values for Vonage` | Fill `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY` in `backend/.env`. |
-| `ZodError` about `authSessionCookieName`, `oidcScopes`, … | Sign-in is on and `backend/.env` lacks the project-level auth settings named in the error. Add them (`backend/.env.example` has all of them with their default values), or set `AUTH_ENABLED='false'`. |
-| `authCookieSecret: must be 32 bytes` | Put a new `pnpm generate:secret` value in `AUTH_COOKIE_SECRET`. |
-| `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | Put a new `pnpm generate:secret` value in `SESSION_KEY_SECRET`. |
+| `ZodError`, `authCookieSecret` or `SESSION_KEY_SECRET` error at startup | See [Authentication › Troubleshooting](./AUTHENTICATION.md#5-troubleshooting). |
 | The page can't reach `localhost:3346` | Sign-in is on but the local OIDC provider isn't running. Use plain `pnpm dev`, or turn sign-in off. |
 | `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going. Find and stop it: `lsof -iTCP:3345 -sTCP:LISTEN`. |
 | `yarn: command not found` | The git hooks, a few scripts (`ts-check`, `quality-check`, `test:ui`, `test:core`, `test:common`, `test:api`, `common:hash:update`, and `test:backend` without a file) and the Playwright auto-start still call `yarn` internally. Use the pnpm commands in [Testing](./TESTING.md), which avoid it. For the git hooks and the sign-in tests there is no pnpm-only way yet, so install yarn until those are switched to pnpm. |

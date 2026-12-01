@@ -7,7 +7,6 @@ description: Find and run the right tests in the Vonage Video React reference ap
 
 Use `/run-tests`. For screenshot tests see `/record-snapshots`.
 
-Run the smallest test that proves your change. One file takes seconds.
 
 The commands live in `docs/TESTING.md`:
 
