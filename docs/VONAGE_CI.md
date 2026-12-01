@@ -1,6 +1,6 @@
 # Vonage CI and shared deployments
 
-This page is for the Vonage Video team. It describes the deploys that run on Vonage's own VCR account, which only the team can use. To deploy your own copy of the app, see [Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md).
+This page is for the Vonage Video team: the deploys on Vonage's own VCR account. To deploy your own copy, see [Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md).
 
 ## Deployments
 
@@ -13,9 +13,7 @@ This page is for the Vonage Video team. It describes the deploys that run on Von
 
 ## `vcr-gha.yml`
 
-[`vcr-gha.yml`](../vcr-gha.yml) sets the values inline, including the project defaults, since VCR doesn't run `env.sh`. The deploy workflow fills `<DOMAIN>` (VCR's `domains` value) from the `DOMAIN` secret, and `<APP_HOST>` in the redirect URIs with the first hostname in that secret; it fails before deploying if there isn't one. `AUTH_COOKIE_SECRET` must exist as a VCR secret (`vcr secret create`), like `SESSION_KEY_SECRET`; a GitHub secret isn't visible to the instance. To turn auth on, set `AUTH_ENABLED` to `'true'` in `vcr-gha.yml` and register the main host's redirect URIs with the provider.
-
-`vcr-gha.yml` is only for the team's deploy workflows. Don't deploy with it yourself.
+[`vcr-gha.yml`](../vcr-gha.yml) is only for the team's deploy workflows; don't deploy with it yourself. It sets the values inline, including the project defaults, since VCR doesn't run `env.sh`. The deploy workflow fills `<DOMAIN>` (VCR's `domains` value) from the `DOMAIN` secret, and `<APP_HOST>` in the redirect URIs with the first hostname in that secret; it fails before deploying if there isn't one. `AUTH_COOKIE_SECRET` must exist as a VCR secret (`vcr secret create`), like `SESSION_KEY_SECRET`; a GitHub secret isn't visible to the instance. To turn auth on, set `AUTH_ENABLED` to `'true'` in `vcr-gha.yml` and register the main host's redirect URIs with the provider.
 
 ## Sign-in on the team's instances
 

@@ -6,7 +6,7 @@ For initial setup instructions (creating `.env` files, obtaining credentials), s
 
 ## Common changes
 
-Frontend settings live in `app-config.json`, and `pnpm sync:env` turns it into the generated `env.sh` that the app reads. Features such as chat, captions and recording are turned on or off with the settings in the tables below. Set one in `app-config.json` to change it for everyone, or in `frontend/.env` to change it only on your machine. To add a setting for a new feature, follow the step-by-step guide in [`.agents/skills/feature-flag/SKILL.md`](../.agents/skills/feature-flag/SKILL.md), which AI assistants also use.
+Frontend settings, such as chat, captions and recording, live in `app-config.json`. `pnpm sync:env` generates `env.sh` from it, which the app reads. Change a setting there for everyone, or in `frontend/.env` for your machine only. To add a setting, follow [`.agents/skills/feature-flag/SKILL.md`](../.agents/skills/feature-flag/SKILL.md), a step-by-step guide that AI assistants also use.
 
 | I want to… | Do this |
 |---|---|

@@ -134,7 +134,7 @@ The team's CI and shared deployments are described in [Vonage CI](./VONAGE_CI.md
 
 Dependencies are installed with **pnpm**, and `pnpm-lock.yaml` is the only lockfile in the repository. Installing is covered in [Getting Started](./GETTING_STARTED.md#1-install-the-tools).
 
-pnpm 12 or newer is required, and the install is blocked below that. Earlier versions do not set the executable bit on package binaries, which makes `yarn prettier` and `yarn quality-check` fail with "Permission denied". Avoid `corepack enable` for this repository, since corepack currently ships pnpm 11.
+pnpm 12 or newer is required, and the install is blocked below that. Earlier versions do not set the executable bit on package binaries, so scripts fail with "Permission denied". Avoid `corepack enable` for this repository, since corepack currently ships pnpm 11.
 
 #### Still want to use yarn?
 

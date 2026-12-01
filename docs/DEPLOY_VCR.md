@@ -1,6 +1,6 @@
 # Deploy to Vonage Cloud Runtime
 
-[Vonage Cloud Runtime](https://developer.vonage.com/en/vonage-cloud-runtime/overview) (VCR) hosts VERA in production. One instance serves the backend and the built frontend over HTTPS, and is also the backend for the iOS and Android apps. On VCR, the backend stores room sessions in VCR's storage. On any other host it keeps them in memory, so to host elsewhere, implement the `SessionStorage` interface in `backend/storage/sessionStorage.ts` for your datastore and return it from `backend/sessionStorageService.ts`.
+[Vonage Cloud Runtime](https://developer.vonage.com/en/vonage-cloud-runtime/overview) (VCR) hosts VERA in production. One instance serves the backend and the built frontend over HTTPS, and is also the backend for the iOS and Android apps. Outside VCR the backend keeps room sessions in memory. To host elsewhere, implement `SessionStorage` (`backend/storage/sessionStorage.ts`) for your datastore and return it from `backend/sessionStorageService.ts`.
 
 This guide shows two ways to deploy:
 
@@ -15,11 +15,11 @@ Sign-in follows `AUTH_ENABLED` (see [Authentication › Quick start](./AUTHENTIC
 
 A deployed VERA uses two Vonage applications:
 
-- **The video application** creates the video sessions. It's the application from [Getting Started › Create a Vonage application](./GETTING_STARTED.md#2-create-a-vonage-application), whose ID and private key are in `backend/.env` as `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY`.
-- **The VCR application** links your VCR instance, the running deployment of the app, to the Vonage platform. Its ID goes in `application-id` in `vcr-dev.yml`, the VCR config file you create in the deploy steps below. VCR keeps this application's private key itself, so you never download it.
+- **The video application** creates the video sessions. It's the one from [Getting Started › Create a Vonage application](./GETTING_STARTED.md#2-create-a-vonage-application), set in `backend/.env` as `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY`.
+- **The VCR application** links your VCR instance (the running app) to the Vonage platform. Its ID goes in `application-id` in `vcr-dev.yml`. VCR keeps its private key, so you never download it.
 
 1. **Install the VCR CLI.** Follow the [installation instructions](https://developer.vonage.com/en/vonage-cloud-runtime/getting-started/working-locally#cli-installation).
-2. **Configure it.** `vcr configure` asks for your Vonage API key and secret, which are in the [Vonage dashboard](https://dashboard.vonage.com), and a region:
+2. **Configure it** with your Vonage API key and secret, from the [Vonage dashboard](https://dashboard.vonage.com), and a region:
 
    ```bash
    vcr configure
@@ -31,9 +31,9 @@ A deployed VERA uses two Vonage applications:
    vcr app create --name vera-vcr
    ```
 
-   Note the `id` it prints. You need it for `vcr-dev.yml`. If you create the application in the Vonage dashboard instead, run `vcr app generate-keys --app-id <id>` on it afterwards so VCR can use it.
+   Note the `id` it prints for `vcr-dev.yml`. If you create the application in the dashboard instead, run `vcr app generate-keys --app-id <id>` on it so VCR can use it.
 
-   > ⚠️ Never run `vcr app generate-keys` on the video application. It replaces that application's keys, so the private key in `backend/.env` stops working.
+   > ⚠️ Never run `vcr app generate-keys` on the video application: it replaces its keys, and the private key in `backend/.env` stops working.
 
 ## Deploy from your machine
 
@@ -43,7 +43,7 @@ A deployed VERA uses two Vonage applications:
    cp vcr.yml.example vcr-dev.yml
    ```
 
-   In `vcr-dev.yml`, replace `${DEV_VCR_APP_ID}` in `application-id` with the VCR application ID from [Before you start](#before-you-start). Set `project.name` and `instance.name` to your own names. A VCR project groups instances, and `vcr deploy` creates the project and the instance if they don't exist. Deploying with the same names as someone else on the same Vonage account replaces their instance.
+   In `vcr-dev.yml`, replace `${DEV_VCR_APP_ID}` with the VCR application ID, and set `project.name` and `instance.name` to your own names. A project groups instances, and `vcr deploy` creates both if needed. Using someone else's names on the same Vonage account replaces their instance.
 
 2. **Deploy:**
 
@@ -63,7 +63,7 @@ Good to know:
 
 ## Deploy from GitHub Actions
 
-One workflow deploys every push to `main`, so whatever gets merged goes live. It uses the same build as `pnpm vcr:dev`. The values come from GitHub secrets and are written into the build's `.env` file, the same way `pnpm vcr:dev` writes your `backend/.env`.
+This workflow deploys every push to `main` with the same build as `pnpm vcr:dev`. Its settings come from GitHub secrets, written into `backend/.env` before the build.
 
 1. **Add these repository secrets** (Settings › Secrets and variables › Actions):
 
@@ -139,9 +139,9 @@ One workflow deploys every push to `main`, so whatever gets merged goes live. It
 Good to know:
 
 - The workflow deploys to project `vonage-video-react-app`, instance `vera`, in region `aws.euw1`. To change them, edit the `sed` line and the `--region` and `--graphql-endpoint` values.
-- The other backend values (`AUTH_ENABLED`, `CORS_ALLOWED_ORIGINS`, the sign-in defaults) come from `backend/.env.example` and `env.defaults.sh`. To change one, add it to the `printf` line, with its value in a GitHub secret if it is sensitive.
-- Set `CORS_ALLOWED_ORIGINS` to the instance's `https` origin in the `printf` line. `backend/.env.example` has `*`, which is meant for local development.
-- To turn on sign-in, set `AUTH_ENABLED='true'` and the provider values from [Authentication › With a real provider](./AUTHENTICATION.md#with-a-real-provider) in the `printf` line, and `AUTH_ENABLED: 'true'` in the Build step, which shows the Log out button. With sign-in on and an `https` redirect URI, the backend refuses to start with `CORS_ALLOWED_ORIGINS='*'`.
+- The other backend values come from `backend/.env.example` and `env.defaults.sh`. To change one, add it to the `printf` line, with sensitive values in GitHub secrets.
+- Add `CORS_ALLOWED_ORIGINS='https://<your instance host>'` to the `printf` line. The example's `*` is for local development, and with sign-in on the backend refuses to start with it.
+- To turn on sign-in, add `AUTH_ENABLED='true'` and the provider values from [Authentication › With a real provider](./AUTHENTICATION.md#with-a-real-provider) to the `printf` line, and set `AUTH_ENABLED: 'true'` in the Build step to show the Log out button.
 
 ## Use it from the mobile apps
 
@@ -153,5 +153,5 @@ Use the instance link without a slash at the end: Android `BASE_API_URL` in `loc
 |---|---|
 | `./backend/.env file not found` or `./vcr-dev.yml not found` | Do the steps in [Deploy from your machine](#deploy-from-your-machine). |
 | The app opens but rooms fail | Check the instance logs for `Missing config values for Vonage`: the backend settings are missing credentials. |
-| Local setup broke right after VCR setup | You ran `vcr app generate-keys` on the video application. Generate a new private key for it in the Vonage dashboard, put it in `backend/.env`, and use a different application as the VCR application. |
+| Local setup broke right after VCR setup | You ran `vcr app generate-keys` on the video application. Generate a new private key in the dashboard, put it in `backend/.env`, and use another application as the VCR application. |
 | Build fails with `--frozen-lockfile` | `pnpm-lock.yaml` is out of date. Run `pnpm install` and commit it. |

@@ -83,7 +83,7 @@ SESSION_KEY_SECRET='<the secret from pnpm generate:secret>'
 ```
 
 - **`VONAGE_APP_ID`** is on the [Applications page](https://dashboard.vonage.com/applications).
-- **`VONAGE_PRIVATE_KEY`** is the content of the key file you downloaded, inside single quotes. Paste the key itself, not the path to the file.
+- **`VONAGE_PRIVATE_KEY`** is the content of the key file, inside single quotes, not its path.
 - **`SESSION_KEY_SECRET`** signs the session key in each room link. Use a different secret on each machine and deployment, and a different one again for `AUTH_COOKIE_SECRET` if you turn on sign-in.
 
 The rest of the example file already works locally:
@@ -93,7 +93,7 @@ The rest of the example file already works locally:
 - `CORS_ALLOWED_ORIGINS='*'` is right for local work. An empty value stops the backend.
 - Never set `VCR_PORT` on your machine. It is only for Vonage Cloud Runtime.
 
-Never commit `backend/.env`, and never share the key or the secrets. Every other backend setting is described in [Configuration › Backend](./CONFIGURATION.md#backend-backendenv).
+Never commit `backend/.env` or share its key and secrets. Every other backend setting is in [Configuration › Backend](./CONFIGURATION.md#backend-backendenv).
 
 ## 5. Run
 
