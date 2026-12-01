@@ -29,7 +29,7 @@ Run the smallest test that proves your change. One file takes seconds.
 Frontend, backend and library tests use [Vitest](https://vitest.dev/), with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro) for components. The [Vitest VS Code extension](https://marketplace.visualstudio.com/items?itemName=vitest.explorer) runs them from the editor. For additional CLI options, see the [Vitest docs](https://vitest.dev/guide/cli#options).
 
 - **Unit tests ignore your settings.** They always use the defaults in `frontend/src/env.ts`. To test a flag, call `env.partialUpdate({ ALLOW_CHAT: false })` in the test; it resets after each test.
-- **Backend tests** run one file at a time and use Vitest (not Jest any more): `vi.fn()`, `vi.mock()`.
+- **Backend tests** run one file at a time and use Vitest: `vi.fn()`, `vi.mock()`.
 
 ### Writing tests (checked in review)
 
