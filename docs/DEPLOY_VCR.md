@@ -16,7 +16,7 @@ Sign-in follows `AUTH_ENABLED`; see [Authentication › Quick start](./AUTHENTIC
 A deployed VERA uses two Vonage applications:
 
 - **The video application** creates the video sessions. It's the application from [Getting Started › Create a Vonage application](./GETTING_STARTED.md#2-create-a-vonage-application), whose ID and private key are in `backend/.env` as `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY`.
-- **The VCR application** links your VCR instance to the Vonage platform. Its ID goes in `application-id` in the VCR config file. VCR keeps this application's private key itself, so you never download it.
+- **The VCR application** links your VCR instance to the Vonage platform. Its ID goes in `application-id` in `vcr-dev.yml`, the VCR config file you create in the deploy steps below. VCR keeps this application's private key itself, so you never download it.
 
 1. **Install the VCR CLI.** Follow the [installation instructions](https://developer.vonage.com/en/vonage-cloud-runtime/getting-started/working-locally#cli-installation).
 2. **Configure it.** `vcr configure` asks for your Vonage API key and secret, which are in the [Vonage dashboard](https://dashboard.vonage.com), and a region:
@@ -31,7 +31,7 @@ A deployed VERA uses two Vonage applications:
    vcr app create --name vera-vcr
    ```
 
-   Note the `id` it prints. You need it for the VCR config file. If you create the application in the Vonage dashboard instead, run `vcr app generate-keys --app-id <id>` on it afterwards so VCR can use it.
+   Note the `id` it prints. You need it for `vcr-dev.yml`. If you create the application in the Vonage dashboard instead, run `vcr app generate-keys --app-id <id>` on it afterwards so VCR can use it.
 
    > ⚠️ Never run `vcr app generate-keys` on the video application. It replaces that application's keys, so the private key in `backend/.env` stops working.
 
