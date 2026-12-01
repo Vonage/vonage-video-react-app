@@ -25,14 +25,14 @@ Set `localizationSettings.supportedLanguages` and `localizationSettings.fallback
 
 ## How the language is picked
 
-1. **On load**, `frontend/src/locales/detectLanguage` matches the browser's language against the supported languages: first the exact tag (`es-MX`), then its base language (`es-AR` → `es`), then each language in the browser's preference list in the same way. If nothing matches, it uses the fallback language.
+1. **On load**, `frontend/src/locales/detectLanguage` matches each language in the browser's preference list against the supported ones, first by exact tag (`es-MX`), then by base language (`es-AR` → `es`). If nothing matches, it uses the fallback language.
 2. **The language selector** in the banner lists the supported languages and switches immediately. The choice isn't stored, so a reload goes back to the detected language.
 3. **A key missing in the current language** shows the fallback language's text.
 
 ## Adding a string
 
 1. Add the key to `en.json`. Keys are flat and dotted, scoped by feature, for example `archiveList.download`. Values can take parameters: `"Recording {{index}}"`.
-2. Add the same key to **every** other locale file, translated into that language. Copying the English text is not a placeholder. Product names that aren't translated in that language (for example "WebRTC") may stay as they are.
+2. Add the same key to **every** other locale file, translated. Copied English isn't a placeholder; untranslated product names (for example "WebRTC") may stay.
 3. Use it in a component:
 
    ```tsx
@@ -41,7 +41,7 @@ Set `localizationSettings.supportedLanguages` and `localizationSettings.fallback
    return <span>{t('archiveList.archive.index', { index: 2 })}</span>;
    ```
 
-`frontend/src/locales/localeParity.spec.ts` fails when a locale is missing a key from `en.json` or has one that `en.json` doesn't. It can't tell when a value is still in English.
+`frontend/src/locales/localeParity.spec.ts` fails when a locale's keys differ from `en.json`, but can't tell when a value is still in English.
 
 ## Adding a language
 

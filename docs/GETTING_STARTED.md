@@ -1,26 +1,15 @@
 # Getting Started
 
-This guide takes you from a fresh copy of the code to a video call running on your machine. Run every command from the root folder of the project.
+From a fresh copy of the code to a video call on your machine. Run every command from the project root.
 
-> Back to the [README](../README.md). For every available setting, see [Configuration](./CONFIGURATION.md). For how the code is organised, see [Architecture](./ARCHITECTURE.md).
+> Back to the [README](../README.md). Every setting: [Configuration](./CONFIGURATION.md). Code layout: [Architecture](./ARCHITECTURE.md).
 
 ## 1. Install the tools
 
-- **Node.js 22.13 or newer, or 24 or newer.** With [nvm](https://github.com/creationix/nvm), run `nvm install && nvm use`; it reads the version from `.nvmrc`.
-- **pnpm 12 or newer:**
+- **Node.js 22.13+ or 24+.** With [nvm](https://github.com/creationix/nvm): `nvm install && nvm use` (reads `.nvmrc`).
+- **pnpm 12+:** `npm i -g pnpm@12.11.2`. Not `corepack enable`, which installs pnpm 11 ([why](./CONTRIBUTING.md#package-manager)).
 
-  ```bash
-  npm i -g pnpm@12.11.2
-  ```
-
-  Don't use `corepack enable`: it installs pnpm 11, which is too old for this project. See [Contributing › Package manager](./CONTRIBUTING.md#package-manager).
-
-Check what you have:
-
-```bash
-node -v   # v22.13 or newer, or v24 or newer
-pnpm -v   # 12 or newer
-```
+Check with `node -v` and `pnpm -v`.
 
 ## 2. Create a Vonage application
 
@@ -61,9 +50,7 @@ You need two things from it in step 4: the **Application ID** and the **private 
 pnpm install
 ```
 
-- pnpm is the only way to install. `yarn install` and `npm install` stop with an error.
-- The first install also downloads the browsers for the end-to-end tests, so it can take a few minutes.
-- If `node_modules` was installed with yarn or npm, any `pnpm` script offers to run `pnpm install` for you. Accept it.
+Only pnpm can install; `yarn install` and `npm install` stop with an error. The first install also downloads the end-to-end test browsers, so it takes a few minutes. If `node_modules` came from yarn or npm, any `pnpm` script offers to reinstall it.
 
 ## 4. Create `backend/.env`
 
@@ -72,7 +59,7 @@ cp backend/.env.example backend/.env
 pnpm generate:secret     # prints a random secret on the last line
 ```
 
-Open `backend/.env` and fill in these three values:
+Fill in three values in `backend/.env`:
 
 ```ini
 VONAGE_APP_ID='<your application id>'
@@ -82,18 +69,11 @@ VONAGE_PRIVATE_KEY='-----BEGIN PRIVATE KEY-----
 SESSION_KEY_SECRET='<the secret from pnpm generate:secret>'
 ```
 
-- **`VONAGE_APP_ID`** is on the [Applications page](https://dashboard.vonage.com/applications).
-- **`VONAGE_PRIVATE_KEY`** is the content of the key file, inside single quotes, not its path.
-- **`SESSION_KEY_SECRET`** signs the session key in each room link. Use a different secret on each machine and deployment, and a different one again for `AUTH_COOKIE_SECRET` if you turn on sign-in.
+- **`VONAGE_APP_ID`**: from the [Applications page](https://dashboard.vonage.com/applications).
+- **`VONAGE_PRIVATE_KEY`**: the key file's content (not its path), in single quotes.
+- **`SESSION_KEY_SECRET`**: signs the session key in each room link. Use a different secret per machine and deployment.
 
-The rest of the example file already works locally:
-
-- `VIDEO_SERVICE_PROVIDER='vonage'` is already set.
-- `backend/.env.example` sets `AUTH_ENABLED='false'`. To require sign-in, see [Authentication › Quick start](./AUTHENTICATION.md#quick-start).
-- `CORS_ALLOWED_ORIGINS='*'` is right for local work. An empty value stops the backend.
-- Never set `VCR_PORT` on your machine. It is only for Vonage Cloud Runtime.
-
-Never commit `backend/.env` or share its key and secrets. Every other backend setting is in [Configuration › Backend](./CONFIGURATION.md#backend-backendenv).
+The rest already works locally: `VIDEO_SERVICE_PROVIDER='vonage'`, `AUTH_ENABLED='false'` ([turn on sign-in](./AUTHENTICATION.md#quick-start)) and `CORS_ALLOWED_ORIGINS='*'` (empty stops the backend). Never set `VCR_PORT` locally; it's only for Vonage Cloud Runtime. Never commit `backend/.env`. Other backend settings: [Configuration › Backend](./CONFIGURATION.md#backend-backendenv).
 
 ## 5. Run
 
@@ -101,12 +81,9 @@ Never commit `backend/.env` or share its key and secrets. Every other backend se
 pnpm dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). The backend runs on port **3345**. `apps/local-oidc`, a local sign-in server used only when sign-in is on (see [Authentication › On your machine](./AUTHENTICATION.md#on-your-machine)), runs on **3346**.
+Open [http://localhost:5173](http://localhost:5173), create a room, allow camera and microphone, and open the room link in a second tab. Both tabs showing both videos means it works.
 
-**Check it runs:** create a room, allow your camera and microphone, then open the room link in a second tab. When both tabs show both videos, the app is running.
-
-- `pnpm dev frontend` or `pnpm dev backend` runs only one part, without `apps/local-oidc`.
-- `pnpm dev debug` lets you attach a debugger to the backend on port 9229.
+The backend runs on **3345**, and [`apps/local-oidc`](./AUTHENTICATION.md#on-your-machine), the local sign-in server used when sign-in is on, on **3346**. `pnpm dev frontend` or `pnpm dev backend` runs one part, without local-oidc; `pnpm dev debug` opens a debugger port on 9229.
 
 ## Something went wrong?
 
@@ -115,17 +92,12 @@ Open [http://localhost:5173](http://localhost:5173). The backend runs on port **
 | `Dependencies cannot be installed with yarn` / `npm` | Use `pnpm install`. |
 | `pnpm … is too old` or `Permission denied` | `npm i -g pnpm@12.11.2`, then `pnpm install`. |
 | `Missing config values for Vonage` | Fill `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY` in `backend/.env`. |
-| `ZodError`, `authCookieSecret` or `SESSION_KEY_SECRET` error at startup | See [Authentication › Troubleshooting](./AUTHENTICATION.md#5-troubleshooting). |
+| `ZodError`, `authCookieSecret` or `SESSION_KEY_SECRET` error at startup | [Authentication › Troubleshooting](./AUTHENTICATION.md#5-troubleshooting) |
 | The page can't reach `localhost:3346` | Sign-in is on but `apps/local-oidc` isn't running. Use plain `pnpm dev`, or turn sign-in off. |
-| `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going. Find and stop it: `lsof -iTCP:3345 -sTCP:LISTEN`. |
-| A setting change does nothing | See [Configuration › My change does nothing](./CONFIGURATION.md#my-change-does-nothing). |
+| `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going: `lsof -iTCP:3345 -sTCP:LISTEN`. |
+| A setting change does nothing | [Configuration › My change does nothing](./CONFIGURATION.md#my-change-does-nothing) |
 
-## Next steps
-
-- [Turn features on or off, change the theme or the languages](./CONFIGURATION.md)
-- [Deploy to production](./DEPLOY_VCR.md)
-- [Require users to sign in](./AUTHENTICATION.md#quick-start)
-- [Run the tests](./TESTING.md)
+**Next:** [configure features and theme](./CONFIGURATION.md), [deploy](./DEPLOY_VCR.md), [require sign-in](./AUTHENTICATION.md#quick-start), [run the tests](./TESTING.md).
 
 ---
 
@@ -137,7 +109,7 @@ Open [http://localhost:5173](http://localhost:5173). The backend runs on port **
 pnpm start
 ```
 
-This builds everything and serves it on port 3345. It copies `backend/.env` into the build, so run it again after you change `.env`.
+Builds everything and serves it on port 3345, with a copy of `backend/.env`; run it again after changing `.env`.
 
 ### Open your local app on other devices
 

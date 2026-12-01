@@ -1,13 +1,8 @@
 # Deploy to Vonage Cloud Runtime
 
-[Vonage Cloud Runtime](https://developer.vonage.com/en/vonage-cloud-runtime/overview) (VCR) hosts VERA in production. One instance serves the backend and the built frontend over HTTPS, and is also the backend for the iOS and Android apps. Outside VCR the backend keeps room sessions in memory. To host elsewhere, implement `SessionStorage` (`backend/storage/sessionStorage.ts`) for your datastore and return it from `backend/sessionStorageService.ts`.
+[Vonage Cloud Runtime](https://developer.vonage.com/en/vonage-cloud-runtime/overview) (VCR) hosts VERA in production: one instance serves the backend and the built frontend over HTTPS, and is the backend for the iOS and Android apps. Outside VCR the backend keeps room sessions in memory. To host elsewhere, implement `SessionStorage` (`backend/storage/sessionStorage.ts`) for your datastore and return it from `backend/sessionStorageService.ts`.
 
-This guide shows two ways to deploy:
-
-- **From GitHub Actions**, with a workflow that deploys every merge into `main`.
-- **From your machine**, with `pnpm vcr:dev`, which deploys your working copy.
-
-Sign-in follows `AUTH_ENABLED` (see [Authentication › Quick start](./AUTHENTICATION.md#quick-start)), except that `pnpm vcr:dev` always turns it off.
+This guide shows two ways to deploy: [from your machine](#deploy-from-your-machine) with `pnpm vcr:dev`, or [from GitHub Actions](#deploy-from-github-actions) on every merge into `main`. Sign-in follows `AUTH_ENABLED` ([Authentication › Quick start](./AUTHENTICATION.md#quick-start)), except that `pnpm vcr:dev` always turns it off.
 
 > Back to the [README](../README.md).
 
@@ -51,15 +46,14 @@ A deployed VERA uses two Vonage applications:
    pnpm vcr:dev
    ```
 
-   This builds the app, writes the backend settings into the build (first `env.defaults.sh`, then your `backend/.env`), and uploads it. The link is printed at the end.
+   It builds the app, writes `env.defaults.sh` and then your `backend/.env` into the build, uploads it and prints the link.
 
 Good to know:
 
-- `pnpm vcr:dev` sets `AUTH_ENABLED='false'` in the build, whatever `backend/.env` says.
 - `backend/.env` needs working Vonage credentials and a `SESSION_KEY_SECRET`. It must **not** contain `VCR_PORT`; VCR sets that itself.
-- `frontend/.env` is included in the build too. Clear anything there you don't want deployed, and leave `API_URL` empty.
+- `frontend/.env` goes into the build too: clear what you don't want deployed, and leave `API_URL` empty.
 
-**Remove your instance:** `pnpm vcr:dev rm`. This only works for the default names (`vonage-video-react-app` / `vera-dev`). If you changed them, run `vcr instance rm --project-name <yours> --instance-name <yours>`.
+**Remove it:** `pnpm vcr:dev rm` for the default names (`vonage-video-react-app` / `vera-dev`), otherwise `vcr instance rm --project-name <yours> --instance-name <yours>`.
 
 ## Deploy from GitHub Actions
 
@@ -134,11 +128,11 @@ This workflow deploys every push to `main` with the same build as `pnpm vcr:dev`
              grep -Fxq '| Instance has been deployed!' deploy.log
    ```
 
-3. **Push to `main`**, or run the workflow from the Actions tab. The link is printed in the log of the Deploy step.
+3. **Push to `main`**, or run the workflow from the Actions tab. The link is in the Deploy step's log.
 
 Good to know:
 
-- The workflow deploys to project `vonage-video-react-app`, instance `vera`, in region `aws.euw1`. To change them, edit the `sed` line and the `--region` and `--graphql-endpoint` values.
+- It deploys to project `vonage-video-react-app`, instance `vera`, region `aws.euw1`. Change them in the `sed` line and the `--region` and `--graphql-endpoint` values.
 - The other backend values come from `backend/.env.example` and `env.defaults.sh`. To change one, add it to the `printf` line, with sensitive values in GitHub secrets.
 - Add `CORS_ALLOWED_ORIGINS='https://<your instance host>'` to the `printf` line. The example's `*` is for local development, and with sign-in on the backend refuses to start with it.
 - To turn on sign-in, add `AUTH_ENABLED='true'` and the provider values from [Authentication › With a real provider](./AUTHENTICATION.md#with-a-real-provider) to the `printf` line, and set `AUTH_ENABLED: 'true'` in the Build step to show the Log out button.

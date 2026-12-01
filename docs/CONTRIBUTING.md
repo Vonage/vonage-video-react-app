@@ -124,47 +124,23 @@ The team's CI and shared deployments are described in [Vonage CI](./VONAGE_CI.md
 
 ### Git hooks
 
-- The hooks run the checks listed in [Testing › What runs automatically](./TESTING.md#what-runs-automatically) before each commit and push. Fix most commit failures with `pnpm lint:fix`.
-- Don't skip them with `--no-verify`; CI runs the same checks.
-- **Push fails with `video-reference-apps-common hash check failed`:** you changed `libs/common`. Merge the latest `origin/develop`, run `pnpm nx run common:hash:update`, and commit `libs/common/manifest.json`.
-- **Push fails with `docs/DEPENDENCIES.md does not match package.json`:** you added, removed or upgraded a root dependency. Run `pnpm install`, then `pnpm dependencies:update`, and commit `docs/DEPENDENCIES.md`.
-- **Push fails with `<package> is not installed. Run pnpm install first.`:** run `pnpm install`, then push again.
+- Commits and pushes run the checks in [Testing › What runs automatically](./TESTING.md#what-runs-automatically); `pnpm lint:fix` fixes most commit failures. Don't skip them with `--no-verify`; CI runs the same checks.
+- **`video-reference-apps-common hash check failed`:** you changed `libs/common`. Merge `origin/develop`, run `pnpm nx run common:hash:update` and commit `libs/common/manifest.json`.
+- **`docs/DEPENDENCIES.md does not match package.json`:** run `pnpm install` and `pnpm dependencies:update`, then commit `docs/DEPENDENCIES.md`.
+- **`<package> is not installed`:** run `pnpm install`.
 
 ### Package manager
 
-Dependencies are installed with **pnpm**, and `pnpm-lock.yaml` is the only lockfile in the repository. Installing is covered in [Getting Started](./GETTING_STARTED.md#1-install-the-tools).
-
-pnpm 12 or newer is required, and the install is blocked below that. Earlier versions do not set the executable bit on package binaries, so scripts fail with "Permission denied". Avoid `corepack enable` for this repository, since corepack currently ships pnpm 11.
+pnpm installs the dependencies, and `pnpm-lock.yaml` is the only lockfile ([setup](./GETTING_STARTED.md#1-install-the-tools)). pnpm 12+ is required: earlier versions don't set the executable bit on package binaries, so scripts fail with "Permission denied". Don't use `corepack enable`, which ships pnpm 11.
 
 #### Still want to use yarn?
 
-You can, for running scripts. Only installing is pnpm-only.
-
-Once dependencies are installed with pnpm, yarn can run the scripts:
-
-```bash
-yarn dev
-yarn test:frontend
-yarn nx run-many -t build
-```
-
-`yarn run` does not read the lockfile, so the absence of `yarn.lock` makes no difference to it. Installing is the exception: `yarn install` and `npm install` stop with a message pointing here.
-
-If a [corepack](https://nodejs.org/api/corepack.html)-managed yarn refuses to run a script because `packageManager` is set to pnpm, run it with pnpm instead (`pnpm dev`), or use a globally installed yarn.
+Once pnpm has installed the dependencies, yarn can run the scripts (`yarn dev`, `yarn test:frontend`, `yarn nx run-many -t build`); `yarn run` doesn't read the lockfile. `yarn install` and `npm install` stop with a message pointing here. If a [corepack](https://nodejs.org/api/corepack.html)-managed yarn refuses because `packageManager` is pnpm, use pnpm or a global yarn.
 
 #### Upgrading an existing checkout
 
-If `node_modules` was installed with yarn or npm, any script stops and offers to run `pnpm install` for you. Accept it, or run `pnpm install` yourself.
+If `node_modules` was installed with yarn or npm, any script offers to run `pnpm install` for you.
 
 #### Going back to yarn entirely
 
-To switch the project's package manager to yarn:
-
-```bash
-yarn migrate:yarn          # prints what it will do
-yarn migrate:yarn --yes    # applies it
-```
-
-This restores `resolutions` in `package.json` from the pnpm overrides, resets `packageManager`, removes the install guard, deletes `pnpm-lock.yaml` and `pnpm-workspace.yaml`, and runs `yarn install` to generate a fresh `yarn.lock`.
-
-Two caveats. The generated `yarn.lock` will not match the pnpm versions exactly, because yarn re-resolves the tree; direct dependencies are almost all pinned, so the drift is limited to transitive ones. And the script doesn't change the files that call pnpm, such as the CI workflows and git hooks. It lists them when it finishes, so you can restore their yarn versions from git history.
+`yarn migrate:yarn` prints the plan, and `yarn migrate:yarn --yes` applies it: it restores `resolutions` from the pnpm overrides, resets `packageManager`, removes the install guard, deletes `pnpm-lock.yaml` and `pnpm-workspace.yaml`, and runs `yarn install`. The new `yarn.lock` can differ from the pnpm versions in transitive dependencies. The script doesn't change the files that call pnpm (CI workflows, git hooks, test scripts); it lists them so you can restore their yarn versions from git history.

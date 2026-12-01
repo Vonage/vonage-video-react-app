@@ -2,9 +2,7 @@
 
 > Back to the [README](../README.md).
 
-The Vonage Video API Reference App for React is a video conferencing app built on the [Vonage Video API](https://developer.vonage.com/en/video/client-sdks/web/overview). It covers one-to-one and multi-participant calls, recording, transcription, screen sharing, reactions and more.
-
-Most features below can be turned on or off. See [Configuration](./CONFIGURATION.md).
+The Vonage Video API Reference App for React is a video conferencing app built on the [Vonage Video API](https://developer.vonage.com/en/video/client-sdks/web/overview). It covers one-to-one and multi-participant calls, recording, transcription, screen sharing, reactions and more. Most features below can be turned on or off in [Configuration](./CONFIGURATION.md).
 
 ## What the app does
 
@@ -73,7 +71,7 @@ Most features below can be turned on or off. See [Configuration](./CONFIGURATION
 
 ## Why build on it
 
-VERA is a complete video conferencing product, maintained by the Vonage Video team and released under the Apache 2.0 license. You run it as it is, configure it, and extend it with the features your use case needs.
+VERA is a complete video conferencing product, maintained by the Vonage Video team under the Apache 2.0 license. Run it as it is, configure it, or extend it for your use case.
 
 - **Security built in.** Optional OIDC sign-in uses a backend-for-frontend design: the browser never holds a token, sessions live in `HttpOnly` cookies encrypted with AES-256-GCM, and login uses PKCE. The backend sets security headers with Helmet, rate-limits requests, restricts credentialed calls to an allow-list of origins, and signs session keys with its own secret. See [Authentication](./AUTHENTICATION.md) and [Configuration](./CONFIGURATION.md).
 - **Tested before every merge.** Unit tests cover every project, and end-to-end tests run on Chrome, Firefox and Mobile Chrome for every pull request from a branch in this repository. See [Testing](./TESTING.md).

@@ -22,7 +22,7 @@ Also available for [iOS](https://github.com/Vonage/vonage-video-ios-app) and [An
 
 ## Running locally
 
-You need a Vonage application with Video turned on, and its private key. [Getting Started](./docs/GETTING_STARTED.md#2-create-a-vonage-application) shows how to create one.
+You need a Vonage application with Video turned on, and its private key ([how to create one](./docs/GETTING_STARTED.md#2-create-a-vonage-application)).
 
 ```bash
 pnpm install
@@ -30,11 +30,9 @@ cp backend/.env.example backend/.env   # set VONAGE_APP_ID, VONAGE_PRIVATE_KEY a
 pnpm dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173), create a room, allow your camera and microphone, then open the room link in a second tab. When both tabs show both videos, the app is running.
+Open [http://localhost:5173](http://localhost:5173), create a room and open its link in a second tab; both tabs should show both videos. [Getting Started](./docs/GETTING_STARTED.md) covers every step, including `backend/.env`.
 
-[Getting Started](./docs/GETTING_STARTED.md) walks through every step, including exactly what goes in `backend/.env`.
-
-**Building the iOS or Android app?** They need this backend. Run it on your machine ([Backend for the Android or iOS app](./docs/GETTING_STARTED.md#backend-for-the-android-or-ios-app)) or put it online ([Deploy to Vonage Cloud Runtime](./docs/DEPLOY_VCR.md)), then use its URL as the app's base API URL.
+**Building the iOS or Android app?** Use this backend's URL as its base API URL, running it [on your machine](./docs/GETTING_STARTED.md#backend-for-the-android-or-ios-app) or [on VCR](./docs/DEPLOY_VCR.md).
 
 ## Features
 
@@ -95,9 +93,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 
 ## Contributing
 
-We welcome contributions from the community. Read the [Contributing guide](./docs/CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md) before you start.
-
-This repository is maintained by the Vonage Video team. See [MAINTAINERS.md](https://github.com/Vonage/vonage-video-react-app/blob/main/MAINTAINERS.md). The team's CI and shared deployments are described in [Vonage CI](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/VONAGE_CI.md).
+We welcome contributions. Read the [Contributing guide](./docs/CONTRIBUTING.md) and the [Code of Conduct](./CODE_OF_CONDUCT.md) first. The Vonage Video team maintains this repository ([MAINTAINERS.md](https://github.com/Vonage/vonage-video-react-app/blob/main/MAINTAINERS.md)); its CI and shared deployments are in [Vonage CI](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/VONAGE_CI.md).
 
 ## Further Reading
 

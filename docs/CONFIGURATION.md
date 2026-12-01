@@ -6,37 +6,30 @@ For initial setup instructions (creating `.env` files, obtaining credentials), s
 
 ## Common changes
 
-Frontend settings, such as chat, captions and recording, live in `app-config.json`. `pnpm sync:env` generates `env.sh` from it, which the app reads. Change a setting there for everyone, or in `frontend/.env` for your machine only. To add a setting, follow [`.agents/skills/feature-flag/SKILL.md`](../.agents/skills/feature-flag/SKILL.md), a step-by-step guide that AI assistants also use.
+Frontend settings (chat, captions, recording, …) live in `app-config.json`, and `pnpm sync:env` generates the `env.sh` the app reads. Change them there for everyone, or in `frontend/.env` for your machine. To add one, follow [`.agents/skills/feature-flag/SKILL.md`](../.agents/skills/feature-flag/SKILL.md), a step-by-step guide AI assistants also use.
 
 | I want to… | Do this |
 |---|---|
-| Turn a feature on or off for everyone (chat, captions, recording, screen share, emojis, …) | Edit [`app-config.json`](../app-config.json), run `pnpm sync:env`, restart `pnpm dev`. See [Frontend](#frontend-app-configjson--envsh). |
-| Try a setting only on my machine | `cp frontend/.env.example frontend/.env` (not committed) and uncomment only what you need. Values there win over `env.sh`. |
-| Change the languages offered | Set `localizationSettings.supportedLanguages` in `app-config.json`, then `pnpm sync:env`. See [Internationalisation](#internationalisation). |
-| Change colours and fonts | Edit `theme.json`, run `pnpm sync:theme-tokens`, restart `pnpm dev`. See [UI Customization](#ui-customization). |
-| Change credentials, allowed origins or sign-in | Edit `backend/.env` and restart the backend. See [Backend](#backend-backendenv). |
-| Check my `app-config.json` and `theme.json` | `pnpm validate:config` checks them against the schemas in `specs/`, which the iOS and Android apps share. |
+| Turn a feature on or off for everyone | Edit [`app-config.json`](../app-config.json), run `pnpm sync:env`, restart `pnpm dev` ([Frontend](#frontend-app-configjson--envsh)) |
+| Try a setting only on my machine | `cp frontend/.env.example frontend/.env` (not committed) and uncomment what you need; it wins over `env.sh` |
+| Change the languages offered | Set `localizationSettings.supportedLanguages` in `app-config.json`, then `pnpm sync:env` ([Internationalisation](#internationalisation)) |
+| Change colours and fonts | Edit `theme.json`, run `pnpm sync:theme-tokens`, restart `pnpm dev` ([UI Customization](#ui-customization)) |
+| Change credentials, allowed origins or sign-in | Edit `backend/.env` and restart the backend ([Backend](#backend-backendenv)) |
+| Check my `app-config.json` and `theme.json` | `pnpm validate:config`, against the schemas in `specs/` that iOS and Android share |
 
-```bash
-# 1. edit app-config.json
-pnpm sync:env
-git diff env.sh     # 2. should show only what you changed
-# 3. restart pnpm dev
-```
-
-Never edit `env.sh` by hand; the next sync overwrites it.
+After `pnpm sync:env`, `git diff env.sh` should show only your change. Never edit `env.sh` by hand; the next sync overwrites it.
 
 ### My change does nothing
 
-1. Did you run `pnpm sync:env` after editing `app-config.json`?
-2. Did you restart `pnpm dev` (or rebuild, for `pnpm start`)? Values are read once, when it starts.
-3. Does `frontend/.env` set the same name? It wins.
-4. Is it a mobile-only key? See [Things to know about the mapping](#things-to-know-about-the-mapping).
-5. Layout or "camera/mic on when joining"? Those apply when you join, so leave and rejoin the room.
-6. Theme? That needs `pnpm sync:theme-tokens`, not `sync:env`.
-7. Deployed app? It uses the files as they were when it was built.
+1. Run `pnpm sync:env` after editing `app-config.json`.
+2. Restart `pnpm dev`, or rebuild for `pnpm start`; values are read at startup.
+3. Check that `frontend/.env` doesn't set the same name; it wins.
+4. Check it isn't a [mobile-only key](#things-to-know-about-the-mapping).
+5. Layout and "camera/mic on when joining" apply on join: leave and rejoin.
+6. Theme changes need `pnpm sync:theme-tokens`, not `sync:env`.
+7. A deployed app uses the files from its build.
 
-Unit tests ignore all of this and use the defaults in `frontend/src/env.ts`.
+Unit tests always use the defaults in `frontend/src/env.ts`.
 
 ## Environment Configuration
 
@@ -145,11 +138,11 @@ To change a setting, see [Common changes](#common-changes).
 
 How a setting gets to the app:
 
-1. You edit **`app-config.json`**. It has the same shape as the Android and iOS apps.
-2. **`pnpm sync:env`** writes **`env.sh`** from it. `env.sh` also loads **`env.defaults.sh`**.
-3. The frontend reads those values **when it starts**, plus anything in `frontend/.env` (which wins).
-4. Only names listed in `appEnvKeys` in `frontend/vite.config.ts` reach the browser.
-5. `frontend/src/env.ts` checks the values and fills in defaults. Components use `env.ALLOW_CHAT` and so on.
+1. **`app-config.json`**, the same shape as on Android and iOS.
+2. **`pnpm sync:env`** writes **`env.sh`**, which also loads **`env.defaults.sh`**.
+3. The frontend reads them **at startup**, with `frontend/.env` on top.
+4. Only names in `appEnvKeys` (`frontend/vite.config.ts`) reach the browser.
+5. `frontend/src/env.ts` validates them and fills in defaults; components read `env.ALLOW_CHAT` and so on.
 
 `app-config.json` uses grouped, nested keys instead of flat variable names. For example:
 
@@ -188,7 +181,7 @@ The generator maps each key that has an `x-envVar` in [`specs/app-config.schema.
 - **Mobile-only keys.** These keys are only used by the mobile apps and do nothing on web: `audioSettings.allowAudioDiagnostics`, `meetingRoomSettings.allowFeedback`, `baseApiUrl`, `connectionSettings.*`.
 - **Web-only settings.** A few frontend variables are not part of the shared cross-platform schema (the schema only allows boolean feature toggles as extra keys), so they do not live in `app-config.json`. They live in the hand-maintained [`env.defaults.sh`](../env.defaults.sh), which `env.sh` sources: `PUBLISHER_MAX_RESOLUTION`, `NOTIFICATION_DURATION_MS`, `MIN_CUSTOM_VIDEO_BITRATE_BPS`, `MAX_CUSTOM_VIDEO_BITRATE_BPS`, and `SUPPORTED_FRAME_RATES`. Override any of them for your machine in [`frontend/.env`](../frontend/.env.example).
 - **Auth defaults.** The auth settings in `env.defaults.sh` (`AUTH_SESSION_COOKIE_NAME`, `OIDC_SCOPES`, …) reach every command that runs the backend: `pnpm dev`, `pnpm start`, the tests and the VCR build. Set one in `backend/.env` to override it.
-- **Network settings.** `API_URL`, `TUNNEL_DOMAIN`, and `VONAGE_VIDEO_HOST` are **not** generated from `app-config.json` by `pnpm sync:env`. They are runtime/environment values, so set them via [`frontend/.env`](../frontend/.env.example) (which layers over `env.sh`) or by exporting them in your shell before running the app. See the [Network](#network) table below. `VONAGE_VIDEO_HOST` is only needed for a non-default Video API host.
+- **Network settings.** `API_URL`, `TUNNEL_DOMAIN` and `VONAGE_VIDEO_HOST` (only for a non-default Video API host) aren't generated by `pnpm sync:env`. Set them in [`frontend/.env`](../frontend/.env.example) or your shell ([Network](#network)).
 - **Log out button.** Set `AUTH_ENABLED=true` in `frontend/.env` to show it. The backend's own `AUTH_ENABLED` in `backend/.env` doesn't reach the frontend.
 
 #### Value types

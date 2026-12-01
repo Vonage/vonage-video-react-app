@@ -2,11 +2,11 @@
 
 ## Quick start
 
-Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment's settings. When it's `'true'`, users must sign in before they can use the app. Otherwise they join without an account.
+`AUTH_ENABLED='true'` (in `backend/.env` or your deployment's settings) makes users sign in before using the app; otherwise they join without an account.
 
 ### On your machine
 
-`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local sign-in provider that signs in one test user with no login form. [`backend/.env.example`](../backend/.env.example) already has the client ID, the provider endpoints and the redirect URIs for it. The other sign-in settings, such as the cookie names and scopes, come from [`env.defaults.sh`](../env.defaults.sh), which every backend command loads.
+`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local sign-in provider that signs in one test user with no login form. [`backend/.env.example`](../backend/.env.example) has its client ID, endpoints and redirect URIs, and [`env.defaults.sh`](../env.defaults.sh) the other sign-in settings.
 
 1. In `backend/.env`, set these three fields:
 
@@ -16,19 +16,17 @@ Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment
    | `AUTH_COOKIE_SECRET` | A new `pnpm generate:secret` value |
    | `SESSION_KEY_SECRET` | Another new `pnpm generate:secret` value. With sign-in on, the server refuses to start without it. |
 
-2. Copy `frontend/.env.example` to `frontend/.env`. It already sets the same `OIDC_WEB_REDIRECT_URI` as `backend/.env`, so the dev server sends you back to itself after signing in. Add `AUTH_ENABLED=true` to it to show the Log out button.
+2. Copy `frontend/.env.example` to `frontend/.env` (it has the matching `OIDC_WEB_REDIRECT_URI`) and add `AUTH_ENABLED=true` to show the Log out button.
 3. Run `pnpm dev`. Opening the app sends you through local-oidc and back.
 
 ### With a real provider
 
-1. Register the app with your OIDC provider, such as Okta or Keycloak. Register two URIs on it: the sign-in redirect `https://<your-domain>/api/auth/callback/okta` and the sign-out redirect `https://<your-domain>/`.
-2. Set `AUTH_ENABLED='true'` and the provider values from [3.1 Per environment](#31-per-environment) where your backend reads its settings. Every endpoint URL is in the provider's discovery document.
-3. Set `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET` to new secrets for that environment.
-4. List the origin your app is served from in `CORS_ALLOWED_ORIGINS`. With an `https` redirect URI the server refuses to start with `*`.
+1. Register the app with your OIDC provider (Okta, Keycloak, …), with the sign-in redirect `https://<your-domain>/api/auth/callback/okta` and the sign-out redirect `https://<your-domain>/`.
+2. Set `AUTH_ENABLED='true'` and the provider values from [3.1 Per environment](#31-per-environment); the endpoints are in the provider's discovery document.
+3. Set new `AUTH_COOKIE_SECRET` and `SESSION_KEY_SECRET` values for that environment.
+4. Set `CORS_ALLOWED_ORIGINS` to your app's origin; with an `https` redirect URI the server refuses `*`.
 
-For a deployed app, [Deploy to Vonage Cloud Runtime › Deploy from GitHub Actions](./DEPLOY_VCR.md#deploy-from-github-actions) shows where each of these values goes.
-
-The rest of this page explains how sign-in works and lists every setting.
+For a deployed app, see [Deploy from GitHub Actions](./DEPLOY_VCR.md#deploy-from-github-actions). The rest of this page explains how sign-in works and lists every setting.
 
 ## 1. Introduction
 
@@ -171,7 +169,7 @@ Set in [`env.defaults.sh`](../env.defaults.sh), which the generated `env.sh` sou
 
 The steps are in [Quick start › On your machine](#on-your-machine). Details:
 
-- `apps/local-oidc` has the endpoints the backend calls on a real provider (authorize, token, introspect, revoke and logout) and the same 30-second grace period Okta gives a rotated refresh token, so the backend runs the same sign-in code on your machine as it does against Okta.
+- `apps/local-oidc` has the endpoints of a real provider (authorize, token, introspect, revoke, logout) and Okta's 30-second grace period for a rotated refresh token, so the backend runs the same sign-in code as against Okta.
 - With sign-in on, the server refuses to start without `SESSION_KEY_SECRET`, because sessionKeys would otherwise be signed with the public `VONAGE_APP_ID`.
 - The Vite dev server proxies the path of `OIDC_WEB_REDIRECT_URI`, `/auth/signin` and `/auth/signout` to the backend, so you land back on the dev server after signing in.
 
@@ -187,7 +185,7 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 ### 4.3 VCR deployment
 
 - **`pnpm vcr:dev`** sets `AUTH_ENABLED='false'` in the build. See [Deploy from your machine](./DEPLOY_VCR.md#deploy-from-your-machine).
-- **Your own GitHub Actions deploy:** see [Quick start › With a real provider](#with-a-real-provider) and [Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md#deploy-from-github-actions).
+- **Your own GitHub Actions deploy:** [With a real provider](#with-a-real-provider) and [Deploy from GitHub Actions](./DEPLOY_VCR.md#deploy-from-github-actions).
 
 ## 5. Troubleshooting
 
@@ -196,7 +194,7 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 | Server exits at startup with a config error | A required value is missing or invalid while `AUTH_ENABLED='true'` | Set the variable named in the error |
 | `authCookieSecret` startup error | `AUTH_COOKIE_SECRET` isn't 32 bytes, base64 | Regenerate it with `pnpm generate:secret` |
 | `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | `SESSION_KEY_SECRET` is empty while sign-in is on | Set it to a secret from `pnpm generate:secret` |
-| `ZodError` about `authSessionCookieName`, `oidcScopes`, … | The backend was started without `env.sh`, which loads the defaults from `env.defaults.sh` | Start it with `pnpm dev` or `pnpm start`, or run `source env.sh` before starting it yourself. |
+| `ZodError` about `authSessionCookieName`, `oidcScopes`, … | The backend was started without `env.sh`, which loads the defaults from `env.defaults.sh` | Start it with `pnpm dev` or `pnpm start`, or `source env.sh` first |
 | Provider shows `redirect_uri` mismatch | The redirect URI isn't registered with the provider | Register it with the provider |
 | `invalid_client` | Wrong `OIDC_CLIENT_ID` | Confirm the client ID with your provider admin |
 | `access_denied: User is not assigned` | Your account isn't assigned to the app | Ask your provider admin to assign it |
