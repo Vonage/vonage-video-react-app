@@ -6,7 +6,7 @@ Sign-in is controlled by `AUTH_ENABLED`, in `backend/.env` or in your deployment
 
 ### On your machine
 
-`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local OIDC provider with the endpoints the backend calls on a real one (authorize, token, introspect, revoke and logout) and the same 30-second grace period Okta gives a rotated refresh token. The backend runs the same sign-in code on your machine as it does against Okta. It signs in one local user, with no login form. [`backend/.env.example`](../backend/.env.example) already has every other sign-in value for it: the client ID, the provider endpoints, the redirect URIs and the project-level auth settings.
+`pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local OIDC provider with the endpoints the backend calls on a real one (authorize, token, introspect, revoke and logout) and the same 30-second grace period Okta gives a rotated refresh token. The backend runs the same sign-in code on your machine as it does against Okta. It signs in one local user, with no login form. [`backend/.env.example`](../backend/.env.example) already has the client ID, the provider endpoints and the redirect URIs for it. The other sign-in settings, such as the cookie names and scopes, come from [`env.defaults.sh`](../env.defaults.sh), which every backend command loads.
 
 1. In `backend/.env`, set these three fields:
 
@@ -195,7 +195,7 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 | Server exits at startup with a config error | A required value is missing or invalid while `AUTH_ENABLED='true'` | Set the variable named in the error |
 | `authCookieSecret` startup error | `AUTH_COOKIE_SECRET` isn't 32 bytes, base64 | Regenerate it with `pnpm generate:secret` |
 | `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | `SESSION_KEY_SECRET` is empty while sign-in is on | Set it to a secret from `pnpm generate:secret` |
-| `ZodError` about `authSessionCookieName`, `oidcScopes`, … with `pnpm dev` | `backend/.env` lacks the project-level auth settings named in the error | Add them to `backend/.env` (`backend/.env.example` has all of them with their default values), or set `AUTH_ENABLED='false'`. |
+| `ZodError` about `authSessionCookieName`, `oidcScopes`, … | The backend was started without `env.sh`, which loads the defaults from `env.defaults.sh` | Start it with `pnpm dev` or `pnpm start`, or run `source env.sh` before starting it yourself. |
 | Provider shows `redirect_uri` mismatch | The redirect URI isn't registered with the provider | Register it with the provider |
 | `invalid_client` | Wrong `OIDC_CLIENT_ID` | Confirm the client ID with your provider admin |
 | `access_denied: User is not assigned` | Your account isn't assigned to the app | Ask your provider admin to assign it |
