@@ -1,13 +1,14 @@
 import applyPrebuildsManifest from './applyPrebuildsManifest';
 import isDeletedPath from './isDeletedPath';
+import mergeWithoutTaggedLines from './mergeWithoutTaggedLines';
 import runGit from './runGit';
 import type { PrebuildsManifest } from './readPrebuildsManifest';
 
 /**
  * Merges an upstream branch, tag or commit into the current branch, then applies prebuilds.json
- * again so files removed from the download stay removed. Conflicts on removed files are resolved
- * by keeping them removed, and on copied files by writing the copy again; any other conflict is
- * left for you to resolve.
+ * again so files and lines removed from the download stay removed. Conflicts on removed files are
+ * resolved by keeping them removed, on copied files by writing the copy again, and in Markdown
+ * files by merging again without the tagged lines; any other conflict is left for you to resolve.
  */
 function pullFromUpstream({ manifest, ref }: { manifest: PrebuildsManifest; ref: string }): void {
   const hasUpstreamRemote = runGit({ args: ['remote'] })
@@ -52,6 +53,13 @@ function pullFromUpstream({ manifest, ref }: { manifest: PrebuildsManifest; ref:
       }
       if (copyTargets.has(relativePath)) {
         console.log(`  • ${relativePath}: written again from prebuilds.json`);
+        return false;
+      }
+      const isMergedWithoutTaggedLines =
+        relativePath.endsWith('.md') &&
+        mergeWithoutTaggedLines({ relativePath, tag: manifest.removeTaggedLines });
+      if (isMergedWithoutTaggedLines) {
+        console.log(`  • ${relativePath}: merged without the ${manifest.removeTaggedLines} lines`);
         return false;
       }
       return true;

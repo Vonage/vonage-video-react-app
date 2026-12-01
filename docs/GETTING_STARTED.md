@@ -106,7 +106,7 @@ A copy downloaded from the Vonage dashboard leaves out files only the Vonage tea
 
 - **The first time**, it makes the folder a git repository with VERA as the `upstream` remote, and commits the download, with your `app-config.json` and `theme.json`, on top of VERA's history.
 - **After that**, it merges VERA's `main`, or the release, branch or commit you name (`pnpm sync:upstream v1.8.0`). Commit or stash your changes first.
-- Files in `prebuilds.json` stay removed. If a file conflicts, resolve it, commit and run the command again. Run `pnpm install` afterwards.
+- Files and `[VONAGE]` lines removed by `prebuilds.json` stay removed. If a file conflicts, resolve it, commit and run the command again. Run `pnpm install` afterwards.
 
 You need git with `user.name` and `user.email` configured.
 

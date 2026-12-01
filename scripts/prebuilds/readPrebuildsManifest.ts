@@ -7,6 +7,7 @@ export type PrebuildsManifest = {
   delete: string[];
   copy: { from: string; to: string }[];
   removeJsonKeys: { file: string; path: string[] }[];
+  removeTaggedLines: string;
 };
 
 /**
