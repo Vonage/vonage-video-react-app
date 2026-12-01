@@ -33,3 +33,17 @@ This page is for the Vonage Video team: the deploys on Vonage's own VCR account.
 |---|---|
 | The `vcr:deploy` comment did nothing | It must be exactly `vcr:deploy`, on a pull request, from a branch in this repo. |
 | CI: `environment secret references not found` | A secret (often `AUTH_COOKIE_SECRET`) is missing on VCR. Create it: `vcr secret create --name AUTH_COOKIE_SECRET --value '<new pnpm generate:secret value>'`. |
+
+## Dashboard downloads (`prebuilds.json`)
+
+The Vonage dashboard builds its downloadable copy of this repository from GitHub. While packaging, it reads [`prebuilds.json`](../prebuilds.json) and:
+
+1. leaves out every path in `delete` (a path ending in `/` is a folder),
+2. writes each `copy` entry, replacing the target (`vcr.yml.example` becomes `vcr-gha.yml`, which `vcrBuild.sh` needs),
+3. removes each key in `removeJsonKeys`, rewriting the file with two-space indentation.
+
+It also writes the space's `app-config.json` and `theme.json`, and `SOURCE_COMMIT.txt`.
+
+- **Adding a file only the team uses** (a workflow, a Vonage service config, a publishing script)? List it in `delete`. This page is listed too.
+- **A JSON file in `removeJsonKeys`** must already be formatted the way `JSON.stringify(value, null, 2)` writes it, or the user's first `pnpm prettier . --check` fails. `package.json` is; `libs/common/project.json` isn't, which is why its publishing targets stay.
+- **`pnpm validate:config`** checks the file against `specs/prebuilds.schema.json`, in CI too.

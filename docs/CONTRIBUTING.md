@@ -120,7 +120,7 @@ Internally, we use Jira for issue tracking. Internal branches use the format `DE
 
 Releases are tagged `vMAJOR.MINOR.PATCH`, for example `v1.7.1`. We follow [Semantic Versioning](https://semver.org/).
 
-The team's CI and shared deployments are described in [Vonage CI](./VONAGE_CI.md).
+The team's CI and shared deployments are described in [Vonage CI](https://github.com/Vonage/vonage-video-react-app/blob/main/docs/VONAGE_CI.md).
 
 ### Git hooks
 

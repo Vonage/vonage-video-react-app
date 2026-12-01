@@ -209,7 +209,7 @@ jobs:
     name: SonarCloud
     runs-on: ubuntu-22.04
     needs: [unit-tests]
-    if: github.event.pull_request.head.repo.fork == false
+    if: github.repository == 'Vonage/vonage-video-react-app' && github.event.pull_request.head.repo.fork == false
     permissions:
       contents: read
 
