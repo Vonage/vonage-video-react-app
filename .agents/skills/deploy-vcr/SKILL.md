@@ -19,6 +19,6 @@ VCR hosts VERA in production: one instance serves the backend and the built fron
 
 Rules that always apply:
 
-- Use a separate Vonage application for VCR. `vcr app generate-keys` replaces the key of the application it runs on.
+- A deploy uses two Vonage applications: the video application in `backend/.env`, and the VCR application in `application-id` of the VCR config file. Never run `vcr app generate-keys` on the video application; it replaces that application's keys.
 - Never set `VCR_PORT` in `backend/.env`.
 - `pnpm vcr:dev` sets `AUTH_ENABLED='false'` in the build. The GitHub Actions deploy follows `AUTH_ENABLED`; see `docs/AUTHENTICATION.md` › Quick start.

@@ -13,20 +13,27 @@ Sign-in follows `AUTH_ENABLED`; see [Authentication › Quick start](./AUTHENTIC
 
 ## Before you start
 
+A deployed VERA uses two Vonage applications:
+
+- **The video application** creates the video sessions. It's the application from [Getting Started › Create a Vonage application](./GETTING_STARTED.md#2-create-a-vonage-application), whose ID and private key are in `backend/.env` as `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY`.
+- **The VCR application** links your VCR instance to the Vonage platform. Its ID goes in `application-id` in the VCR config file. VCR keeps this application's private key itself, so you never download it.
+
 1. **Install the VCR CLI.** Follow the [installation instructions](https://developer.vonage.com/en/vonage-cloud-runtime/getting-started/working-locally#cli-installation).
-2. **Configure it** with your Vonage API key and secret, and pick a region:
+2. **Configure it.** `vcr configure` asks for your Vonage API key and secret, which are in the [Vonage dashboard](https://dashboard.vonage.com), and a region:
 
    ```bash
    vcr configure
    ```
 
-3. **Make a separate Vonage application for VCR**, then generate its keys:
+3. **Create the VCR application:**
 
    ```bash
-   vcr app generate-keys --app-id <vcr-app-id> --region <region>
+   vcr app create --name vera-vcr
    ```
 
-   > ⚠️ Don't use the application from your `backend/.env` here. This command replaces that application's private key, and your local setup stops working.
+   Note the `id` it prints. You need it for the VCR config file. If you create the application in the Vonage dashboard instead, run `vcr app generate-keys --app-id <id>` on it afterwards so VCR can use it.
+
+   > ⚠️ Never run `vcr app generate-keys` on the video application. It replaces that application's keys, so the private key in `backend/.env` stops working.
 
 ## Deploy from your machine
 
@@ -36,7 +43,7 @@ Sign-in follows `AUTH_ENABLED`; see [Authentication › Quick start](./AUTHENTIC
    cp vcr.yml.example vcr-dev.yml
    ```
 
-   In `vcr-dev.yml`, replace `${DEV_VCR_APP_ID}` in `application-id` with your VCR application ID. Set `project.name` and `instance.name` to the project and instance you deploy to.
+   In `vcr-dev.yml`, replace `${DEV_VCR_APP_ID}` in `application-id` with the VCR application ID from [Before you start](#before-you-start). Set `project.name` and `instance.name` to the project and instance you deploy to.
 
 2. **Deploy:**
 
@@ -63,10 +70,10 @@ One workflow deploys every push to `main`, so whatever gets merged goes live. It
 
    | Secret | Value |
    |---|---|
-   | `VONAGE_APP_ID` | The Vonage application the app uses for video, like the one in your `backend/.env` |
-   | `VONAGE_PRIVATE_KEY` | That application's private key, the whole file |
+   | `VONAGE_APP_ID` | The video application's ID, as in `backend/.env` |
+   | `VONAGE_PRIVATE_KEY` | The video application's private key, the whole file |
    | `SESSION_KEY_SECRET` | A new `pnpm generate:secret` value |
-   | `VCR_APP_ID` | The separate VCR application from [Before you start](#before-you-start) |
+   | `VCR_APP_ID` | The VCR application's ID, from [Before you start](#before-you-start) |
    | `VCR_API_KEY` | Your Vonage API key |
    | `VCR_API_SECRET` | Your Vonage API secret |
 
@@ -138,5 +145,5 @@ Use the instance link without a slash at the end: Android `BASE_API_URL` in `loc
 |---|---|
 | `./backend/.env file not found` or `./vcr-dev.yml not found` | Do the steps in [Deploy from your machine](#deploy-from-your-machine). |
 | The app opens but rooms fail | Check the instance logs for `Missing config values for Vonage`: the backend settings are missing credentials. |
-| Local setup broke right after VCR setup | You ran `generate-keys` on your local application. Make a new key for it, update `backend/.env`, and use a separate application for VCR. |
+| Local setup broke right after VCR setup | You ran `vcr app generate-keys` on the video application. Generate a new private key for it in the Vonage dashboard, put it in `backend/.env`, and use a different application as the VCR application. |
 | Build fails with `--frozen-lockfile` | `pnpm-lock.yaml` is out of date. Run `pnpm install` and commit it. |
