@@ -14,6 +14,7 @@
     "scripts/preparePackage.ts",
     "libs/common/manifest.json",
     "libs/common/scripts/publishPackage.dev.ts",
+    ".kiro/hooks/",
     ".github/actions/",
     ".github/scripts/",
     ".github/ISSUE_TEMPLATE/",
