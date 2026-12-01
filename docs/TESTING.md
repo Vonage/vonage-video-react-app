@@ -118,7 +118,7 @@ Wait until the page is fully ready (fonts loaded, videos playing, no tooltips op
 | When | What runs | Run it yourself with |
 |---|---|---|
 | Before a commit | type check, lint, formatting check | `pnpm nx run-many -t ts-check`, `pnpm lint`, `pnpm prettier . --check` (fix: `pnpm lint:fix`) |
-| Before a push | all unit tests + `libs/common` hash check | `pnpm test`, `pnpm nx run common:hash:check` |
+| Before a push | all unit tests + `libs/common` hash check + `docs/DEPENDENCIES.md` check | `pnpm test`, `pnpm nx run common:hash:check`, `pnpm dependencies:check` |
 | Pull request CI | unit tests for every project, end-to-end on Chrome, Firefox and Mobile Chrome, sign-in tests, lint, types, formatting, file names, licences | same as above |
 
 To check only one project: `pnpm nx run-many -t ts-check -p frontend` or `pnpm lint:fix frontend`.
@@ -127,5 +127,5 @@ To check only one project: `pnpm nx run-many -t ts-check -p frontend` or `pnpm l
 
 1. **Screenshot test fails** → see [Screenshot tests](#screenshot-tests).
 2. **Fails only in Firefox or Mobile Chrome** → you probably only ran Chrome. Try `cd integration-tests && npx playwright test <spec> --project=firefox`.
-3. **Hash check fails** → see [Contributing › Git hooks](./CONTRIBUTING.md#git-hooks).
+3. **Hash check or `docs/DEPENDENCIES.md` check fails** → see [Contributing › Git hooks](./CONTRIBUTING.md#git-hooks).
 4. **End-to-end tests skipped on a fork** → normal. They need repo secrets.

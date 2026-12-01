@@ -125,10 +125,11 @@ The team's CI and shared deployments are described in [Vonage CI](./VONAGE_CI.md
 ### Git hooks
 
 - Before each **commit**, the hook checks types, lint and formatting. Fix most problems with `pnpm lint:fix`.
-- Before each **push**, it runs all unit tests and the `libs/common` hash check.
+- Before each **push**, it runs all unit tests, the `libs/common` hash check and the `docs/DEPENDENCIES.md` check.
 - Don't skip them with `--no-verify`; CI runs the same checks.
 - The hooks still call `yarn` internally, so install yarn until they are switched to pnpm.
 - **Push fails with `video-reference-apps-common hash check failed`:** you changed `libs/common`. Merge the latest `origin/develop`, run `pnpm nx run common:hash:update`, and commit `libs/common/manifest.json`.
+- **Push fails with `docs/DEPENDENCIES.md does not match package.json`:** you added, removed or upgraded a root dependency. Run `pnpm install`, then `pnpm dependencies:update`, and commit `docs/DEPENDENCIES.md`.
 
 ### Package manager
 

@@ -1,42 +1,58 @@
 const fs = require('fs');
-const axios = require('axios');
+const path = require('path');
 
-const readFile = (path) => {
-  return JSON.parse(fs.readFileSync(path, 'utf8'));
+const outputPath = 'docs/DEPENDENCIES.md';
+
+const readJson = (filePath) => {
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 };
 
-const generateDependenciesList = async () => {
-  const { dependencies, devDependencies } = readFile('package.json');
+const generateDependenciesList = () => {
+  const { dependencies, devDependencies } = readJson('package.json');
+  const markdownContent = `# Dependencies
+${createMarkdownList(dependencies).join('\n')}
 
-  const dependenciesMarkdownList = await createMarkdownList(dependencies);
-  const devDependenciesMarkdownList = await createMarkdownList(devDependencies);
-
-  const dependenciesSection = `# Dependencies
-${dependenciesMarkdownList.toSorted((first, second) => first.localeCompare(second)).join('\n')}
-`;
-
-  const devDependenciesSection = `
 # Development Dependencies
-${devDependenciesMarkdownList.toSorted((first, second) => first.localeCompare(second)).join('\n')}
+${createMarkdownList(devDependencies).join('\n')}
 `;
 
-  const markdownContent = dependenciesSection + devDependenciesSection;
-  fs.writeFileSync('docs/DEPENDENCIES.md', markdownContent, 'utf8');
+  const isCheckMode = process.argv.includes('--check');
+
+  if (!isCheckMode) {
+    fs.writeFileSync(outputPath, markdownContent, 'utf8');
+    return;
+  }
+
+  const committedContent = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, 'utf8') : '';
+
+  if (committedContent === markdownContent) return;
+
+  console.error(`\n❌ ${outputPath} does not match package.json\n`);
+  console.error(
+    'Run `pnpm install`, then `pnpm dependencies:update`, and commit docs/DEPENDENCIES.md.\n'
+  );
+  process.exit(1);
 };
 
-const createMarkdownList = async (dependencies) => {
-  const markdownList = [];
-  for (const [name, version] of Object.entries(dependencies)) {
-    try {
-      const response = await axios.get(`https://registry.npmjs.org/${name}`);
-      const data = await response.data;
-      const description = data.description || '';
-      markdownList.push(`- [${name}](https://www.npmjs.com/package/${name}) ${description}`);
-    } catch (error) {
-      console.error(`Error fetching data for ${name}:`, error);
-    }
-  }
-  return markdownList;
+const createMarkdownList = (dependencies) => {
+  return Object.keys(dependencies)
+    .toSorted((first, second) => first.localeCompare(second))
+    .map((name) => {
+      const description = readInstalledDescription(name);
+      const link = `- [${name}](https://www.npmjs.com/package/${name})`;
+      return description ? `${link} ${description}` : link;
+    });
 };
+
+function readInstalledDescription(name) {
+  const manifestPath = path.join('node_modules', name, 'package.json');
+
+  if (!fs.existsSync(manifestPath)) {
+    console.error(`\n❌ ${name} is not installed. Run \`pnpm install\` first.\n`);
+    process.exit(1);
+  }
+
+  return (readJson(manifestPath).description ?? '').replace(/\s+/g, ' ').trim();
+}
 
 generateDependenciesList();

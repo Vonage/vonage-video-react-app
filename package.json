@@ -33,6 +33,8 @@
     "test:common": "node scripts/assertPnpmInstall.mjs && npx tsx scripts/testLibs.ts common",
     "ts-check": "node scripts/assertPnpmInstall.mjs && npx tsx scripts/tsCheck.ts",
     "common:hash:update": "node scripts/assertPnpmInstall.mjs && pnpm nx run common:hash:update",
+    "dependencies:update": "node scripts/assertPnpmInstall.mjs && node scripts/generateDependenciesList.js",
+    "dependencies:check": "node scripts/assertPnpmInstall.mjs && node scripts/generateDependenciesList.js --check",
     "vcr:dev": "node scripts/assertPnpmInstall.mjs && npx tsx scripts/vcrDev.ts",
     "generate:secret": "node scripts/assertPnpmInstall.mjs && npx tsx scripts/generateSecret.ts",
     "publish:package": "node scripts/assertPnpmInstall.mjs && npx tsx scripts/publishPackage.ts",

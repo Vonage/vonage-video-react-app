@@ -13,3 +13,6 @@ yarn --silent test --reporter=dot
 
 echo "🔍 Verifying @vonage/video-reference-apps-common source hash..."
 yarn nx run common:hash:check
+
+echo "🔍 Verifying docs/DEPENDENCIES.md matches package.json..."
+node scripts/generateDependenciesList.js --check
