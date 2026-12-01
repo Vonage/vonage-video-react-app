@@ -92,7 +92,8 @@ The backend runs on **3345**, and [`apps/local-oidc`](./AUTHENTICATION.md#on-you
 | `Dependencies cannot be installed with yarn` / `npm` | Use `pnpm install`. |
 | `pnpm … is too old` or `Permission denied` | `npm i -g pnpm@12.11.2`, then `pnpm install`. |
 | `Missing config values for Vonage` | Fill `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY` in `backend/.env`. |
-| `ZodError`, `authCookieSecret` or `SESSION_KEY_SECRET` error at startup | [Authentication › Troubleshooting](./AUTHENTICATION.md#5-troubleshooting) |
+| `SESSION_KEY_SECRET is required` | Set `SESSION_KEY_SECRET` in `backend/.env` to a `pnpm generate:secret` value. |
+| `ZodError` or `authCookieSecret` error at startup | [Authentication › Troubleshooting](./AUTHENTICATION.md#5-troubleshooting) |
 | The page can't reach `localhost:3346` | Sign-in is on but `apps/local-oidc` isn't running. Use plain `pnpm dev`, or turn sign-in off. |
 | `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going: `lsof -iTCP:3345 -sTCP:LISTEN`. |
 | A setting change does nothing | [Configuration › My change does nothing](./CONFIGURATION.md#my-change-does-nothing) |

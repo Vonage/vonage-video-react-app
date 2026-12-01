@@ -14,7 +14,7 @@
    |---|---|
    | `AUTH_ENABLED` | `'true'` |
    | `AUTH_COOKIE_SECRET` | A new `pnpm generate:secret` value |
-   | `SESSION_KEY_SECRET` | Another new `pnpm generate:secret` value. With sign-in on, the server refuses to start without it. |
+   | `SESSION_KEY_SECRET` | Another new `pnpm generate:secret` value |
 
 2. Copy `frontend/.env.example` to `frontend/.env` (it has the matching `OIDC_WEB_REDIRECT_URI`) and add `AUTH_ENABLED=true` to show the Log out button.
 3. Run `pnpm dev`. Opening the app sends you through local-oidc and back.
@@ -170,7 +170,6 @@ Set in [`env.defaults.sh`](../env.defaults.sh), which the generated `env.sh` sou
 The steps are in [Quick start › On your machine](#on-your-machine). Details:
 
 - `apps/local-oidc` has the endpoints of a real provider (authorize, token, introspect, revoke, logout) and Okta's 30-second grace period for a rotated refresh token, so the backend runs the same sign-in code as against Okta.
-- With sign-in on, the server refuses to start without `SESSION_KEY_SECRET`, because sessionKeys would otherwise be signed with the public `VONAGE_APP_ID`.
 - The Vite dev server proxies the path of `OIDC_WEB_REDIRECT_URI`, `/auth/signin` and `/auth/signout` to the backend, so you land back on the dev server after signing in.
 
 To use a real provider instead, replace the `OIDC_*` values with its endpoints and register `http://localhost:5173/api/auth/callback/okta` and `http://localhost:5173/` with it.
@@ -193,7 +192,6 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 |---|---|---|
 | Server exits at startup with a config error | A required value is missing or invalid while `AUTH_ENABLED='true'` | Set the variable named in the error |
 | `authCookieSecret` startup error | `AUTH_COOKIE_SECRET` isn't 32 bytes, base64 | Regenerate it with `pnpm generate:secret` |
-| `SESSION_KEY_SECRET is required when AUTH_ENABLED is true` | `SESSION_KEY_SECRET` is empty while sign-in is on | Set it to a secret from `pnpm generate:secret` |
 | `ZodError` about `authSessionCookieName`, `oidcScopes`, … | The backend was started without `env.sh`, which loads the defaults from `env.defaults.sh` | Start it with `pnpm dev` or `pnpm start`, or `source env.sh` first |
 | Provider shows `redirect_uri` mismatch | The redirect URI isn't registered with the provider | Register it with the provider |
 | `invalid_client` | Wrong `OIDC_CLIENT_ID` | Confirm the client ID with your provider admin |
