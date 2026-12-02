@@ -68,12 +68,9 @@ class VideoClient implements IVideoClient {
       ...handlersDefaults,
     };
 
-    // This provides lightweight integrity verification of session keys,
-    // It is not intended for authentication or authorization.
-    // Consumers are responsible for implementing proper auth at the application level.
     this._sessionSigning = {
-      secret: config.sessionSigning?.secret || this.auth.applicationId || this.auth.apiKey,
-      algorithm: config.sessionSigning?.algorithm || 'HS256',
+      secret: config.sessionSigning.secret,
+      algorithm: config.sessionSigning.algorithm || 'HS256',
     };
   }
 

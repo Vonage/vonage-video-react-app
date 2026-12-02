@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 
-const mockOpentokConfig = () => {
+const mockVonageConfig = () => {
   return {
     default: vi.fn().mockImplementation(() => {
       return {
@@ -8,7 +8,8 @@ const mockOpentokConfig = () => {
         apiSecret: 'test-api-secret',
         applicationId: 'test-application-id',
         privateKey: 'test-private-key',
-        provider: 'opentok',
+        provider: 'vonage',
+        sessionKeySecret: process.env.SESSION_KEY_SECRET,
         gollumUrl: 'https://example.com',
         loggerVerbose: false,
         authEnabled: false,
@@ -16,4 +17,4 @@ const mockOpentokConfig = () => {
     }),
   };
 };
-export default mockOpentokConfig;
+export default mockVonageConfig;

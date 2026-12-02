@@ -285,6 +285,10 @@ describe('video route access policy', () => {
       };
       const legacySessionKey = jwt.sign(legacyClaims, LEGACY_SIGNING_SECRET);
 
+      beforeEach(() => {
+        process.env.LEGACY_SESSION_KEYS_ENABLED = 'true';
+      });
+
       it('re-signs it for a signed-in user, keeps every claim and replaces the stored entry', async () => {
         const res = await joinSessionAsSignedInUser({
           app: buildApp(),

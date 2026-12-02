@@ -12,9 +12,12 @@ vi.mock('@vonage/auth');
 
 describe('VideoClient', () => {
   const mockApiKey = 'test-api-key';
+  const mockSigningSecret = 'test-signing-secret';
   const mockApiSecret = 'test-api-secret';
   const mockSessionId = '1_MX4xMjM0NTY3OH4-VGh1IEZlYiAyNyAwODozMjozNCBQU1QgMjAyMH4wLjI0NDYxMjE';
-  const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockApiKey, { algorithm: 'HS256' });
+  const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockSigningSecret, {
+    algorithm: 'HS256',
+  });
 
   const expectedDecodedSession = {
     version: '1',
@@ -67,7 +70,9 @@ describe('VideoClient', () => {
       expect(result.sessionId).toBe(mockSessionId);
 
       // Verify a signed session key was generated containing the session ID
-      const decodedSessionKey = jwt.verify(result.sessionKey, mockApiKey) as { sessionId: string };
+      const decodedSessionKey = jwt.verify(result.sessionKey, mockSigningSecret) as {
+        sessionId: string;
+      };
       expect(decodedSessionKey.sessionId).toBe(mockSessionId);
 
       // Verify decoded session metadata from the session ID is included
@@ -91,7 +96,9 @@ describe('VideoClient', () => {
       expect(mocks.video.createSession).toHaveBeenCalledWith(sessionOptions);
       expect(result.sessionId).toBe(mockSessionId);
 
-      const decodedSessionKey = jwt.verify(result.sessionKey, mockApiKey) as { sessionId: string };
+      const decodedSessionKey = jwt.verify(result.sessionKey, mockSigningSecret) as {
+        sessionId: string;
+      };
       expect(decodedSessionKey.sessionId).toBe(mockSessionId);
     });
 
@@ -106,7 +113,7 @@ describe('VideoClient', () => {
 
       expect(result.roomName).toBe('my-room');
 
-      const decodedSessionKey = jwt.verify(result.sessionKey, mockApiKey) as {
+      const decodedSessionKey = jwt.verify(result.sessionKey, mockSigningSecret) as {
         sessionId: string;
         roomName: string;
       };
@@ -131,7 +138,7 @@ describe('VideoClient', () => {
       });
       const { sessionKey } = createdSession;
 
-      expect(jwt.verify(sessionKey, mockApiKey)).toEqual({
+      expect(jwt.verify(sessionKey, mockSigningSecret)).toEqual({
         sessionId: mockSessionId,
         [SessionKeyClaim.schedule]: scheduleClaim,
         iat: expect.any(Number),
@@ -167,7 +174,7 @@ describe('VideoClient', () => {
 
     const { sessionKey } = await videoClient.createSessionAndJoin(payloadFromLooseParse);
 
-    expect(jwt.verify(sessionKey, mockApiKey)).not.toHaveProperty(SessionKeyClaim.schedule);
+    expect(jwt.verify(sessionKey, mockSigningSecret)).not.toHaveProperty(SessionKeyClaim.schedule);
   });
 
   describe('decodeSessionId', () => {
@@ -641,7 +648,11 @@ describe('VideoClient', () => {
       const providedAuth = Object.assign(Object.create(Auth.prototype), { apiKey: mockApiKey });
       (Video as unknown as Mock).mockImplementation(() => ({}));
 
-      const videoClient = new VideoClient({ auth: providedAuth, videoParams: {} });
+      const videoClient = new VideoClient({
+        auth: providedAuth,
+        videoParams: {},
+        sessionSigning: { secret: mockSigningSecret },
+      });
 
       expect(videoClient.auth).toBe(providedAuth);
       expect(Auth).not.toHaveBeenCalled();
@@ -658,10 +669,11 @@ describe('VideoClient', () => {
       });
     });
 
-    it('should sign with the application id when no secret is configured', () => {
-      const { videoClient } = createVideoClient({ authInstance: { applicationId: 'app-id' } });
-
-      expect(videoClient._sessionSigning).toEqual({ secret: 'app-id', algorithm: 'HS256' });
+    it('should reject a config without a session signing secret', () => {
+      const configWithoutSigning = {
+        auth: { authType: 'apiKey', apiKey: mockApiKey, apiSecret: mockApiSecret },
+      } as VideoClientConfig;
+      expect(() => new VideoClient(configWithoutSigning)).toThrow('sessionSigning');
     });
 
     it('should resolve a function default against the payload', async () => {
@@ -690,7 +702,6 @@ describe('VideoClient', () => {
     videoParams?: object;
     sessionSigning?: VideoClientConfig['sessionSigning'];
     handlersDefaults?: VideoClientConfig['handlersDefaults'];
-    authInstance?: Partial<Auth>;
   }) {
     const mockVideoInstance = {
       createSession: vi.fn(),
@@ -705,7 +716,7 @@ describe('VideoClient', () => {
       generateClientToken: vi.fn().mockReturnValue('mock-token-12345'),
     };
 
-    const mockAuthInstance = { apiKey: mockApiKey, ...options?.authInstance } as Auth;
+    const mockAuthInstance = { apiKey: mockApiKey } as Auth;
 
     (Auth as unknown as Mock).mockImplementation(() => mockAuthInstance);
     (Video as unknown as Mock).mockImplementation(() => mockVideoInstance);
@@ -717,7 +728,7 @@ describe('VideoClient', () => {
         apiSecret: mockApiSecret,
       },
       videoParams: options?.videoParams || {},
-      ...(options?.sessionSigning ? { sessionSigning: options.sessionSigning } : {}),
+      sessionSigning: options?.sessionSigning ?? { secret: mockSigningSecret },
       ...(options?.handlersDefaults ? { handlersDefaults: options.handlersDefaults } : {}),
     });
 
@@ -745,7 +756,7 @@ describe('VideoClient', () => {
           endsAtMs: startsAt + durationMinutes * 60 * 1000,
         },
       },
-      mockApiKey,
+      mockSigningSecret,
       { algorithm: 'HS256' }
     );
   }

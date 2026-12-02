@@ -48,9 +48,24 @@ describe('getOrCreateSessionKeyFromRoomName with a stored legacy sessionKey', ()
   const { schedule } = legacyClaims;
 
   it.each([
-    { label: 'auth on and a signed-in user', env: AUTH_ENABLED_ENV, user: signedInUser, schedule },
-    { label: 'auth off', env: { AUTH_ENABLED: 'false' }, user: undefined, schedule },
-    { label: 'auth on and no user', env: AUTH_ENABLED_ENV, user: undefined, schedule: undefined },
+    {
+      label: 'auth on and a signed-in user',
+      env: { ...AUTH_ENABLED_ENV, LEGACY_SESSION_KEYS_ENABLED: 'true' },
+      user: signedInUser,
+      schedule,
+    },
+    {
+      label: 'auth off',
+      env: { AUTH_ENABLED: 'false', LEGACY_SESSION_KEYS_ENABLED: 'true' },
+      user: undefined,
+      schedule,
+    },
+    {
+      label: 'auth on and no user',
+      env: { ...AUTH_ENABLED_ENV, LEGACY_SESSION_KEYS_ENABLED: 'true' },
+      user: undefined,
+      schedule: undefined,
+    },
     {
       label: 'LEGACY_SESSION_KEYS_ENABLED false',
       env: { ...AUTH_ENABLED_ENV, LEGACY_SESSION_KEYS_ENABLED: 'false' },

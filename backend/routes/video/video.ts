@@ -15,10 +15,17 @@ import getSessionStorageService from '../../sessionStorageService';
 import { CaptionsStatus } from './types';
 import type { VideoRouteContext } from './types/VideoRouteContext';
 import type { RequestWithTokenAuth } from '../../middleware/authMiddleware/authMiddleware';
+import loadConfig from '../../helpers/config';
 
 const videoRouter = Router();
 
 const sessionService = getSessionStorageService();
+
+const config = loadConfig();
+
+if (config.provider !== 'vonage') {
+  throw new Error('The video routes require VIDEO_SERVICE_PROVIDER to be vonage');
+}
 
 export const videoHandler = createVideoHandler<VideoRouteContext, object>({
   createContext: ({ req, res }) => ({
@@ -27,15 +34,13 @@ export const videoHandler = createVideoHandler<VideoRouteContext, object>({
   }),
   auth: {
     authType: 'jwt',
-    applicationId: process.env.VONAGE_APP_ID!,
-    privateKey: process.env.VONAGE_PRIVATE_KEY!,
+    applicationId: config.applicationId,
+    privateKey: config.privateKey,
   },
   videoParams: {
-    videoHost: process.env.VONAGE_VIDEO_HOST,
+    videoHost: config.videoHost,
   },
-  sessionSigning: process.env.SESSION_KEY_SECRET
-    ? { secret: process.env.SESSION_KEY_SECRET }
-    : undefined,
+  sessionSigning: { secret: config.sessionKeySecret },
 
   /**
    * Adds the default values for the different video methods.
