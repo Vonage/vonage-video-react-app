@@ -80,7 +80,6 @@ OT_API_SECRET='your-api-secret'
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `SESSION_KEY_SECRET` | required | Signs the session key in each room link. The backend refuses to start without it. Generate one with `pnpm generate:secret` |
-| `LEGACY_SESSION_KEYS_ENABLED` | `'false'` | Accepts sessionKeys signed with `VONAGE_APP_ID` (`OT_API_KEY` for OpenTok), as in room links created before `SESSION_KEY_SECRET` was required, and re-signs them with `SESSION_KEY_SECRET` in the same video session. This applies to signed-in users, or to everyone when `AUTH_ENABLED` is not `'true'`. Anonymous callers always need a key signed with `SESSION_KEY_SECRET`. Set to `'false'` to reject these keys for everyone |
 
 #### Allowed web origins (CORS)
 

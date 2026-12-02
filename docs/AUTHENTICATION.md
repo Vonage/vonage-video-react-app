@@ -8,13 +8,12 @@
 
 `pnpm dev` also starts `apps/local-oidc` on `localhost:3346`, a local sign-in provider that signs in one test user with no login form. [`backend/.env.example`](../backend/.env.example) has its client ID, endpoints and redirect URIs, and [`env.defaults.sh`](../env.defaults.sh) the other sign-in settings.
 
-1. In `backend/.env`, set these three fields:
+1. In `backend/.env`, set these two fields:
 
    | Field | Value |
    |---|---|
    | `AUTH_ENABLED` | `'true'` |
    | `AUTH_COOKIE_SECRET` | A new `pnpm generate:secret` value |
-   | `SESSION_KEY_SECRET` | Another new `pnpm generate:secret` value |
 
 2. Copy `frontend/.env.example` to `frontend/.env` (it has the matching `OIDC_WEB_REDIRECT_URI`) and add `AUTH_ENABLED=true` to show the Log out button.
 3. Run `pnpm dev`. Opening the app sends you through local-oidc and back.
