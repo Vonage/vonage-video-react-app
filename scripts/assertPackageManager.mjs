@@ -65,11 +65,7 @@ process.stderr.write(
     '    yarn migrate:yarn          (prints what it will do)',
     '    yarn migrate:yarn --yes    (applies it)',
     '',
-    '  If a corepack-managed yarn shim refuses to run because packageManager is set to pnpm,',
-    '  run the script with pnpm instead (for example `pnpm dev`), or use a globally installed',
-    '  classic yarn.',
-    '',
-    '  Setup guide: README.md → Package manager',
+    '  Setup guide: docs/GETTING_STARTED.md → Package manager',
     '',
     '',
   ].join('\n')

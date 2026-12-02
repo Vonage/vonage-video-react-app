@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * Syncs generated theme token artifacts.
- * Run: yarn sync:theme-tokens
+ * Run: pnpm sync:theme-tokens
  */
 
 import * as fs from 'fs';

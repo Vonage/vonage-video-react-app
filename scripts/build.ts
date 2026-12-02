@@ -100,12 +100,12 @@ const buildCommon = () => {
  * - room zip: Build and zip VeraRoom artifact
  *
  * Usage:
- * - yarn build           (build frontend and backend)
- * - yarn build frontend  (build only frontend)
- * - yarn build backend   (build only backend)
- * - yarn build common   (build @vonage/video-reference-apps-common library)
- * - yarn build room      (build VeraRoom web component)
- * - yarn build room zip  (build and zip VeraRoom artifact)
+ * - pnpm build           (build frontend and backend)
+ * - pnpm build frontend  (build only frontend)
+ * - pnpm build backend   (build only backend)
+ * - pnpm build common   (build @vonage/video-reference-apps-common library)
+ * - pnpm build room      (build VeraRoom web component)
+ * - pnpm build room zip  (build and zip VeraRoom artifact)
  */
 const main = () => {
   const [target, subTarget] = args;

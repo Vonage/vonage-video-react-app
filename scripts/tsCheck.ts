@@ -17,16 +17,16 @@ function runCommand(command: string) {
 
 function printHelp() {
   console.log('Usage:');
-  console.log('  yarn ts-check');
-  console.log('  yarn ts-check <project>');
+  console.log('  pnpm ts-check');
+  console.log('  pnpm ts-check <project>');
   console.log('');
   console.log('Projects:');
   console.log(`  ${Object.keys(PROJECT_ALIASES).join(', ')}`);
   console.log('');
   console.log('Examples:');
-  console.log('  yarn ts-check');
-  console.log('  yarn ts-check frontend');
-  console.log('  yarn ts-check studio');
+  console.log('  pnpm ts-check');
+  console.log('  pnpm ts-check frontend');
+  console.log('  pnpm ts-check studio');
 }
 
 function main() {
@@ -49,7 +49,7 @@ function main() {
   const projectName = firstArgument;
 
   if (!projectName) {
-    runCommand('yarn nx run-many -t ts-check --parallel');
+    runCommand('pnpm nx run-many -t ts-check --parallel');
     return;
   }
 
@@ -61,7 +61,7 @@ function main() {
     process.exit(1);
   }
 
-  runCommand(`yarn nx run-many -t ts-check -p ${resolvedProjectName}`);
+  runCommand(`pnpm nx run-many -t ts-check -p ${resolvedProjectName}`);
 }
 
 main();

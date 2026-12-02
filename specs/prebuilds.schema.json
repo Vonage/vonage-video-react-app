@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Vonage/vonage-video-react-app/specs/prebuilds.schema.json",
+  "title": "Prebuilds manifest",
+  "description": "What the Vonage dashboard removes or replaces when it packages this repository as a downloadable app, and where the copy pulls updates from. Paths are relative to the repository root; a path ending in '/' is a folder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["upstream", "delete", "copy", "removeJsonKeys", "removeTaggedLines"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "upstream": {
+      "description": "Git URL that 'pnpm sync:upstream' connects the downloaded copy to.",
+      "type": "string",
+      "format": "uri"
+    },
+    "delete": {
+      "description": "Files and folders left out of the download.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relativePath" }
+    },
+    "copy": {
+      "description": "Files written from another file in the repository, replacing the target if it exists. Applied after 'delete'.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "$ref": "#/$defs/relativePath" },
+          "to": { "$ref": "#/$defs/relativePath" }
+        }
+      }
+    },
+    "removeJsonKeys": {
+      "description": "Keys removed from JSON files. The file is rewritten with two-space indentation and a trailing newline, so only list files that Prettier formats the same way.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "path"],
+        "properties": {
+          "file": { "$ref": "#/$defs/relativePath" },
+          "path": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "removeTaggedLines": {
+      "description": "Marker for a Markdown line only the source repository needs. In every '.md' file, a line that contains the marker is removed, together with one blank line the removal would leave doubled.",
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$)).+$"
+    }
+  }
+}

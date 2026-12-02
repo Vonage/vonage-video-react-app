@@ -20,11 +20,11 @@ jobs:
       matrix:
         check:
           - name: ESLint
-            command: yarn lint
+            command: pnpm lint
           - name: Prettier
-            command: yarn prettier . --check --log-level warn
+            command: pnpm prettier . --check --log-level warn
           - name: TypeScript Check
-            command: yarn ts-check
+            command: pnpm ts-check
 
     steps:
       - name: Checkout

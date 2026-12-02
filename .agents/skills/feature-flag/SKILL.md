@@ -1,13 +1,11 @@
 ---
 name: feature-flag
 description: Add, rename or remove a setting / feature flag in the Vonage Video React reference app (VERA web), from start to end — app-config.json, the shared schema in specs/, scripts/generateEnv.ts, env.sh, env.defaults.sh, appEnvKeys in frontend/vite.config.ts, frontend/src/env.ts, the component that uses it, its test, frontend/.env.example and docs. Use when someone wants a new on/off switch ("make X configurable", "add a flag to hide Y"), a new default value, or edits generateEnv.ts, env.ts or the app-config schema. To change a setting that already exists, use the configure guide.
-inclusion: fileMatch
-fileMatchPattern: ['scripts/generateEnv.ts', 'frontend/src/env.ts', 'specs/app-config.schema.json']
 ---
 
 # Adding a setting to VERA Web
 
-In kiro this loads by itself when one of those files is open; otherwise use `#vera-feature-flags`. To change an existing setting, use `/configure` (`#vera-configure`).
+Use `/feature-flag`. To change an existing setting, use `/configure`.
 
 A setting passes through **five places**, and each one has its own list. Forget one and the app quietly uses the default — the most common reason a new flag "does nothing".
 

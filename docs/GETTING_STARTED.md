@@ -1,18 +1,19 @@
 # Getting Started
 
-This guide covers environment setup, running the application locally, testing across multiple devices, and deploying to Vonage Cloud Runtime.
+From a fresh copy of the code to a video call on your machine. Run every command from the project root.
 
-> For the full list of environment variables and feature flags, see [Configuration](./CONFIGURATION.md).
-> For an overview of the project structure, see [Architecture](./ARCHITECTURE.md).
-> To return to the main README, see [README](../README.md).
+> Back to the [README](../README.md). Every setting: [Configuration](./CONFIGURATION.md). Code layout: [Architecture](./ARCHITECTURE.md).
 
-## Running Locally
+## 1. Install the tools
 
-### Ensure You Have a Vonage Account
+- **Node.js 22.13+ or 24+.** With [nvm](https://github.com/creationix/nvm): `nvm install && nvm use` (reads `.nvmrc`).
+- **pnpm 12+:** `npm i -g pnpm@12.11.2`. Not `corepack enable`, which installs pnpm 11.
 
-You can create one at the [Vonage API Dashboard](https://dashboard.vonage.com/applications).
+Check with `node -v` and `pnpm -v`.
 
-### Create an Application in the Dashboard
+## 2. Create a Vonage application
+
+You need a Vonage account. You can create one at the [Vonage API Dashboard](https://dashboard.vonage.com/applications).
 
 Once logged in, navigate to the [Applications page](https://dashboard.vonage.com/applications) via the main dashboard menu:
 
@@ -41,51 +42,79 @@ Refer to the following image for visual guidance:
 <img src="./assets/readme/3-create-app-form.png" alt="Create app form" style="max-width: 100%; height: auto;" />
 </details>
 
-### Environment Variables
+You need two things from it in step 4: the **Application ID** and the **private key** file.
 
-In the root project directory, create the backend environment file by running:
-
-```bash
-cp backend/.env.example backend/.env
-```
-
-Then, open **backend/.env** and fill in the required configuration:
-
-- **VONAGE_APP_ID** – This is the ID of your Vonage application. You can find it on the [Applications page](https://dashboard.vonage.com/applications).
-- **VONAGE_PRIVATE_KEY** – If you've already generated a private key, use that. Otherwise, use the key you downloaded when creating the app.
-- **SESSION_KEY_SECRET** – A random secret that signs session keys. You can safely generate one with `yarn generate:secret`.
-- **AUTH_COOKIE_SECRET** – Only needed when `AUTH_ENABLED='true'`. Generate a separate one the same way.
-
-Generate a new secret for each variable and each environment, and never commit them.
-
-Frontend feature flags and display settings are defined in [`app-config.json`](../app-config.json) and compiled into [`env.sh`](../env.sh) by running `yarn sync:env`. The defaults work out of the box — edit `app-config.json` only when you need to customise behaviour, then re-run `yarn sync:env`. Do not edit `env.sh` directly; it is generated. Defaults that are not in `app-config.json` live in [`env.defaults.sh`](../env.defaults.sh), which you can edit. See [Configuration](./CONFIGURATION.md) for the full list of available options.
-
-### Install Dependencies
-
-Dependencies are installed with pnpm, which owns the only lockfile in the repository:
+## 3. Install the project
 
 ```bash
-npm i -g pnpm@12.11.2
 pnpm install
 ```
 
-pnpm 12 or newer is required. Avoid `corepack enable` here, since corepack currently ships pnpm 11, which does not set the executable bit on package binaries and breaks running scripts with yarn.
+Only pnpm can install; `yarn install` and `npm install` stop with an error. The first install also downloads the end-to-end test browsers, so it takes a few minutes. If `node_modules` came from yarn or npm, any `pnpm` script offers to reinstall it.
 
-`yarn install` and `npm install` are blocked and will tell you this. Running scripts with yarn keeps working normally. See [Package manager](../README.md#package-manager) in the README for the details, including how to move the project back to yarn.
-
-### Start in Development Mode
+## 4. Create `backend/.env`
 
 ```bash
-yarn dev
+cp backend/.env.example backend/.env
+pnpm generate:secret     # prints a random secret on the last line
 ```
 
-This starts both the backend server (port **3345**) and the frontend Vite dev server (port **5173**). You can now access the app at [http://localhost:5173](http://localhost:5173).
+Fill in three values in `backend/.env`:
+
+```ini
+VONAGE_APP_ID='<your application id>'
+VONAGE_PRIVATE_KEY='-----BEGIN PRIVATE KEY-----
+...paste the whole key file here...
+-----END PRIVATE KEY-----'
+SESSION_KEY_SECRET='<the secret from pnpm generate:secret>'
+```
+
+- **`VONAGE_APP_ID`**: from the [Applications page](https://dashboard.vonage.com/applications).
+- **`VONAGE_PRIVATE_KEY`**: the key file's content (not its path), in single quotes.
+- **`SESSION_KEY_SECRET`**: signs the session key in each room link. Use a different secret per machine and deployment.
+
+The rest already works locally: `VIDEO_SERVICE_PROVIDER='vonage'`, `AUTH_ENABLED='false'` ([turn on sign-in](./AUTHENTICATION.md#quick-start)) and `CORS_ALLOWED_ORIGINS='*'` (empty stops the backend). Never set `VCR_PORT` locally; it's only for Vonage Cloud Runtime. Never commit `backend/.env`. Other backend settings: [Configuration › Backend](./CONFIGURATION.md#backend-backendenv).
+
+## 5. Run
+
+```bash
+pnpm dev
+```
+
+Open [http://localhost:5173](http://localhost:5173), create a room, allow camera and microphone, and open the room link in a second tab. Both tabs showing both videos means it works.
+
+The backend runs on **3345**, and [`apps/local-oidc`](./AUTHENTICATION.md#on-your-machine), the local sign-in server used when sign-in is on, on **3346**. `pnpm dev frontend` or `pnpm dev backend` runs one part, without local-oidc; `pnpm dev debug` opens a debugger port on 9229.
+
+## Something went wrong?
+
+| You see | Fix |
+|---|---|
+| `Dependencies cannot be installed with yarn` / `npm` | Use `pnpm install`. |
+| `pnpm … is too old` or `Permission denied` | `npm i -g pnpm@12.11.2`, then `pnpm install`. |
+| `Missing config values for Vonage` | Fill `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY` in `backend/.env`. |
+| `SESSION_KEY_SECRET is required` | Set `SESSION_KEY_SECRET` in `backend/.env` to a `pnpm generate:secret` value. |
+| `ZodError` or `authCookieSecret` error at startup | [Authentication › Troubleshooting](./AUTHENTICATION.md#5-troubleshooting) |
+| The page can't reach `localhost:3346` | Sign-in is on but `apps/local-oidc` isn't running. Use plain `pnpm dev`, or turn sign-in off. |
+| `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going: `lsof -iTCP:3345 -sTCP:LISTEN`. |
+| A setting change does nothing | [Configuration › My change does nothing](./CONFIGURATION.md#my-change-does-nothing) |
+
+**Next:** [configure features and theme](./CONFIGURATION.md), [deploy](./DEPLOY_VCR.md), [require sign-in](./AUTHENTICATION.md#quick-start), [run the tests](./TESTING.md).
 
 ---
 
-## Testing on Multiple Devices
+## More ways to run
 
-To test the video API across multiple devices on your local network, you can use **ngrok** to expose your frontend and backend publicly.
+### Production-style run
+
+```bash
+pnpm start
+```
+
+Builds everything and serves it on port 3345, with a copy of `backend/.env`; run it again after changing `.env`.
+
+### Open your local app on other devices
+
+To join calls from phones and other computers while you develop, expose your local frontend and backend with **ngrok**. Phones need HTTPS for the camera, and ngrok provides it.
 
 1. Create an account at [ngrok](https://dashboard.ngrok.com/signup) if you haven't already.
 
@@ -94,7 +123,7 @@ To test the video API across multiple devices on your local network, you can use
 3. **Start the application locally first:**
 
     ```bash
-    yarn dev
+    pnpm dev
     ```
 
     Make sure both the backend server (port 3345) and frontend dev server (port 5173) are running before proceeding to the next step.
@@ -133,87 +162,48 @@ To test the video API across multiple devices on your local network, you can use
     <img src="./assets/readme/4-forwarding.png" alt="ngrok tunnel example" style="max-width: 100%; height: auto;" />
     </details>
 
-5. **Copy the domains** from both outputs and set them in [`frontend/.env`](../frontend/.env.example) (create it from `.env.example` if it doesn't exist). `API_URL` and `TUNNEL_DOMAIN` are runtime/environment values and are not part of `app-config.json`, so they are configured here rather than via `yarn sync:env`:
+5. **Copy the domains** from both outputs and set them in [`frontend/.env`](../frontend/.env.example) (create it from `.env.example` if it doesn't exist). `API_URL` and `TUNNEL_DOMAIN` are runtime/environment values and are not part of `app-config.json`, so they are configured here rather than via `pnpm sync:env`:
 
     ```bash
     API_URL=https://your-backend-domain.ngrok.io
     TUNNEL_DOMAIN=your-frontend-domain.ngrok.io
     ```
 
-    **Note:** ngrok assigns temporary domains. You'll need to update these values each time the domains change. No `yarn sync:env` is required — restart the dev server to pick them up.
+    **Note:** ngrok assigns temporary domains. You'll need to update these values each time the domains change. No `pnpm sync:env` is required — restart the dev server to pick them up.
 
 6. **Open the provided frontend Forwarding URL** in your browser. This exposes your entire application publicly, allowing devices on any network to access it.
 
-Enjoy testing!
 
----
+### Backend for the Android or iOS app
 
-## Storybook
+Run only the backend, with sign-in off (`AUTH_ENABLED='false'` in `backend/.env`):
+
+```bash
+pnpm dev backend
+```
+
+The Android emulator reaches it at `http://10.0.2.2:3345`.
+
+### Storybook
 
 Storybook is available for developing and testing UI components in isolation.
 
 To run Storybook for the frontend:
 
 ```bash
-yarn storybook frontend
+pnpm storybook frontend
 ```
 
 This will start the Storybook dev server at [http://localhost:6006](http://localhost:6006).
 
----
-
 To run Storybook for the UI library:
 
 ```bash
-yarn storybook ui
+pnpm storybook ui
 ```
 
 This will start the Storybook dev server at [http://localhost:6007](http://localhost:6007).
 
----
+## Package manager
 
-## Deployment to Vonage Cloud Runtime
-
-You can deploy the application to Vonage Cloud Runtime (VCR) for testing in a cloud environment. See the [VCR overview](https://developer.vonage.com/en/vonage-cloud-runtime/overview) for more information.
-
-For quick development deployments directly from your local machine, you can use the `vcr:dev` script:
-
-### 1. Install the VCR CLI
-
-If not already installed, follow the installation instructions at https://developer.vonage.com/en/vonage-cloud-runtime/getting-started/working-locally#cli-installation
-
-### 2. Configure VCR with your credentials
-
-```bash
-vcr configure
-```
-
-Enter your Vonage API Key and Secret, and select a region.
-
-### 3. Generate application keys
-
-```bash
-vcr app generate-keys --app-id <app-id> --region <region>
-```
-
-Replace `<app-id>` with your Vonage application ID and `<region>` with your region.
-
-> ⚠️ **Warning**: You should use a **separate** Vonage application for VCR deployment (different from the `VONAGE_APP_ID` in your `backend/.env` file) to avoid issues with your private key.
-
-### 4. Set up your development configuration
-
-Copy the development configuration example file:
-
-```bash
-cp vcr.yml.example vcr-dev.yml
-```
-
-Open `vcr-dev.yml` and add your application ID.
-
-### 5. Deploy to development
-
-```bash
-yarn vcr:dev
-```
-
-This will deploy using your local development configuration and code, making it quick to test changes in a cloud environment.
+The project uses pnpm 12+. If you need yarn, `yarn migrate:yarn --yes` switches the project to it.

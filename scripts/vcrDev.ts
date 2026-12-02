@@ -34,8 +34,8 @@ function runRemove() {
  * - rm/--rm: Remove VCR dev instance
  *
  * Usage:
- * - yarn vcr:dev        (deploy)
- * - yarn vcr:dev rm     (remove)
+ * - pnpm vcr:dev        (deploy)
+ * - pnpm vcr:dev rm     (remove)
  */
 function main() {
   const args = process.argv.slice(2);

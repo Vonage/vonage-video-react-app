@@ -146,9 +146,9 @@ export default defineConfig({
 
         url: baseURL,
         ...(isDebugMode
-          ? { command: 'bash -c "cd .. && source env.sh && BYPASS_WAITING_ROOM=false yarn dev"' }
+          ? { command: 'bash -c "cd .. && source env.sh && BYPASS_WAITING_ROOM=false pnpm dev"' }
           : {
-              command: 'bash -c "cd .. && source env.sh && BYPASS_WAITING_ROOM=false yarn start"',
+              command: 'bash -c "cd .. && source env.sh && BYPASS_WAITING_ROOM=false pnpm start"',
             }),
       },
 });

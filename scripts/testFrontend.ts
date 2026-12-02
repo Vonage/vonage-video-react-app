@@ -109,13 +109,13 @@ const runCoverage = (testFilePath?: string) => {
  * - <file-path>         - Run specific test file
  *
  * @example
- * yarn test:frontend
- * yarn test:frontend src/components/Button/Button.test.tsx
- * yarn test:frontend watch
- * yarn test:frontend watch src/hooks/useAuth.test.ts
- * yarn test:frontend debug src/services/api.test.ts
- * yarn test:frontend coverage
- * yarn test:frontend coverage src/utils/format.test.ts
+ * pnpm test:frontend
+ * pnpm test:frontend src/components/Button/Button.test.tsx
+ * pnpm test:frontend watch
+ * pnpm test:frontend watch src/hooks/useAuth.test.ts
+ * pnpm test:frontend debug src/services/api.test.ts
+ * pnpm test:frontend coverage
+ * pnpm test:frontend coverage src/utils/format.test.ts
  */
 const main = () => {
   const [firstArg, secondArg] = args;
@@ -140,10 +140,10 @@ const main = () => {
     console.error('  • coverage   - Run with coverage reports');
     console.error('  • <file-path>- Run specific test file\n');
     console.error('Examples:');
-    console.error('  yarn test:frontend');
-    console.error('  yarn test:frontend watch');
-    console.error('  yarn test:frontend debug src/test.ts');
-    console.error('  yarn test:frontend src/components/Button.test.tsx\n');
+    console.error('  pnpm test:frontend');
+    console.error('  pnpm test:frontend watch');
+    console.error('  pnpm test:frontend debug src/test.ts');
+    console.error('  pnpm test:frontend src/components/Button.test.tsx\n');
     process.exit(1);
   }
 

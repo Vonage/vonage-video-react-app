@@ -195,16 +195,16 @@ const updateScreenshots = (testNameOrPath?: string) => {
  * - <test-name>           - Run specific test in headed Chrome
  *
  * @example
- * yarn test:integration
- * yarn test:integration api
- * yarn test:integration playwright
- * yarn test:integration callQuality
- * yarn test:integration debug
- * yarn test:integration debug callQuality
- * yarn test:integration inspect visualComparisons
- * yarn test:integration canon
- * yarn test:integration update
- * yarn test:integration update tests/visualComparisons.spec.ts
+ * pnpm test:integration
+ * pnpm test:integration api
+ * pnpm test:integration playwright
+ * pnpm test:integration callQuality
+ * pnpm test:integration debug
+ * pnpm test:integration debug callQuality
+ * pnpm test:integration inspect visualComparisons
+ * pnpm test:integration canon
+ * pnpm test:integration update
+ * pnpm test:integration update tests/visualComparisons.spec.ts
  */
 const main = () => {
   const [firstArg, secondArg] = args;
@@ -236,10 +236,10 @@ const main = () => {
       console.error('  • update     - Update test screenshots');
       console.error('  • <test-name>- Run specific test in headed Chrome\n');
       console.error('Examples:');
-      console.error('  yarn test:integration');
-      console.error('  yarn test:integration callQuality');
-      console.error('  yarn test:integration debug');
-      console.error('  yarn test:integration update\n');
+      console.error('  pnpm test:integration');
+      console.error('  pnpm test:integration callQuality');
+      console.error('  pnpm test:integration debug');
+      console.error('  pnpm test:integration update\n');
       process.exit(1);
     }
   }
