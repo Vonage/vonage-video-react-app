@@ -104,6 +104,8 @@ Wait until the page is ready (fonts loaded, videos playing, no tooltips), run `p
 | Before a push | all unit tests + `docs/DEPENDENCIES.md` check | `pnpm test`, `pnpm dependencies:check` |
 | Pull request CI | unit tests for every project, end-to-end on Chrome, Firefox and Mobile Chrome, sign-in tests, lint, types, formatting, file names, licences | same as above |
 
+[VONAGE] The push hook also runs the `libs/common` hash check. See [Vonage team](./VONAGE_TEAM.md#libscommon-hash-check).
+
 For one project: `pnpm nx run-many -t ts-check -p frontend` or `pnpm lint:fix frontend`.
 
 To run the pull request CI in your own GitHub repository, add the repository variable `VIDEO_SERVICE_PROVIDER` (`vonage` or `opentok`) and the repository secrets `VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY` (or `API_KEY` and `API_SECRET` for `opentok`), `SESSION_KEY_SECRET`, and `AUTH_COOKIE_SECRET` for the sign-in tests.

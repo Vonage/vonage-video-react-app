@@ -20,6 +20,7 @@ on:
       - 'app-config.json'
       - 'theme.json'
       - 'theme.example.json'
+      - 'prebuilds.json'
       - 'scripts/validateConfig.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
