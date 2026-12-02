@@ -5,7 +5,7 @@ import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import { Server } from 'http';
 import InMemorySessionStorage from '../storage/inMemorySessionStorage';
-import mockOpentokConfig from '../helpers/__mocks__/config';
+import mockVonageConfig from '../helpers/__mocks__/config';
 import getSessionStorageService from '../sessionStorageService';
 import { decodeSessionKey } from '@common/helpers';
 import mockVonageVideoSdk, {
@@ -22,7 +22,7 @@ const validSessionKey = jwt.sign(
   process.env.SESSION_KEY_SECRET!
 );
 
-vi.doMock('../helpers/config', mockOpentokConfig);
+vi.doMock('../helpers/config', mockVonageConfig);
 
 await mockVonageVideoSdk({
   validSessionId,

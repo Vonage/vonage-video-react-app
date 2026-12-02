@@ -3,9 +3,9 @@ import closeServer from './helpers/closeServer';
 import request from 'supertest';
 import { Server } from 'http';
 import { ReportIssueReturn } from '../types/feedback';
-import mockOpentokConfig from '../helpers/__mocks__/config';
+import mockVonageConfig from '../helpers/__mocks__/config';
 
-vi.doMock('../helpers/config', mockOpentokConfig);
+vi.doMock('../helpers/config', mockVonageConfig);
 
 const mockReportIssue = vi.fn<[], Promise<ReportIssueReturn | null>>().mockResolvedValue({
   message: 'Your Jira ticket has been created.',
@@ -22,7 +22,7 @@ vi.doMock('../services/getFeedbackService.ts', () => {
 
 // This needs to be set before the server is imported
 // and the import of the startServer cannot happen inside describe
-process.env.VIDEO_SERVICE_PROVIDER = 'opentok';
+process.env.VIDEO_SERVICE_PROVIDER = 'vonage';
 const startServer = (await import('../server')).default;
 
 describe('POST /feedback/report', () => {
