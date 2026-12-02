@@ -63,6 +63,10 @@ instance:
     # Signs and verifies the session key JWTs.
     - name: SESSION_KEY_SECRET
       secret: SESSION_KEY_SECRET
+    # Also accepts stored session keys signed with VONAGE_APP_ID, except from anonymous callers
+    # when sign-in is on.
+    - name: LEGACY_SESSION_KEYS_ENABLED
+      value: 'true'
 
     # Web origins allowed to call the backend with credentials; add embedding sites here.
     - name: CORS_ALLOWED_ORIGINS
