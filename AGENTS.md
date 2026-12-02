@@ -31,7 +31,7 @@ The rest of this document describes **how** to write code. This section describe
 - **Rule:** No abstraction beyond the task. Three similar lines are better than a premature helper.
 - **Rule:** When you spot a genuine improvement that is out of scope, describe it in the PR description or a review comment and propose it as a follow-up. Do not include it.
 - **Rule:** A PR has one cohesive goal. Size is not the problem: a large PR with a clear goal is easy to review, while a PR mixing unrelated changes is not. If a change looks unrelated to the goal, suggest it to the developer as a separate PR. If the work is too large for one PR, propose a split into stacked PRs that build toward the goal, where each one can be merged and deployed without disrupting the target branch and either delivers part of the value or merges cleanly as groundwork. Temporary changes that let an earlier PR in the stack deliver value are allowed, as long as a later PR in the stack reconciles them. Suggest a feature flag only when no such split is possible.
-- [VONAGE] **Rule:** CI rejects a PR with more than 1,500 added lines, and PRs target `develop`.
+- **Rule:** CI rejects a PR with more than 1,500 added lines, and PRs target `develop`. <!-- vonage-only -->
 
 **Why:** Reviewers here read diffs line by line. Every unrequested line is review cost they did not sign up for, and it obscures the change actually under review. Extra tidying does not read as care — it reads as noise, and it slows every PR down.
 

@@ -36,10 +36,10 @@ The steps live in `docs/GETTING_STARTED.md`. Follow the section for what the che
 - Features, theme or backend URL: `/configure`.
 - Cloud deploy: `/deploy-vcr`.
 - Git hooks: `docs/TESTING.md` › What runs automatically.
-- [VONAGE] The `libs/common` hash check: `docs/VONAGE_TEAM.md`.
+- The `libs/common` hash check: `docs/VONAGE_TEAM.md`. <!-- vonage-only -->
 
 ## Remember
 
 - Never commit `backend/.env`, `frontend/.env`, `vcr-dev.yml` or `integration-tests/auth/backend.env`.
 - Don't edit `env.sh` by hand; it is generated.
-- [VONAGE] Pull requests go to `develop`, not `main`.
+- Pull requests go to `develop`, not `main`. <!-- vonage-only -->

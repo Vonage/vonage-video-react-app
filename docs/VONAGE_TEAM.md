@@ -45,11 +45,11 @@ The Vonage dashboard builds its downloadable copy of this repository from GitHub
 1. leaves out every path in `delete` (a path ending in `/` is a folder),
 2. writes each `copy` entry, replacing the target (`vcr.yml.example` becomes `vcr-gha.yml`, which `vcrBuild.sh` needs),
 3. removes each key in `removeJsonKeys`, rewriting the file with two-space indentation,
-4. removes every line in a `.md` file that starts with the `removeTaggedLines` tag, `[VONAGE]`, after an optional heading, list or table marker.
+4. removes every line in a `.md` file that contains the `removeTaggedLines` marker, `<!-- vonage-only -->`.
 
 It also writes the space's `app-config.json` and `theme.json`, and `SOURCE_COMMIT.txt`.
 
 - **Adding a file only the team uses** (a workflow, a Vonage service config, a publishing script)? List it in `delete`. This page is listed too.
-- **Adding a line only the VERA repository needs** (a contributor rule, a link to a team page) to a doc that ships? Start it with `[VONAGE]`, for example `- [VONAGE] Pull requests go to develop.` or `## [VONAGE] Contributing`.
+- **Adding a line only the VERA repository needs** (a contributor rule, a link to a team page) to a doc that ships? End it with `<!-- vonage-only -->`, for example `- Pull requests go to develop. <!-- vonage-only -->` or `## Contributing <!-- vonage-only -->`. GitHub hides the marker. In a table row, put it inside a cell.
 - **A JSON file in `removeJsonKeys`** must already be formatted the way `JSON.stringify(value, null, 2)` writes it, or the user's first `pnpm prettier . --check` fails. `package.json` is; `libs/common/project.json` isn't, which is why its publishing targets stay.
 - **`pnpm validate:config`** checks the file against `specs/prebuilds.schema.json`, in CI too.

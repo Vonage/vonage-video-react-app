@@ -43,5 +43,5 @@
     { "file": "package.json", "path": ["scriptsInfo", "publish:package"] },
     { "file": "package.json", "path": ["scriptsInfo", "prepare:package"] }
   ],
-  "removeTaggedLines": "[VONAGE]"
+  "removeTaggedLines": "<!-- vonage-only -->"
 }

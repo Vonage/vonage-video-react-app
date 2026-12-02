@@ -50,7 +50,7 @@
       }
     },
     "removeTaggedLines": {
-      "description": "Tag that marks a Markdown line only the source repository needs. In every '.md' file, a line whose text starts with the tag, after an optional heading, list, numbered-list, table or quote marker, is removed, together with one blank line the removal would leave doubled.",
+      "description": "Marker for a Markdown line only the source repository needs. In every '.md' file, a line that contains the marker is removed, together with one blank line the removal would leave doubled.",
       "type": "string",
       "minLength": 1
     }

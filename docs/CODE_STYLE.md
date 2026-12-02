@@ -59,6 +59,6 @@ readlink AGENTS.md
 `AGENTS.md` is a regular file and should print nothing for `readlink`; `readlink CLAUDE.md` and
 `readlink .claude/skills` should each print their target.
 
-## [VONAGE] Related Documentation
+## Related Documentation <!-- vonage-only -->
 
-- [VONAGE] [Contributing](./CONTRIBUTING.md) — Contribution workflow and guidelines
+- [Contributing](./CONTRIBUTING.md) — Contribution workflow and guidelines <!-- vonage-only -->

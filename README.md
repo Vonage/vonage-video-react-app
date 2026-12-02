@@ -88,9 +88,9 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 
 If you need help or have questions, reach out to [support@api.vonage.com](mailto:support@api.vonage.com).
 
-## [VONAGE] Contributing
+## Contributing <!-- vonage-only -->
 
-[VONAGE] We welcome contributions. Read the [Contributing guide](./docs/CONTRIBUTING.md) and the [Code of Conduct](./CODE_OF_CONDUCT.md) first. The Vonage Video team maintains this repository ([MAINTAINERS.md](./MAINTAINERS.md)); its CI and shared deployments are in [Vonage team](./docs/VONAGE_TEAM.md).
+We welcome contributions. Read the [Contributing guide](./docs/CONTRIBUTING.md) and the [Code of Conduct](./CODE_OF_CONDUCT.md) first. The Vonage Video team maintains this repository ([MAINTAINERS.md](./MAINTAINERS.md)); its CI and shared deployments are in [Vonage team](./docs/VONAGE_TEAM.md). <!-- vonage-only -->
 
 ## Further Reading
 
