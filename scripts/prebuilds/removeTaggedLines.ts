@@ -4,9 +4,9 @@
  * of them goes too, so the result keeps Prettier's formatting.
  */
 function removeTaggedLines({ text, tag }: { text: string; tag: string }): string {
-  const escapedTag = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escapedTag = tag.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
   const taggedLinePattern = new RegExp(
-    `^\\s*(?:#{1,6}\\s+|[-*+]\\s+|\\d+[.)]\\s+|>\\s*|\\|\\s*)?${escapedTag}`
+    String.raw`^\s*(?:#{1,6}\s+|[-*+]\s+|\d+[.)]\s+|>\s*|\|\s*)?${escapedTag}`
   );
   const keptLines: string[] = [];
   let isAfterRemovedLine = false;
@@ -15,8 +15,7 @@ function removeTaggedLines({ text, tag }: { text: string; tag: string }): string
       isAfterRemovedLine = true;
       return;
     }
-    const isPreviousLineBlank =
-      keptLines.length === 0 || keptLines[keptLines.length - 1].trim() === '';
+    const isPreviousLineBlank = (keptLines.at(-1) ?? '').trim() === '';
     const isDoubledBlankLine = isAfterRemovedLine && line.trim() === '' && isPreviousLineBlank;
     isAfterRemovedLine = false;
     if (isDoubledBlankLine) return;

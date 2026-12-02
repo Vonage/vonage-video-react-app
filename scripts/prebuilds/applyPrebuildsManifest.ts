@@ -41,7 +41,7 @@ function applyPrebuildsManifest(manifest: PrebuildsManifest): void {
 
 function removeKeyPath({ json, keyPath }: { json: Record<string, unknown>; keyPath: string[] }) {
   const parentPath = keyPath.slice(0, -1);
-  const key = keyPath[keyPath.length - 1];
+  const [key] = keyPath.slice(-1);
 
   const parent = parentPath.reduce<unknown>(function descend(node, segment) {
     if (typeof node !== 'object' || node === null) return undefined;
