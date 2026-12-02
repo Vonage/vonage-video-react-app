@@ -62,8 +62,8 @@ class VcrSessionStorage implements SessionStorage {
   }): Promise<void> {
     if (roomName) {
       const candidatesKey = makeKey(StorageResource.SessionKeyCandidatesByRoomName, roomName);
-      await this.dbState.delete(candidatesKey);
-      await this.dbState.listAppend(candidatesKey, sessionKey);
+      await this.dbState.listPrepend(candidatesKey, sessionKey);
+      await this.dbState.listTrim(candidatesKey, 0, 0);
       await this.setKeyExpiry(candidatesKey);
     }
 

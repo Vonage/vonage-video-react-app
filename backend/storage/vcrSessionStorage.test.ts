@@ -12,6 +12,10 @@ const redisLikeInstanceState = {
     lists.set(list, [...(lists.get(list) ?? []), value]);
     return Promise.resolve(String(lists.get(list)?.length));
   },
+  listPrepend: (list: string, value: unknown) => {
+    lists.set(list, [value, ...(lists.get(list) ?? [])]);
+    return Promise.resolve(String(lists.get(list)?.length));
+  },
   listTrim: (list: string, startPos: number, endPos: number) =>
     Promise.resolve(void lists.set(list, (lists.get(list) ?? []).slice(startPos, endPos + 1))),
   listRange: (list: string, startPos: number, endPos: number) =>
