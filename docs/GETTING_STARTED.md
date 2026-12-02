@@ -206,4 +206,4 @@ This will start the Storybook dev server at [http://localhost:6007](http://local
 
 ## Package manager
 
-The project uses pnpm 12+; `yarn install` and `npm install` stop with an error. If you need yarn, `yarn migrate:yarn --yes` switches the project to it.
+The project uses pnpm 12+. If you need yarn, `yarn migrate:yarn --yes` switches the project to it.

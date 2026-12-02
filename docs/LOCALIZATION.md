@@ -25,7 +25,7 @@ Set `localizationSettings.supportedLanguages` and `localizationSettings.fallback
 
 ## How the language is picked
 
-1. **On load**, `frontend/src/locales/detectLanguage` matches each language in the browser's preference list against the supported ones, first by exact tag (`es-MX`), then by base language (`es-AR` → `es`). If nothing matches, it uses the fallback language.
+1. **On load**, `frontend/src/locales/detectLanguage` matches the browser's language, then each language in its preference list, against the supported ones, first by exact tag (`es-MX`), then by base language (`es-AR` → `es`). If nothing matches, it uses the fallback language.
 2. **The language selector** in the banner lists the supported languages and switches immediately. The choice isn't stored, so a reload goes back to the detected language.
 3. **A key missing in the current language** shows the fallback language's text.
 

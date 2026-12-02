@@ -1,4 +1,4 @@
-# Vonage CI and shared deployments
+# Vonage team
 
 This page is for the Vonage Video team: the deploys on Vonage's own VCR account. To deploy your own copy, see [Deploy to Vonage Cloud Runtime](./DEPLOY_VCR.md).
 

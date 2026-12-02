@@ -12,7 +12,7 @@ Check first, then fix only what is broken. Run every command from the repo root.
 ## Check
 
 ```bash
-node -v; cat .nvmrc                 # should be Node 22
+node -v; cat .nvmrc                 # should be Node 22.13+ or 24+
 pnpm -v                             # should be 12 or newer
 test -d node_modules/.pnpm && echo "installed" || echo "not installed with pnpm"
 test -f backend/.env && echo "backend/.env found" || echo "backend/.env missing"
