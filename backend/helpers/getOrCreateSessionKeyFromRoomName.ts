@@ -52,15 +52,22 @@ const getOrCreateSessionKeyOncePerRoomName = blockCallsForArgs(
     }
 
     const session = await videoClient.createSession({ roomName });
-    const { sessionKey, sessionId } = session;
 
-    await sessionService.setSession({
+    if (storedSessionKey) {
+      const { sessionKey, sessionId } = session;
+      await sessionService.setSession({ roomName, sessionKey, sessionId });
+      return sessionKey;
+    }
+
+    const sessionKey = await sessionService.claimSessionKeyForRoomName({
       roomName,
-      sessionKey,
-      sessionId,
+      sessionKey: session.sessionKey,
     });
+    const { sessionId } = videoClient.decodeSessionKey({ sessionKey });
 
-    return session.sessionKey;
+    await sessionService.setSession({ sessionKey, sessionId });
+
+    return sessionKey;
   }
 );
 

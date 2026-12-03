@@ -2,6 +2,7 @@ export interface SessionStorage {
   getSessionKeyByRoomName(args: { roomName: string }): Promise<string | null>;
   getSessionKeyBySessionId(args: { sessionId: string }): Promise<string | null>;
   setSession(args: { roomName?: string; sessionKey: string; sessionId: string }): Promise<void>;
+  claimSessionKeyForRoomName(args: { roomName: string; sessionKey: string }): Promise<string>;
 
   setCaptionsId(args: { sessionId: string; captionsId: string | null }): Promise<void>;
   getCaptionsId(args: { sessionId: string }): Promise<string | null>;
