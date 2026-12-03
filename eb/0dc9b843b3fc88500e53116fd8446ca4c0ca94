@@ -1,0 +1,22 @@
+frontend/src/Context/SessionProvider/session.spec.tsx
+  376bdbb5962aec25 1-8,15-16,21-28,30-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "vonage-override-1.0.0",
+  "base_commit_sha": "eb0dc9b843b3fc88500e53116fd8446ca4c0ca94",
+  "prompts": {
+    "376bdbb5962aec25": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "f486fc36-eece-46ad-8f6e-4d326fcb04e7",
+        "model": "gpt-4o"
+      },
+      "human_author": "Kristian Zoli <ckristian.zoli@gmail.com>",
+      "total_additions": 24,
+      "total_deletions": 28,
+      "accepted_lines": 24,
+      "overriden_lines": 0
+    }
+  }
+}
