@@ -1,0 +1,14 @@
+frontend/src/Context/SessionProvider/session.spec.tsx
+  h_737cf808c1c597 323-351
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dd540cd65ae583c08a16e9b7e2de300c797ad4f4",
+  "prompts": {},
+  "humans": {
+    "h_737cf808c1c597": {
+      "author": "OscarFava <Oscar.Fava@vonage.com>"
+    }
+  }
+}
