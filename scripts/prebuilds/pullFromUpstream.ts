@@ -20,7 +20,9 @@ function pullFromUpstream({ ref, previous }: { ref: string; previous: CleanedVer
 
   const veraCommit = [`upstream/${ref}`, ref]
     .map((candidate) =>
-      runGit({ args: ['rev-parse', '--verify', '--quiet', `${candidate}^{commit}`] })
+      runGit({
+        args: ['rev-parse', '--verify', '--quiet', '--end-of-options', `${candidate}^{commit}`],
+      })
     )
     .find(({ isSuccess }) => isSuccess)?.output;
   if (veraCommit === undefined) throw new Error(`'${ref}' is not a branch, tag or commit in VERA.`);
