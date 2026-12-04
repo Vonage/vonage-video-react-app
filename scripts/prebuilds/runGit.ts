@@ -7,7 +7,8 @@ type RunGitResult = {
 
 /**
  * Runs a git command in the current folder. With `isInteractive`, git writes straight to the
- * terminal (progress, conflict messages, commit errors) and `output` is empty.
+ * terminal (progress, conflict messages, commit errors) and `output` is empty. Throws when the
+ * command is stopped with Ctrl+C.
  */
 function runGit({
   args,
@@ -20,6 +21,8 @@ function runGit({
     encoding: 'utf8',
     stdio: isInteractive ? 'inherit' : 'pipe',
   });
+
+  if (result.signal === 'SIGINT') throw new Error('Stopped with Ctrl+C.');
 
   return { isSuccess: result.status === 0, output: (result.stdout ?? '').trim() };
 }

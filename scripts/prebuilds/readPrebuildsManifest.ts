@@ -1,9 +1,9 @@
 import * as fs from 'node:fs';
+import * as path from 'node:path';
 
 export const PREBUILDS_MANIFEST_FILE = 'prebuilds.json';
 
 export type PrebuildsManifest = {
-  upstream: string;
   delete: string[];
   copy: { from: string; to: string }[];
   removeJsonKeys: { file: string; path: string[] }[];
@@ -11,15 +11,19 @@ export type PrebuildsManifest = {
 };
 
 /**
- * Reads prebuilds.json from the current folder. Its shape is checked by `pnpm validate:config`
+ * Reads prebuilds.json from a checkout of VERA. Its shape is checked by `pnpm validate:config`
  * against specs/prebuilds.schema.json.
  */
-function readPrebuildsManifest(): PrebuildsManifest {
-  if (!fs.existsSync(PREBUILDS_MANIFEST_FILE)) {
-    throw new Error(`${PREBUILDS_MANIFEST_FILE} not found. Run this from the project root.`);
+function readPrebuildsManifest({ folder }: { folder: string }): PrebuildsManifest {
+  const manifestPath = path.join(folder, PREBUILDS_MANIFEST_FILE);
+
+  if (!fs.existsSync(manifestPath)) {
+    throw new Error(
+      `This VERA version has no ${PREBUILDS_MANIFEST_FILE}, so it can't be merged. Choose a newer release.`
+    );
   }
 
-  return JSON.parse(fs.readFileSync(PREBUILDS_MANIFEST_FILE, 'utf8')) as PrebuildsManifest;
+  return JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as PrebuildsManifest;
 }
 
 export default readPrebuildsManifest;

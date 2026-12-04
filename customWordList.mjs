@@ -35,6 +35,8 @@ const customWordList = [
   'PKCE',
   'enterpictureinpicture',
   'prebuilds',
+  'NOSYSTEM',
+  'valueonly',
 ];
 
 export default customWordList;

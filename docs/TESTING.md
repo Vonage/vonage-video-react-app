@@ -17,6 +17,7 @@ Run the smallest test that proves your change. One file takes seconds.
 | `integration-tests/tests/` | `pnpm test:integration chat.spec.ts` (opens Chrome) | `pnpm test:integration playwright` |
 | `integration-tests/tests-auth/` | — | `pnpm test:integration auth` |
 | `integration-tests/test-api/` | — | `pnpm test:integration api` |
+| `integration-tests/test-sync/` | — | `pnpm test:integration sync` |
 
 - **Backend:** paths start inside `backend/` (`tests/health.test.ts`). `backend/…` paths find nothing, and bare names like `health` are rejected.
 - **Libs:** a file name (`tryCatch`) or a path inside the lib (`src/execution/tryCatch`). `libs/…` paths find nothing.
@@ -102,7 +103,7 @@ Wait until the page is ready (fonts loaded, videos playing, no tooltips), run `p
 |---|---|---|
 | Before a commit | type check, lint, formatting check | `pnpm nx run-many -t ts-check`, `pnpm lint`, `pnpm prettier . --check` (fix: `pnpm lint:fix`) |
 | Before a push | all unit tests + `docs/DEPENDENCIES.md` check | `pnpm test`, `pnpm dependencies:check` |
-| Pull request CI | unit tests for every project, end-to-end on Chrome, Firefox and Mobile Chrome, sign-in tests, lint, types, formatting, file names, licences | same as above |
+| Pull request CI | unit tests for every project, end-to-end on Chrome, Firefox and Mobile Chrome, sign-in tests, `sync:upstream` tests, lint, types, formatting, file names, licences | same as above |
 
 The push hook also runs the `libs/common` hash check. See [Vonage team](./VONAGE_TEAM.md#libscommon-hash-check). <!-- vonage-only -->
 
