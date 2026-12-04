@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * Validates app-config.json, theme.json, theme.example.json and prebuilds.json against the JSON
- * schemas in specs/.
+ * Validates app-config.json, theme.json, theme.example.json and, when present, prebuilds.json
+ * against the JSON schemas in specs/.
  * Run: pnpm validate:config
  */
 import * as fs from 'node:fs';
@@ -18,7 +18,9 @@ type ValidationTarget = {
 const validationTargets: ValidationTarget[] = [
   { schemaPath: 'specs/app-config.schema.json', dataPaths: ['app-config.json'] },
   { schemaPath: 'specs/theme.schema.json', dataPaths: ['theme.json', 'theme.example.json'] },
-  { schemaPath: 'specs/prebuilds.schema.json', dataPaths: ['prebuilds.json'] },
+  ...(fs.existsSync('prebuilds.json')
+    ? [{ schemaPath: 'specs/prebuilds.schema.json', dataPaths: ['prebuilds.json'] }]
+    : []),
 ];
 
 function main() {

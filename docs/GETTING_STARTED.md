@@ -98,7 +98,19 @@ The backend runs on **3345**, and [`apps/local-oidc`](./AUTHENTICATION.md#on-you
 | `EADDRINUSE` on 3345 or 3346, or Vite uses 5174 | An old run is still going: `lsof -iTCP:3345 -sTCP:LISTEN`. |
 | A setting change does nothing | [Configuration › My change does nothing](./CONFIGURATION.md#my-change-does-nothing) |
 
-**Next:** [configure features and theme](./CONFIGURATION.md), [deploy](./DEPLOY_VCR.md), [require sign-in](./AUTHENTICATION.md#quick-start), [run the tests](./TESTING.md).
+**Next:** [get updates from VERA](#get-updates-from-vera) if you downloaded this copy from the Vonage dashboard, [configure features and theme](./CONFIGURATION.md), [deploy](./DEPLOY_VCR.md), [require sign-in](./AUTHENTICATION.md#quick-start), [run the tests](./TESTING.md).
+
+## Get updates from VERA
+
+A copy downloaded from the Vonage dashboard leaves out files only the Vonage team uses, and records its VERA commit in `SOURCE_COMMIT.txt`. To pull VERA's fixes and features, run `pnpm sync:upstream`:
+
+- **The first time**, it makes the folder a git repository with VERA as the `upstream` remote, and commits the download, with your `app-config.json` and `theme.json`. If the folder is already a git repository, it connects it to VERA without changing your files or commits. If the first run fails or you stop it, it removes the repository it created, so you can run it again.
+- **After that**, it merges VERA's `main`, or the release, branch or commit you name (`pnpm sync:upstream v1.8.0`). Commit or stash your changes first. Each update arrives as one commit on the local `vera` branch, without the files and lines only the Vonage team uses, and is merged into your branch.
+- If a file conflicts, resolve it and commit. Run `pnpm install` afterwards.
+
+You need git with `user.name` and `user.email` configured.
+
+The command never pushes. Your repository stays on your machine until you add your own remote, for example a private GitHub repository: `git remote add origin <your-repo-url>`, then `git push -u origin main`.
 
 ---
 

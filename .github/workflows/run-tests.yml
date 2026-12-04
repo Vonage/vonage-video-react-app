@@ -203,6 +203,35 @@ jobs:
           retention-days: 7
 
   # ----------------------------------------------------
+  # sync:upstream E2E (local git repositories)
+  # ----------------------------------------------------
+  sync-upstream-e2e:
+    name: 🔁 E2E / sync:upstream
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          version: 12.11.2
+
+      - name: Setup node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: pnpm install --ignore-scripts --frozen-lockfile
+
+      - name: Run sync:upstream E2E tests
+        run: pnpm test:integration sync
+
+  # ----------------------------------------------------
   # SonarCloud Analysis
   # ----------------------------------------------------
   sonarcloud:
