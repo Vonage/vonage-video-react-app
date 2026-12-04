@@ -3,7 +3,7 @@ import axios from 'axios';
 import { projectToken } from 'opentok-jwt';
 import { VideoService } from './videoServiceInterface';
 import { OpentokConfig } from '../types/config';
-import CAPTIONS_MAX_DURATION_SECONDS from '../routes/video/constants/captionsMaxDurationSeconds';
+import CAPTIONS_MAX_DURATION_SECONDS from './captionsMaxDurationSeconds';
 
 export type EnableCaptionResponse = {
   captionsId: string;

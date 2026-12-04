@@ -1,6 +1,6 @@
 import { HandlersConfig } from '@api-lib';
 import getCaptionsTranslationOptions from '../helpers/getCaptionsTranslationOptions';
-import CAPTIONS_MAX_DURATION_SECONDS from './captionsMaxDurationSeconds';
+import CAPTIONS_MAX_DURATION_SECONDS from '../../../videoService/captionsMaxDurationSeconds';
 
 const enableCaptions: HandlersConfig['enableCaptions'] = {
   addDefaults: ({ sessionKey, captionOptions }) => ({

@@ -10,7 +10,7 @@ import {
 } from '@vonage/video';
 import { VideoService } from './videoServiceInterface';
 import { VonageConfig } from '../types/config';
-import CAPTIONS_MAX_DURATION_SECONDS from '../routes/video/constants/captionsMaxDurationSeconds';
+import CAPTIONS_MAX_DURATION_SECONDS from './captionsMaxDurationSeconds';
 
 class VonageVideoService implements VideoService {
   private readonly credentials: Auth;
