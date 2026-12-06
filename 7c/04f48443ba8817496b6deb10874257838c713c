@@ -1,0 +1,19 @@
+.github/workflows/diagnose-video-credentials.yml
+  s_c1d7d4106ee51d::t_f2b746f27b2379 16-20,22-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "7c04f48443ba8817496b6deb10874257838c713c",
+  "prompts": {},
+  "sessions": {
+    "s_c1d7d4106ee51d": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_422ccecb-fbc4-4475-a89b-bbee9bbcb1c9",
+        "model": "auto"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
