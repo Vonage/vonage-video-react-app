@@ -33,7 +33,8 @@ describe('FormattedMessageBody', () => {
       const linkElement = screen.getByRole('link', {
         name: 'developer.vonage.com/en/video/client-sdks/web/overview',
       });
-      expect(linkElement).toBeInTheDocument();
+      expect(linkElement).toHaveAttribute('target', '_blank');
+      expect(linkElement).toHaveAttribute('rel', 'noopener noreferrer');
     });
 
     it('messages with a link before some text', () => {
