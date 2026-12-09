@@ -1789,6 +1789,8 @@ These rules apply to all test files across the codebase (unit, integration, back
 ## Testing philosophy
 
 - Do not overtest.
+- Before adding a test, even for new code, measure the current coverage of the files you changed. If it is already above 80%, add no unit test unless the code is critical and the test proves behaviour the suite does not.
+- Never add a test whose assertions only read back what its own mocks return.
 - Small helpers/components with one or two relevant behaviors should usually have one condensed, high-value test that validates the behavior end-to-end.
 - Prefer business logic tests with clear input and expected output.
 - Do not add snapshot tests. Screenshot-based assertions in integration tests (Playwright `toHaveScreenshot`) are the only allowed exception.

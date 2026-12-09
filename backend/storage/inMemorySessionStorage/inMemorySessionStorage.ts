@@ -45,6 +45,18 @@ class InMemorySessionStorage implements SessionStorage {
     }
   }
 
+  async claimSessionKeyForRoomName({
+    roomName,
+    sessionKey,
+  }: {
+    roomName: string;
+    sessionKey: string;
+  }): Promise<string> {
+    this.sessionKeyByRoomName[roomName] ??= sessionKey;
+
+    return this.sessionKeyByRoomName[roomName];
+  }
+
   private getSessionBySessionId(sessionId: string): SessionData | undefined {
     return this.sessions[sessionId];
   }
