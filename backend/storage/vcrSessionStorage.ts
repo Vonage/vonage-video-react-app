@@ -11,6 +11,7 @@ enum StorageResource {
   ArchiveIds = 'archiveIds',
   ServerRotationPending = 'serverRotationPending',
   TranscriptionWithSummary = 'transcriptionWithSummary',
+  CaptionsRestartFlag = 'captionsRestartFlag',
 }
 
 function makeKey(resource: StorageResource, id: string): string {
@@ -151,6 +152,28 @@ class VcrSessionStorage implements SessionStorage {
     const key = makeKey(StorageResource.ServerRotationPending, sessionId);
     const value: string | null = await this.dbState.get(key);
     return value ? Number.parseInt(value, 10) : 0;
+  }
+
+  async setCaptionsRestartFlag({
+    sessionId,
+    captionsId,
+  }: {
+    sessionId: string;
+    captionsId: string | null;
+  }): Promise<void> {
+    const key = makeKey(StorageResource.CaptionsRestartFlag, sessionId);
+    if (captionsId === null) {
+      await this.dbState.delete(key);
+      return;
+    }
+    await this.dbState.set(key, captionsId);
+    await this.dbState.expire(key, 60);
+  }
+
+  async getCaptionsRestartFlag({ sessionId }: { sessionId: string }): Promise<string | null> {
+    const key = makeKey(StorageResource.CaptionsRestartFlag, sessionId);
+    const captionsId: string | null = await this.dbState.get(key);
+    return captionsId ?? null;
   }
 
   async setTranscriptionWithSummary({

@@ -13,6 +13,9 @@ export interface SessionStorage {
   setServerRotationPending(args: { sessionId: string; pending: number }): Promise<void>;
   getServerRotationPending(args: { sessionId: string }): Promise<number>;
 
+  setCaptionsRestartFlag(args: { sessionId: string; captionsId: string | null }): Promise<void>;
+  getCaptionsRestartFlag(args: { sessionId: string }): Promise<string | null>;
+
   setTranscriptionWithSummary(args: { sessionId: string; withSummary: boolean }): Promise<void>;
   getTranscriptionWithSummary(args: { sessionId: string }): Promise<boolean>;
 }
