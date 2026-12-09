@@ -1,0 +1,18 @@
+frontend/src/components/MeetingRoom/ParticipantListButton/ParticipantListButton.tsx
+  h_9cf21c851a7c99 7,9
+frontend/src/components/ScreenSharingButton/ScreenSharingButton.tsx
+  h_9cf21c851a7c99 7,9
+integration-tests/tests/screenShare.spec.ts
+  h_9cf21c851a7c99 1-4,24,30,42,47,60,78,87-89,97,145-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7db2b3c2a5968327bfc0beb0de0777c7ac8a73f9",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}

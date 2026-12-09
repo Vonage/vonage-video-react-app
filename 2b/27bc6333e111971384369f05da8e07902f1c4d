@@ -1,0 +1,14 @@
+integration-tests/tests/advancedSettingsAppliedBehaviour.spec.ts
+  h_9cf21c851a7c99 1-263
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2b27bc6333e111971384369f05da8e07902f1c4d",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
