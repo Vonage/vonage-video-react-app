@@ -70,6 +70,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 | Get updates from VERA in a copy downloaded from the Vonage dashboard | [Getting Started › Get updates from VERA](./docs/GETTING_STARTED.md#get-updates-from-vera) |
 | Turn features on or off, change the theme or the languages | [Configuration](./docs/CONFIGURATION.md) |
 | Deploy to production | [Deploy to Vonage Cloud Runtime](./docs/DEPLOY_VCR.md) |
+| Deploy to my own server without VCR | [Deploy with Docker](./docs/DEPLOY_DOCKER.md) |
 | Require users to sign in | [Authentication](./docs/AUTHENTICATION.md) |
 | Run the tests | [Testing](./docs/TESTING.md) |
 | Understand how the code is organised | [Architecture](./docs/ARCHITECTURE.md) |
