@@ -14,6 +14,7 @@ const VALID_MODES = [
   'update',
   'updateScreenshots',
   'playwright',
+  'sync',
 ] as const;
 
 type ValidMode = (typeof VALID_MODES)[number];
@@ -72,6 +73,19 @@ const runApiTests = (testFilePath?: string) => {
 };
 
 /**
+ * Runs the pnpm sync:upstream E2E tests (Vitest-based tests in test-sync/) against local git
+ * repositories.
+ */
+const runSyncTests = () => {
+  console.log('\n🔁 Running sync:upstream E2E tests...\n');
+  execSync('vitest run', {
+    stdio: 'inherit',
+    cwd: 'integration-tests/test-sync',
+    env: { ...process.env, NODE_OPTIONS: '' },
+  });
+};
+
+/**
  * Runs all Playwright integration tests across all browsers.
  * Uses Playwright's default configuration (Chrome, Firefox, Mobile Chrome).
  * Uses nx target for caching benefits.
@@ -94,10 +108,11 @@ const runAuthTests = () => {
 };
 
 /**
- * Runs all integration tests: API tests (Vitest) + Playwright tests.
+ * Runs all integration tests: API tests (Vitest), sync:upstream tests (Vitest) + Playwright tests.
  */
 const runAllTests = () => {
   runApiTests();
+  runSyncTests();
   runAllPlaywrightTests();
 };
 
@@ -188,6 +203,7 @@ const updateScreenshots = (testNameOrPath?: string) => {
  * - api                   - Run only API integration tests (Vitest)
  * - playwright            - Run only Playwright tests (skip API tests)
  * - auth                  - Run the auth E2E suite against apps/local-oidc
+ * - sync                  - Run the pnpm sync:upstream E2E suite against local git repositories
  * - debug [test-name]     - Debug mode (Playwright Inspector + Chrome DevTools, timeout disabled)
  * - inspect [test-name]   - Inspect mode (Chrome DevTools, headed mode)
  * - canon [test-name]     - Generate canonical screenshots (baseline for visual regression)
@@ -198,6 +214,7 @@ const updateScreenshots = (testNameOrPath?: string) => {
  * pnpm test:integration
  * pnpm test:integration api
  * pnpm test:integration playwright
+ * pnpm test:integration sync
  * pnpm test:integration callQuality
  * pnpm test:integration debug
  * pnpm test:integration debug callQuality
@@ -251,6 +268,11 @@ const main = () => {
 
   if (firstArg === 'auth') {
     runAuthTests();
+    return;
+  }
+
+  if (firstArg === 'sync') {
+    runSyncTests();
     return;
   }
 

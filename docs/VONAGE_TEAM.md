@@ -48,6 +48,7 @@ The Vonage dashboard builds its downloadable copy of this repository from GitHub
 4. removes every line in a `.md` file that contains the `removeTaggedLines` marker, `<!-- vonage-only -->`.
 
 It also writes the space's `app-config.json` and `theme.json`, and `SOURCE_COMMIT.txt`.
+`pnpm sync:upstream` applies the `prebuilds.json` of the VERA commit it merges to a copy of that commit on the user's local `vera` branch, then merges that branch, so the removed files and lines never reach the user's copy. The download leaves out `prebuilds.json` itself.
 
 - **Adding a file only the team uses** (a workflow, a Vonage service config, a publishing script)? List it in `delete`. This page is listed too.
 - **Adding a line only the VERA repository needs** (a contributor rule, a link to a team page) to a doc that ships? End it with `<!-- vonage-only -->`, for example `- Pull requests go to develop. <!-- vonage-only -->` or `## Contributing <!-- vonage-only -->`. GitHub hides the marker. In a table row, put it inside a cell.

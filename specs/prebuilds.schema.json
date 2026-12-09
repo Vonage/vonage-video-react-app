@@ -2,17 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Vonage/vonage-video-react-app/specs/prebuilds.schema.json",
   "title": "Prebuilds manifest",
-  "description": "What the Vonage dashboard removes or replaces when it packages this repository as a downloadable app, and where the copy pulls updates from. Paths are relative to the repository root; a path ending in '/' is a folder.",
+  "description": "What the Vonage dashboard and pnpm sync:upstream remove or replace when they turn this repository into a downloaded copy. Paths are relative to the repository root; a path ending in '/' is a folder.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["upstream", "delete", "copy", "removeJsonKeys", "removeTaggedLines"],
+  "required": ["delete", "copy", "removeJsonKeys", "removeTaggedLines"],
   "properties": {
     "$schema": { "type": "string" },
-    "upstream": {
-      "description": "Git URL that 'pnpm sync:upstream' connects the downloaded copy to.",
-      "type": "string",
-      "format": "uri"
-    },
     "delete": {
       "description": "Files and folders left out of the download.",
       "type": "array",

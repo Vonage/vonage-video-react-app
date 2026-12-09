@@ -46,11 +46,12 @@ A deployed VERA uses two Vonage applications:
    pnpm vcr:dev
    ```
 
-   It builds the app, writes `env.defaults.sh` and then your `backend/.env` into the build, uploads it and prints the link.
+   It checks the VCR CLI, a real `application-id` (not the `${DEV_VCR_APP_ID}` placeholder) and the `backend/.env` values below, and lists every problem before building. Then it builds the app, writes `env.defaults.sh` and then your `backend/.env` into the build, uploads it and prints the link.
 
 Good to know:
 
-- `backend/.env` needs working Vonage credentials and a `SESSION_KEY_SECRET`. It must **not** contain `VCR_PORT`; VCR sets that itself.
+- `backend/.env` needs `VIDEO_SERVICE_PROVIDER`, its credentials (`VONAGE_APP_ID` and `VONAGE_PRIVATE_KEY`, or `OT_API_KEY` and `OT_API_SECRET`) and a `SESSION_KEY_SECRET`, and must **not** contain `VCR_PORT`, which VCR sets.
+- If `application-id` is the video application from `backend/.env`, `pnpm vcr:dev` warns and deploys anyway. Use a separate VCR application ([Before you start](#before-you-start)).
 - `frontend/.env` goes into the build too: clear what you don't want deployed, and leave `API_URL` empty.
 
 **Remove it:** `pnpm vcr:dev rm` for the default names (`vonage-video-react-app` / `vera-dev`), otherwise `vcr instance rm --project-name <yours> --instance-name <yours>`.
@@ -145,6 +146,7 @@ Use the instance link without a slash at the end: Android `BASE_API_URL` in `loc
 
 | You see | Fix |
 |---|---|
+| `Not deploying. Fix these first:` | Fix each item listed. They come from the checks in [Deploy from your machine](#deploy-from-your-machine). |
 | `./backend/.env file not found` or `./vcr-dev.yml not found` | Do the steps in [Deploy from your machine](#deploy-from-your-machine). |
 | The app opens but rooms fail | Check the instance logs for `Missing config values for Vonage`: the backend settings are missing credentials. |
 | Local setup broke right after VCR setup | You ran `vcr app generate-keys` on the video application. Generate a new private key in the dashboard, put it in `backend/.env`, and use another application as the VCR application. |
