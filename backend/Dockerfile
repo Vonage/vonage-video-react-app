@@ -5,7 +5,7 @@ ARG API_URL=
 
 WORKDIR /app
 
-RUN npm install --global pnpm@12.11.2
+RUN npm install --global --ignore-scripts pnpm@12.11.2
 
 COPY . .
 
