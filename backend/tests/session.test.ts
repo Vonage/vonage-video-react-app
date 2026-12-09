@@ -38,7 +38,7 @@ await mockVonageVideoSdk({
 
 const startServer = (await import('../server')).default;
 const sessionService = getSessionStorageService();
-type MockedVideoInstance = { startArchive: Mock };
+type MockedVideoInstance = { startArchive: Mock; enableCaptions: Mock };
 
 const { Video: VideoMock } = (await import('@vonage/video')) as unknown as {
   Video: Mock<unknown[], MockedVideoInstance>;
@@ -471,6 +471,201 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
 
             expect(response.statusCode).toEqual(200);
             expect(singletonVideoInstance.startArchive).not.toHaveBeenCalled();
+          });
+        });
+
+        describe('server rotation captions recovery', () => {
+          beforeEach(async () => {
+            await sessionService.setSession({
+              roomName,
+              sessionKey: validSessionKey,
+              sessionId: validSessionId,
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: null,
+            });
+            singletonVideoInstance.enableCaptions.mockClear();
+          });
+
+          it('/hooks/session with reason=serverRotation sets captionsRestartFlag and preserves captionsId', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/session')
+              .set('Content-Type', 'application/json')
+              .send(
+                createSessionHookPayload({ event: 'sessionDestroyed', reason: 'serverRotation' })
+              );
+
+            const captionsRestartFlag = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+            const captionsIdAfterRotation = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsRestartFlag).toEqual('captions-id-active');
+            expect(captionsIdAfterRotation).toEqual('captions-id-active');
+          });
+
+          it('/hooks/session with reason=serverRotation and no captionsId sets no flag', async () => {
+            await sessionService.setCaptionsId({ sessionId: validSessionId, captionsId: null });
+
+            const response = await request(server)
+              .post('/v2/hooks/session')
+              .set('Content-Type', 'application/json')
+              .send(
+                createSessionHookPayload({ event: 'sessionDestroyed', reason: 'serverRotation' })
+              );
+
+            const captionsRestartFlag = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsRestartFlag).toBeNull();
+          });
+
+          it('matching sessionStatus stopped webhook restarts captions and clears the flag', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                createCaptionsHookPayload({
+                  event: 'sessionStatus',
+                  status: 'stopped',
+                  captionsId: 'captions-id-active',
+                })
+              );
+
+            const captionsRestartFlag = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+            const captionsId = await sessionService.getCaptionsId({ sessionId: validSessionId });
+
+            expect(response.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).toHaveBeenCalledTimes(1);
+            expect(captionsRestartFlag).toBeNull();
+            expect(captionsId).toBeNull();
+          });
+
+          it('the same stopped webhook sent twice only restarts captions once', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const payload = createCaptionsHookPayload({
+              event: 'sessionStatus',
+              status: 'stopped',
+              captionsId: 'captions-id-active',
+            });
+
+            await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(payload);
+            const secondResponse = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(payload);
+
+            expect(secondResponse.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).toHaveBeenCalledTimes(1);
+          });
+
+          it('a stopped webhook without a flag does NOT restart captions', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                createCaptionsHookPayload({
+                  event: 'sessionStatus',
+                  status: 'stopped',
+                  captionsId: 'captions-id-active',
+                })
+              );
+
+            expect(response.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).not.toHaveBeenCalled();
+          });
+
+          it('a stopped webhook with a captionsId different from the flag does NOT restart captions', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                createCaptionsHookPayload({
+                  event: 'sessionStatus',
+                  status: 'stopped',
+                  captionsId: 'captions-id-unrelated',
+                })
+              );
+
+            const captionsRestartFlagAfter = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).not.toHaveBeenCalled();
+            expect(captionsRestartFlagAfter).toEqual('captions-id-active');
+          });
+
+          it('a stopped webhook with a captionsId different from the stored one leaves the stored id untouched', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-stored',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                createCaptionsHookPayload({
+                  event: 'sessionStatus',
+                  status: 'stopped',
+                  captionsId: 'captions-id-unrelated',
+                })
+              );
+
+            const captionsIdAfter = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsIdAfter).toEqual('captions-id-stored');
           });
         });
       });
