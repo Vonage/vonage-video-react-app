@@ -4,17 +4,21 @@ import { SessionStorage } from '../sessionStorage';
 interface SessionData {
   sessionKey: string;
   captionsId: string | null;
-  captionsUserCount: number;
   archiveIds: string[];
+  serverRotationPending: number;
+  transcriptionWithSummary: boolean;
 }
 
 class InMemorySessionStorage implements SessionStorage {
-  private sessions: { [key: string]: SessionData } = {};
-  private roomNameBySessionKey: { [sessionKey: string]: string } = {};
-  private sessionKeyBySessionId: { [sessionId: string]: string } = {};
+  private sessions: { [sessionId: string]: SessionData } = {};
+  private sessionKeyByRoomName: { [roomName: string]: string } = {};
 
   async getSessionKeyByRoomName({ roomName }: { roomName: string }): Promise<string | null> {
-    return this.sessions[roomName]?.sessionKey || null;
+    return this.sessionKeyByRoomName[roomName] ?? null;
+  }
+
+  async getSessionKeyBySessionId({ sessionId }: { sessionId: string }): Promise<string | null> {
+    return this.sessions[sessionId]?.sessionKey ?? null;
   }
 
   async setSession({
@@ -22,32 +26,39 @@ class InMemorySessionStorage implements SessionStorage {
     sessionKey,
     sessionId,
   }: {
-    roomName: string;
+    roomName?: string;
     sessionKey: string;
     sessionId: string;
   }): Promise<void> {
-    this.sessions[roomName] = {
-      sessionKey,
-      captionsId: null,
-      captionsUserCount: 0,
-      archiveIds: [],
-    };
-    this.roomNameBySessionKey[sessionKey] = roomName;
-    if (sessionId) {
-      this.sessionKeyBySessionId[sessionId] = sessionKey;
+    const existingSession = this.sessions[sessionId];
+    this.sessions[sessionId] = existingSession
+      ? { ...existingSession, sessionKey }
+      : {
+          sessionKey,
+          captionsId: null,
+          archiveIds: [],
+          serverRotationPending: 0,
+          transcriptionWithSummary: true,
+        };
+    if (roomName) {
+      this.sessionKeyByRoomName[roomName] = sessionKey;
     }
   }
 
-  private getSessionByKey(sessionKey: string): SessionData | undefined {
-    const roomName = this.roomNameBySessionKey[sessionKey];
-    if (!roomName) return undefined;
-    return this.sessions[roomName];
+  async claimSessionKeyForRoomName({
+    roomName,
+    sessionKey,
+  }: {
+    roomName: string;
+    sessionKey: string;
+  }): Promise<string> {
+    this.sessionKeyByRoomName[roomName] ??= sessionKey;
+
+    return this.sessionKeyByRoomName[roomName];
   }
 
   private getSessionBySessionId(sessionId: string): SessionData | undefined {
-    const sessionKey = this.sessionKeyBySessionId[sessionId];
-    if (!sessionKey) return undefined;
-    return this.getSessionByKey(sessionKey);
+    return this.sessions[sessionId];
   }
 
   async setCaptionsId({
@@ -68,30 +79,6 @@ class InMemorySessionStorage implements SessionStorage {
     return this.getSessionBySessionId(sessionId)?.captionsId || null;
   }
 
-  async incrementCaptionsUserCount({ sessionKey }: { sessionKey: string }): Promise<number> {
-    const session = this.getSessionByKey(sessionKey);
-    if (!session) {
-      throw new Error(`Session for key: ${sessionKey} does not exist. Cannot add captions user.`);
-    }
-    session.captionsUserCount += 1;
-
-    return session.captionsUserCount;
-  }
-
-  async decrementCaptionsUserCount({ sessionKey }: { sessionKey: string }): Promise<number> {
-    const session = this.getSessionByKey(sessionKey);
-    if (!session) {
-      throw new Error(
-        `Session for key: ${sessionKey} does not exist. Cannot remove captions user.`
-      );
-    }
-
-    if (session.captionsUserCount > 0) {
-      session.captionsUserCount -= 1;
-    }
-    return session.captionsUserCount;
-  }
-
   async setArchiveIds({
     sessionId,
     archiveIds,
@@ -109,5 +96,38 @@ class InMemorySessionStorage implements SessionStorage {
   async getArchiveIds({ sessionId }: { sessionId: string }): Promise<string[]> {
     return this.getSessionBySessionId(sessionId)?.archiveIds ?? [];
   }
+
+  async setServerRotationPending({
+    sessionId,
+    pending,
+  }: {
+    sessionId: string;
+    pending: number;
+  }): Promise<void> {
+    const session = this.getSessionBySessionId(sessionId);
+    if (!session) return;
+    session.serverRotationPending = pending;
+  }
+
+  async getServerRotationPending({ sessionId }: { sessionId: string }): Promise<number> {
+    return this.getSessionBySessionId(sessionId)?.serverRotationPending ?? 0;
+  }
+
+  async setTranscriptionWithSummary({
+    sessionId,
+    withSummary,
+  }: {
+    sessionId: string;
+    withSummary: boolean;
+  }): Promise<void> {
+    const session = this.getSessionBySessionId(sessionId);
+    if (!session) return;
+    session.transcriptionWithSummary = withSummary;
+  }
+
+  async getTranscriptionWithSummary({ sessionId }: { sessionId: string }): Promise<boolean> {
+    return this.getSessionBySessionId(sessionId)?.transcriptionWithSummary ?? true;
+  }
 }
+
 export default InMemorySessionStorage;

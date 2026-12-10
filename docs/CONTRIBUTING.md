@@ -16,7 +16,8 @@ Contributions are declined or returned when they arrive as large undiscussed dif
 ## Getting Started
 Before you begin, please review the following:
 - Read our [Code of Conduct](../CODE_OF_CONDUCT.md) to understand our community standards.
-- Check the [README.md](../README.md) for an overview of the project and setup instructions.
+- Check the [README.md](../README.md) for an overview of the project, and [Getting Started](./GETTING_STARTED.md) for the setup instructions, including the [package manager](./GETTING_STARTED.md#package-manager).
+- Read [Testing › What runs automatically](./TESTING.md#what-runs-automatically) for the git hooks and [Code Style › AI assistants](./CODE_STYLE.md#ai-assistants) for the agent instructions.
 - Browse the [open issues](https://github.com/Vonage/vonage-video-react-app/issues) to see what needs attention.
 
 ## Contributing
@@ -96,6 +97,8 @@ We may close pull requests that appear abandoned, especially when they have unre
 ### Branching
 Our `main` branch is the evergreen source of truth for the Vonage Video React Reference App. All new development should be done in the `develop` branch. Contributions should be made by branching off `develop`, and pull requests should be submitted against `develop`. Periodically, `develop` will be merged into `main` as a batch.
 
-Internally, we use Jira for issue tracking. Internal branches use the format `DEVELOPERNAME/TICKETNUMBER-SHORTDESCRIPTION`, for example `alicesmith/VIDCS-123-fix-broken-icon`. If you'd like to contribute a pull request from your fork, please use a descriptive branch name, for example `fix-broken-icon`.
+Internally, we use Jira for issue tracking. Internal branches use the format `DEVELOPERNAME/TICKETNUMBER-SHORTDESCRIPTION`, for example `alicesmith/VIDSOL-123-fix-broken-icon`. If you'd like to contribute a pull request from your fork, please use a descriptive branch name, for example `fix-broken-icon`. Pull request titles must start with the ticket key, a colon and one space, for example `VIDSOL-123: Fix broken icon`; CI checks this.
 
-Release versions use the format `rc-RELEASENUMBER`, for example `rc-1.0.0`. We follow [Semantic Versioning](https://semver.org/).
+Releases are tagged `vMAJOR.MINOR.PATCH`, for example `v1.7.1`. We follow [Semantic Versioning](https://semver.org/).
+
+The team's CI and shared deployments are described in [Vonage team](./VONAGE_TEAM.md).

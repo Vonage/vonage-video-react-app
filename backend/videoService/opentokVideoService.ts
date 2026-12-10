@@ -3,6 +3,7 @@ import axios from 'axios';
 import { projectToken } from 'opentok-jwt';
 import { VideoService } from './videoServiceInterface';
 import { OpentokConfig } from '../types/config';
+import CAPTIONS_MAX_DURATION_SECONDS from '../routes/video/constants/captionsMaxDurationSeconds';
 
 export type EnableCaptionResponse = {
   captionsId: string;
@@ -111,7 +112,7 @@ class OpenTokVideoService implements VideoService {
       // The following language codes are supported: en-US, en-AU, en-GB, fr-FR, fr-CA, de-DE, hi-IN, it-IT, pt-BR, ja-JP, ko-KR, zh-CN, zh-TW
       languageCode: 'en-US',
       // The maximum duration of the captions in seconds. The default is 14,400 seconds (4 hours).
-      maxDuration: 1800,
+      maxDuration: CAPTIONS_MAX_DURATION_SECONDS,
       // Enabling partial captions allows for more frequent updates to the captions.
       // This is useful for real-time applications where the captions need to be updated frequently.
       // However, it may also increase the number of inaccuracies in the captions.

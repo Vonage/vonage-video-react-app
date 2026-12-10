@@ -1,6 +1,7 @@
 #!/usr/bin/env npx tsx
 
 import { execSync } from 'child_process';
+import withDebuggerAutoAttach from './debugger/withDebuggerAutoAttach';
 
 const args = process.argv.slice(2);
 
@@ -15,15 +16,17 @@ const isFilePath = (str: string): boolean => {
 };
 
 /**
- * Helper to execute shell commands with visible output.
+ * Runs a command with env.sh loaded, with visible output. Uses bash, which env.sh needs to locate
+ * env.defaults.sh.
  */
-const runCommand = (command: string) => {
-  console.log(`\n🚀 Running: ${command}\n`);
-  execSync(command, { stdio: 'inherit' });
-};
+const runCommandWithVcrEnv = (
+  command: string,
+  { environment = process.env }: { environment?: NodeJS.ProcessEnv } = {}
+) => {
+  const commandWithEnv = `source ./env.sh && ${command}`;
 
-const runCommandWithVcrEnv = (command: string) => {
-  runCommand(`. ./env.sh && ${command}`);
+  console.log(`\n🚀 Running: ${commandWithEnv}\n`);
+  execSync(commandWithEnv, { stdio: 'inherit', shell: '/bin/bash', env: environment });
 };
 
 /**
@@ -68,7 +71,8 @@ const runDebug = (testNameOrPath?: string) => {
   console.log(`\n🐛 Debug mode activated for ${target}\n`);
   const testArg = testNameOrPath ? ` ${testNameOrPath}` : '';
   runCommandWithVcrEnv(
-    `vitest --disableConsoleIntercept=true --silent=false --no-file-parallelism --inspect-brk --root frontend --config vite.config.ts --no-coverage${testArg}`
+    `vitest --disableConsoleIntercept=true --silent=false --no-file-parallelism --inspect-brk --root frontend --config vite.config.ts --no-coverage${testArg}`,
+    { environment: withDebuggerAutoAttach(process.env) }
   );
 };
 
@@ -105,13 +109,13 @@ const runCoverage = (testFilePath?: string) => {
  * - <file-path>         - Run specific test file
  *
  * @example
- * yarn test:frontend
- * yarn test:frontend src/components/Button/Button.test.tsx
- * yarn test:frontend watch
- * yarn test:frontend watch src/hooks/useAuth.test.ts
- * yarn test:frontend debug src/services/api.test.ts
- * yarn test:frontend coverage
- * yarn test:frontend coverage src/utils/format.test.ts
+ * pnpm test:frontend
+ * pnpm test:frontend src/components/Button/Button.test.tsx
+ * pnpm test:frontend watch
+ * pnpm test:frontend watch src/hooks/useAuth.test.ts
+ * pnpm test:frontend debug src/services/api.test.ts
+ * pnpm test:frontend coverage
+ * pnpm test:frontend coverage src/utils/format.test.ts
  */
 const main = () => {
   const [firstArg, secondArg] = args;
@@ -136,10 +140,10 @@ const main = () => {
     console.error('  • coverage   - Run with coverage reports');
     console.error('  • <file-path>- Run specific test file\n');
     console.error('Examples:');
-    console.error('  yarn test:frontend');
-    console.error('  yarn test:frontend watch');
-    console.error('  yarn test:frontend debug src/test.ts');
-    console.error('  yarn test:frontend src/components/Button.test.tsx\n');
+    console.error('  pnpm test:frontend');
+    console.error('  pnpm test:frontend watch');
+    console.error('  pnpm test:frontend debug src/test.ts');
+    console.error('  pnpm test:frontend src/components/Button.test.tsx\n');
     process.exit(1);
   }
 

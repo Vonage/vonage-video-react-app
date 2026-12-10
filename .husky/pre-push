@@ -4,5 +4,17 @@ set -eu
 # Skip on CI
 [ -n "${CI:-}" ] && exit 0
 
+# Load nvm if available (needed for pnpm to be on PATH)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
 echo "🔍 Running tests before push..."
-yarn --silent test
+pnpm --silent test --reporter=dot
+
+if [ -f scripts/commonPackage/hash.ts ]; then
+  echo "🔍 Verifying @vonage/video-reference-apps-common source hash..."
+  pnpm nx run common:hash:check
+fi
+
+echo "🔍 Verifying docs/DEPENDENCIES.md matches package.json..."
+node scripts/generateDependenciesList.js --check

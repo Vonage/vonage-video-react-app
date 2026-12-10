@@ -23,7 +23,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": "libs/common",
-        "command": "vitest run"
+        "command": "vitest run --reporter=dot"
       },
       "configurations": {
         "coverage": {
@@ -36,6 +36,62 @@
       "options": {
         "cwd": "libs/common",
         "command": "tsc -p tsconfig.lib.json --pretty true --noEmit"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/common",
+        "command": "vite build"
+      }
+    },
+    "hash:update": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/common",
+        "command": "npx tsx ../../scripts/commonPackage/hash.ts update"
+      }
+    },
+    "hash:check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/common",
+        "command": "npx tsx ../../scripts/commonPackage/hash.ts check"
+      }
+    },
+    "version": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/common",
+        "command": "npx tsx ../../scripts/commonPackage/hash.ts version"
+      }
+    },
+    "version:check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/common",
+        "command": "npx tsx ../../scripts/commonPackage/checkVersionBump.ts"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/common",
+        "command": "npx tsx ../../scripts/commonPackage/publish.ts"
+      }
+    },
+    "publish:dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/common",
+        "command": "npx tsx scripts/publishPackage.dev.ts"
+      }
+    },
+    "externals": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/common",
+        "command": "npx tsx scripts/printExternals.ts"
       }
     }
   },

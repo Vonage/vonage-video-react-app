@@ -3,16 +3,21 @@ import { Video, type SingleArchiveResponse, ArchiveMode } from '@vonage/video';
 import { Auth } from '@vonage/auth';
 import jwt from 'jsonwebtoken';
 import VideoClient from '.';
-import { TokenRole } from '@api-lib/types';
+import { TokenRole, type VideoClientConfig } from '@api-lib/types';
+import { SessionKeyClaim } from '@common/constants';
+import { tryCatch } from '@common/execution';
 
 vi.mock('@vonage/video');
 vi.mock('@vonage/auth');
 
 describe('VideoClient', () => {
   const mockApiKey = 'test-api-key';
+  const mockSigningSecret = 'test-signing-secret';
   const mockApiSecret = 'test-api-secret';
   const mockSessionId = '1_MX4xMjM0NTY3OH4-VGh1IEZlYiAyNyAwODozMjozNCBQU1QgMjAyMH4wLjI0NDYxMjE';
-  const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockApiKey, { algorithm: 'HS256' });
+  const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockSigningSecret, {
+    algorithm: 'HS256',
+  });
 
   const expectedDecodedSession = {
     version: '1',
@@ -65,7 +70,9 @@ describe('VideoClient', () => {
       expect(result.sessionId).toBe(mockSessionId);
 
       // Verify a signed session key was generated containing the session ID
-      const decodedSessionKey = jwt.verify(result.sessionKey, mockApiKey) as { sessionId: string };
+      const decodedSessionKey = jwt.verify(result.sessionKey, mockSigningSecret) as {
+        sessionId: string;
+      };
       expect(decodedSessionKey.sessionId).toBe(mockSessionId);
 
       // Verify decoded session metadata from the session ID is included
@@ -89,7 +96,9 @@ describe('VideoClient', () => {
       expect(mocks.video.createSession).toHaveBeenCalledWith(sessionOptions);
       expect(result.sessionId).toBe(mockSessionId);
 
-      const decodedSessionKey = jwt.verify(result.sessionKey, mockApiKey) as { sessionId: string };
+      const decodedSessionKey = jwt.verify(result.sessionKey, mockSigningSecret) as {
+        sessionId: string;
+      };
       expect(decodedSessionKey.sessionId).toBe(mockSessionId);
     });
 
@@ -104,12 +113,40 @@ describe('VideoClient', () => {
 
       expect(result.roomName).toBe('my-room');
 
-      const decodedSessionKey = jwt.verify(result.sessionKey, mockApiKey) as {
+      const decodedSessionKey = jwt.verify(result.sessionKey, mockSigningSecret) as {
         sessionId: string;
         roomName: string;
       };
       expect(decodedSessionKey.sessionId).toBe(mockSessionId);
       expect(decodedSessionKey.roomName).toBe('my-room');
+    });
+
+    it('signs the schedule without nbf or exp, so the key decodes before its start', async () => {
+      expect.assertions(3);
+
+      const { videoClient, mocks } = createVideoClient();
+
+      mocks.video.createSession.mockResolvedValue({
+        sessionId: mockSessionId,
+      });
+
+      const startsAt = Date.now() + 60 * 60 * 1000;
+      const scheduleClaim = { startsAtMs: startsAt, endsAtMs: startsAt + 60 * 60 * 1000 };
+
+      const createdSession = await videoClient.createSession({
+        schedule: { startsAt, durationMinutes: 60 },
+      });
+      const { sessionKey } = createdSession;
+
+      expect(jwt.verify(sessionKey, mockSigningSecret)).toEqual({
+        sessionId: mockSessionId,
+        [SessionKeyClaim.schedule]: scheduleClaim,
+        iat: expect.any(Number),
+      });
+      expect(createdSession[SessionKeyClaim.schedule]).toEqual(scheduleClaim);
+      expect(videoClient.decodeSessionKey({ sessionKey })[SessionKeyClaim.schedule]).toEqual(
+        scheduleClaim
+      );
     });
 
     it('should handle errors from Vonage API', async () => {
@@ -119,6 +156,25 @@ describe('VideoClient', () => {
 
       await expect(videoClient.createSession()).rejects.toThrow('Failed to create session');
     });
+  });
+
+  it('createSessionAndJoin drops a schedule from the payload, so the key it signs has no schedule claim', async () => {
+    expect.assertions(1);
+
+    const { videoClient, mocks } = createVideoClient();
+
+    mocks.video.createSession.mockResolvedValue({
+      sessionId: mockSessionId,
+    });
+
+    const payloadFromLooseParse = {
+      roomName: 'my-room',
+      schedule: { startsAt: Date.now() + 60 * 60 * 1000, durationMinutes: 60 },
+    };
+
+    const { sessionKey } = await videoClient.createSessionAndJoin(payloadFromLooseParse);
+
+    expect(jwt.verify(sessionKey, mockSigningSecret)).not.toHaveProperty(SessionKeyClaim.schedule);
   });
 
   describe('decodeSessionId', () => {
@@ -252,6 +308,64 @@ describe('VideoClient', () => {
         videoClient.joinSession({ sessionKey: 'invalid' });
       }).toThrow();
     });
+
+    it('refuses a scheduled key before its start without issuing a token', () => {
+      const { videoClient, mocks } = createVideoClient();
+      const sessionKey = signScheduledSessionKey({
+        startsAt: Date.now() + 60 * 60 * 1000,
+        durationMinutes: 60,
+      });
+
+      const { error } = tryCatch(() => videoClient.joinSession({ sessionKey }));
+
+      expect(error).toMatchObject({ name: 'MeetingNotStartedError', statusCode: 403 });
+      expect(mocks.video.generateClientToken).not.toHaveBeenCalled();
+    });
+
+    it('refuses a scheduled key after its end without issuing a token', () => {
+      const { videoClient, mocks } = createVideoClient();
+      const sessionKey = signScheduledSessionKey({
+        startsAt: Date.now() - 2 * 60 * 60 * 1000,
+        durationMinutes: 60,
+      });
+
+      const { error } = tryCatch(() => videoClient.joinSession({ sessionKey }));
+
+      expect(error).toMatchObject({ name: 'MeetingEndedError', statusCode: 403 });
+      expect(mocks.video.generateClientToken).not.toHaveBeenCalled();
+    });
+
+    it('allows a join exactly at the scheduled start and refuses one exactly at the scheduled end', () => {
+      const { videoClient } = createVideoClient();
+      const startsAt = Math.floor(Date.now() / 1000) * 1000 + 60 * 60 * 1000;
+      const sessionKey = signScheduledSessionKey({ startsAt, durationMinutes: 60 });
+
+      vi.useFakeTimers({ now: startsAt });
+      const { error: errorAtStart } = tryCatch(() => videoClient.joinSession({ sessionKey }));
+      vi.setSystemTime(startsAt + 60 * 60 * 1000);
+      const { error: errorAtEnd } = tryCatch(() => videoClient.joinSession({ sessionKey }));
+      vi.useRealTimers();
+
+      expect(errorAtStart).toBeNull();
+      expect(errorAtEnd).toMatchObject({ name: 'MeetingEndedError', statusCode: 403 });
+    });
+
+    it('never issues a token that outlives the scheduled end', () => {
+      const { videoClient, mocks } = createVideoClient();
+      const startsAt = Date.now() - 10 * 60 * 1000;
+      const sessionKey = signScheduledSessionKey({ startsAt, durationMinutes: 60 });
+      const scheduleEndInSeconds = Math.floor(startsAt / 1000) + 60 * 60;
+
+      videoClient.joinSession({
+        sessionKey,
+        clientTokenOptions: { expireTime: Math.floor(Date.now() / 1000) + 24 * 60 * 60 },
+      });
+
+      expect(mocks.video.generateClientToken).toHaveBeenCalledWith(
+        mockSessionId,
+        expect.objectContaining({ expireTime: scheduleEndInSeconds })
+      );
+    });
   });
 
   describe('startArchive', () => {
@@ -321,6 +435,21 @@ describe('VideoClient', () => {
         })
       ).rejects.toThrow();
     });
+
+    it('refuses a scheduled key after its end without starting an archive', async () => {
+      const { videoClient, mocks } = createVideoClient();
+      const sessionKey = signScheduledSessionKey({
+        startsAt: Date.now() - 2 * 60 * 60 * 1000,
+        durationMinutes: 60,
+      });
+
+      const { error } = await tryCatch(() =>
+        videoClient.startArchive({ sessionKey, archiveOptions: {} })
+      );
+
+      expect(error).toMatchObject({ name: 'MeetingEndedError', statusCode: 403 });
+      expect(mocks.video.startArchive).not.toHaveBeenCalled();
+    });
   });
 
   describe('stopArchive', () => {
@@ -354,6 +483,19 @@ describe('VideoClient', () => {
           archiveId: 'archive-123',
         })
       ).rejects.toThrow();
+    });
+
+    it('refuses to stop an archive of another session', async () => {
+      const { videoClient, mocks } = createVideoClient();
+
+      mocks.video.getArchive.mockResolvedValue({ sessionId: 'another-session-id' });
+
+      const { error } = await tryCatch(() =>
+        videoClient.stopArchive({ sessionKey: mockSessionKey, archiveId: 'archive-123' })
+      );
+
+      expect(error).toMatchObject({ statusCode: 404 });
+      expect(mocks.video.stopArchive).not.toHaveBeenCalled();
     });
   });
 
@@ -499,15 +641,74 @@ describe('VideoClient', () => {
     });
   });
 
+  describe('constructor options', () => {
+    it('should reuse a provided Auth instance instead of building one', () => {
+      vi.clearAllMocks();
+
+      const providedAuth = Object.assign(Object.create(Auth.prototype), { apiKey: mockApiKey });
+      (Video as unknown as Mock).mockImplementation(() => ({}));
+
+      const videoClient = new VideoClient({
+        auth: providedAuth,
+        videoParams: {},
+        sessionSigning: { secret: mockSigningSecret },
+      });
+
+      expect(videoClient.auth).toBe(providedAuth);
+      expect(Auth).not.toHaveBeenCalled();
+    });
+
+    it('should use the configured session signing secret and algorithm', () => {
+      const { videoClient } = createVideoClient({
+        sessionSigning: { secret: 'explicit-secret', algorithm: 'HS512' },
+      });
+
+      expect(videoClient._sessionSigning).toEqual({
+        secret: 'explicit-secret',
+        algorithm: 'HS512',
+      });
+    });
+
+    it('should reject a config without a session signing secret', () => {
+      const configWithoutSigning = {
+        auth: { authType: 'apiKey', apiKey: mockApiKey, apiSecret: mockApiSecret },
+      } as VideoClientConfig;
+      expect(() => new VideoClient(configWithoutSigning)).toThrow('sessionSigning');
+    });
+
+    it('should resolve a function default against the payload', async () => {
+      const { videoClient, mocks } = createVideoClient({
+        handlersDefaults: {
+          startArchive: ({ sessionKey }: { sessionKey: string }) => ({
+            archiveOptions: { name: `archive-${sessionKey.length}` },
+          }),
+        },
+      });
+
+      mocks.video.startArchive.mockResolvedValue({ id: 'archive-id' } as SingleArchiveResponse);
+
+      await videoClient.startArchive({ sessionKey: mockSessionKey });
+
+      expect(mocks.video.startArchive).toHaveBeenCalledWith(mockSessionId, {
+        name: `archive-${mockSessionKey.length}`,
+      });
+    });
+  });
+
   /**
    * Helper function to create a VideoClient instance with mocked dependencies
    */
-  function createVideoClient(options?: { videoParams?: object }) {
+  function createVideoClient(options?: {
+    videoParams?: object;
+    sessionSigning?: VideoClientConfig['sessionSigning'];
+    handlersDefaults?: VideoClientConfig['handlersDefaults'];
+  }) {
     const mockVideoInstance = {
       createSession: vi.fn(),
       startArchive: vi.fn(),
       stopArchive: vi.fn(),
       searchArchives: vi.fn(),
+      getArchive: vi.fn().mockResolvedValue({ sessionId: mockSessionId }),
       startCaptions: vi.fn(),
       stopCaptions: vi.fn(),
       enableCaptions: vi.fn(),
@@ -527,6 +728,8 @@ describe('VideoClient', () => {
         apiSecret: mockApiSecret,
       },
       videoParams: options?.videoParams || {},
+      sessionSigning: options?.sessionSigning ?? { secret: mockSigningSecret },
+      ...(options?.handlersDefaults ? { handlersDefaults: options.handlersDefaults } : {}),
     });
 
     return {
@@ -536,5 +739,25 @@ describe('VideoClient', () => {
         auth: mockAuthInstance,
       },
     };
+  }
+
+  function signScheduledSessionKey({
+    startsAt,
+    durationMinutes,
+  }: {
+    startsAt: number;
+    durationMinutes: number;
+  }) {
+    return jwt.sign(
+      {
+        sessionId: mockSessionId,
+        [SessionKeyClaim.schedule]: {
+          startsAtMs: startsAt,
+          endsAtMs: startsAt + durationMinutes * 60 * 1000,
+        },
+      },
+      mockSigningSecret,
+      { algorithm: 'HS256' }
+    );
   }
 });

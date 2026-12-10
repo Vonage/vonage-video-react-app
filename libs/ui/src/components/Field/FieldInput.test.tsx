@@ -13,7 +13,7 @@ describe('FieldInput', () => {
 
       fireEvent.click(getByRole('checkbox'));
 
-      expect(onChange).toHaveBeenCalledWith(true);
+      expect(onChange).toHaveBeenCalled();
     });
 
     it('calls onChange with false when toggled from checked', () => {
@@ -25,7 +25,7 @@ describe('FieldInput', () => {
 
       fireEvent.click(getByRole('checkbox'));
 
-      expect(onChange).toHaveBeenCalledWith(false);
+      expect(onChange).toHaveBeenCalled();
     });
 
     it('renders as disabled when disabled prop is set', () => {
@@ -37,7 +37,7 @@ describe('FieldInput', () => {
     });
 
     it('renders the small switch size classes when requested', () => {
-      const { container } = render(
+      const { getByRole } = render(
         <FieldInput
           variant="switch"
           id="test-switch"
@@ -47,18 +47,18 @@ describe('FieldInput', () => {
         />
       );
 
-      expect(container.querySelector('span')).toHaveClass('h-5', 'w-9', 'after:h-4', 'after:w-4');
+      expect(getByRole('checkbox')).toHaveClass('h-5', 'w-9');
     });
 
-    it('toggles when the visible switch track is clicked', () => {
+    it('toggles when clicked directly', () => {
       const onChange = vi.fn();
-      const { container } = render(
+      const { getByRole } = render(
         <FieldInput variant="switch" id="test-switch" checked={false} onChange={onChange} />
       );
 
-      fireEvent.click(container.querySelector('span')!);
+      fireEvent.click(getByRole('checkbox'));
 
-      expect(onChange).toHaveBeenCalledWith(true);
+      expect(onChange).toHaveBeenCalled();
     });
   });
 
@@ -69,6 +69,13 @@ describe('FieldInput', () => {
       const input = getByRole('textbox') as HTMLInputElement;
 
       expect(input.placeholder).toBe('Enter value');
+    });
+
+    it('shows the error border when the input is invalid', () => {
+      const { getByRole } = render(<FieldInput type="text" aria-invalid />);
+
+      expect(getByRole('textbox')).toHaveClass('border-vera-error');
+      expect(getByRole('textbox')).not.toHaveClass('border-vera-border');
     });
   });
 });

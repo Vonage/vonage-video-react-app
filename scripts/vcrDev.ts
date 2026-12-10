@@ -1,15 +1,30 @@
 #!/usr/bin/env node
 import { execSync } from 'child_process';
+import findVcrDeployProblems from './vcr/findVcrDeployProblems';
 
 /**
  * Builds and deploys the backend to VCR dev instance.
  * Runs vcrBuild.dev.sh, then deploys using vcr CLI.
+ * Auth is always off: a personal instance has no registered redirect URI or cookie secret. The
+ * line appended to the bundled .env wins over the one copied from backend/.env.
  */
 function runDeploy() {
-  console.log('Deploying to VCR dev instance...');
-  execSync('sh vcrBuild.dev.sh && cd ./backend/dist && vcr deploy -f vcr-dev.yml && cd ../..', {
-    stdio: 'inherit',
-  });
+  const { errors, warnings } = findVcrDeployProblems();
+
+  warnings.forEach((warning) => console.warn(`⚠️  ${warning}`));
+
+  if (errors.length > 0) {
+    console.error('\n❌ Not deploying. Fix these first:\n');
+    errors.forEach((error) => console.error(`  • ${error}`));
+    console.error('');
+    process.exit(1);
+  }
+
+  console.log('Deploying to VCR dev instance (auth off)...');
+  execSync(
+    String.raw`AUTH_ENABLED=false bash vcrBuild.dev.sh && printf "\nAUTH_ENABLED='false'\n" >> ./backend/dist/.env && cd ./backend/dist && vcr deploy -f vcr-dev.yml && cd ../..`,
+    { stdio: 'inherit' }
+  );
 }
 
 /**
@@ -31,8 +46,8 @@ function runRemove() {
  * - rm/--rm: Remove VCR dev instance
  *
  * Usage:
- * - yarn vcr:dev        (deploy)
- * - yarn vcr:dev rm     (remove)
+ * - pnpm vcr:dev        (deploy)
+ * - pnpm vcr:dev rm     (remove)
  */
 function main() {
   const args = process.argv.slice(2);

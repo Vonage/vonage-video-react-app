@@ -1,67 +1,120 @@
-# Frontend Dependencies
+# Dependencies
 - [@emotion/css](https://www.npmjs.com/package/@emotion/css) The Next Generation of CSS-in-JS.
-- [@emotion/react](https://www.npmjs.com/package/@emotion/react) > Simple styling in React.
+- [@emotion/react](https://www.npmjs.com/package/@emotion/react)
 - [@emotion/styled](https://www.npmjs.com/package/@emotion/styled) styled API for emotion
-- [@mui/icons-material](https://www.npmjs.com/package/@mui/icons-material) Material Design icons distributed as SVG React components.
-- [@mui/joy](https://www.npmjs.com/package/@mui/joy) Joy UI is an open-source React component library that implements MUI's own design principles. It's comprehensive and can be used in production out of the box.
 - [@mui/material](https://www.npmjs.com/package/@mui/material) Material UI is an open-source React component library that implements Google's Material Design. It's comprehensive and can be used in production out of the box.
+- [@tanstack/react-query](https://www.npmjs.com/package/@tanstack/react-query) Hooks for managing, caching and syncing asynchronous and remote data in React
+- [@trpc/client](https://www.npmjs.com/package/@trpc/client) The tRPC client library
+- [@trpc/server](https://www.npmjs.com/package/@trpc/server) The tRPC server library
+- [@vonage/auth](https://www.npmjs.com/package/@vonage/auth) Vonage Auth Package adds the correct authentication headers to requests to Vonage API's
+- [@vonage/client-sdk-video](https://www.npmjs.com/package/@vonage/client-sdk-video) The OpenTok.js library lets you use OpenTok-powered video sessions on the web
+- [@vonage/server-sdk](https://www.npmjs.com/package/@vonage/server-sdk) Node.js Client for the Vonage API Platform
+- [@vonage/vcr-sdk](https://www.npmjs.com/package/@vonage/vcr-sdk)
+- [@vonage/video](https://www.npmjs.com/package/@vonage/video) Package to interact with the Vonage Video API (Not OpenTok Compatible)
+- [@vonage/video-client-network-test](https://www.npmjs.com/package/@vonage/video-client-network-test) Precall network test for applications using the Vonage Video API platform.
+- [@vonage/vivid](https://www.npmjs.com/package/@vonage/vivid)
+- [autolinker](https://www.npmjs.com/package/autolinker) Utility to automatically link the URLs, email addresses, phone numbers, hashtags, and mentions (Twitter, Instagram) in a given block of text/HTML
+- [axios](https://www.npmjs.com/package/axios) Promise based HTTP client for the browser and node.js
+- [classnames](https://www.npmjs.com/package/classnames) A simple utility for conditionally joining classNames together
+- [cors](https://www.npmjs.com/package/cors) Node.js CORS middleware
+- [dotenv](https://www.npmjs.com/package/dotenv) Loads environment variables from .env file
+- [easy-cancelable-promise](https://www.npmjs.com/package/easy-cancelable-promise) CancelablePromise is a Promise that can be canceled. It is a Promise that has a status property that can be '`pending`', '`resolved`', '`rejected`' or '`canceled`'. It has an onCancel method that allows you to register a callback that will be called when the promise is canceled. It has a cancel method that allows you to cancel the promise.
+- [events](https://www.npmjs.com/package/events) Node's event emitter for all engines.
+- [express](https://www.npmjs.com/package/express) Fast, unopinionated, minimalist web framework
+- [express-rate-limit](https://www.npmjs.com/package/express-rate-limit) Basic IP rate-limiting middleware for Express. Use to limit repeated requests to public APIs and/or endpoints such as password reset.
+- [form-data](https://www.npmjs.com/package/form-data) A library to create readable "multipart/form-data" streams. Can be used to submit forms and file uploads to other web applications.
+- [helmet](https://www.npmjs.com/package/helmet) help secure Express/Connect apps with various HTTP headers
+- [i18next](https://www.npmjs.com/package/i18next) i18next internationalization framework
+- [json-storage-formatter](https://www.npmjs.com/package/json-storage-formatter) Package for json stringify objects without losing data types
+- [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken) JSON Web Token implementation (symmetric and asymmetric)
+- [motion](https://www.npmjs.com/package/motion) An animation library for JavaScript and React.
+- [normalize-range](https://www.npmjs.com/package/normalize-range) Utility for normalizing a numeric range, with a wrapping function useful for polar coordinates
+- [opentok](https://www.npmjs.com/package/opentok) OpenTok server-side SDK
+- [opentok-jwt](https://www.npmjs.com/package/opentok-jwt) A library for generating OpenTok JWT tokens
+- [opentok-layout-js](https://www.npmjs.com/package/opentok-layout-js) Automatic layout of video elements (publisher and subscriber) minimising white-space for the OpenTok on WebRTC API. This is intended for use with the OpenTok on WebRTC JS API.
+- [opentok-solutions-logging](https://www.npmjs.com/package/opentok-solutions-logging) OpenTok Solutions analytics logging for JavaScript
+- [react](https://www.npmjs.com/package/react) React is a JavaScript library for building user interfaces.
+- [react-dom](https://www.npmjs.com/package/react-dom) React package for working with the DOM.
+- [react-global-state-hooks](https://www.npmjs.com/package/react-global-state-hooks) Shared React state with a useState-style API, selective subscriptions, actions, localStorage persistence and DevTools.
+- [react-i18next](https://www.npmjs.com/package/react-i18next) Internationalization for react done right. Using the i18next i18n ecosystem.
+- [react-router-dom](https://www.npmjs.com/package/react-router-dom) Declarative routing for React web applications
+- [react-syntax-highlighter](https://www.npmjs.com/package/react-syntax-highlighter) syntax highlighting component for react with prismjs or highlightjs ast using inline styles
+- [resize-observer-polyfill](https://www.npmjs.com/package/resize-observer-polyfill) A polyfill for the Resize Observer API
+- [status-code-enum](https://www.npmjs.com/package/status-code-enum) HTTP status codes as a TypeScript enum.
+- [tailwind-merge](https://www.npmjs.com/package/tailwind-merge) Merge Tailwind CSS classes without style conflicts
+- [tailwind-variants](https://www.npmjs.com/package/tailwind-variants) 🦄 Tailwindcss first-class variant API
+- [ua-parser-js](https://www.npmjs.com/package/ua-parser-js) Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent data. Supports browser & node.js environment
+- [zod](https://www.npmjs.com/package/zod) TypeScript-first schema declaration and validation library with static type inference
+
+# Development Dependencies
+- [@cspell/eslint-plugin](https://www.npmjs.com/package/@cspell/eslint-plugin) CSpell ESLint plugin
+- [@eslint/js](https://www.npmjs.com/package/@eslint/js) ESLint JavaScript language implementation
+- [@nx/eslint](https://www.npmjs.com/package/@nx/eslint) The ESLint plugin for Nx contains executors, generators and utilities used for linting JavaScript/TypeScript projects within an Nx workspace.
+- [@nx/eslint-plugin](https://www.npmjs.com/package/@nx/eslint-plugin) The eslint-plugin package is an ESLint plugin that contains a collection of recommended ESLint rule configurations which you can extend from in your own ESLint configs, as well as an Nx-specific lint rule called enforce-module-boundaries.
+- [@nx/js](https://www.npmjs.com/package/@nx/js) The JS plugin for Nx contains executors and generators that provide the best experience for developing JavaScript and TypeScript projects.
+- [@nx/react](https://www.npmjs.com/package/@nx/react) The React plugin for Nx contains executors and generators for managing React applications and libraries within an Nx workspace. It provides: - Integration with libraries such as Jest, Vitest, Playwright, Cypress, and Storybook. - Generators for applications, libraries, components, hooks, and more. - Library build support for publishing packages to npm or other registries. - Utilities for automatic workspace refactoring.
+- [@nx/vite](https://www.npmjs.com/package/@nx/vite) The Nx Plugin for building and testing applications using Vite
+- [@playwright/test](https://www.npmjs.com/package/@playwright/test) A high-level API to automate web browsers
 - [@rollup/plugin-replace](https://www.npmjs.com/package/@rollup/plugin-replace) Replace strings in files while bundling
+- [@storybook/react](https://www.npmjs.com/package/@storybook/react) Storybook React renderer
+- [@storybook/react-vite](https://www.npmjs.com/package/@storybook/react-vite) Storybook for React and Vite: Develop, document, and test UI components in isolation
+- [@tailwindcss/vite](https://www.npmjs.com/package/@tailwindcss/vite) A utility-first CSS framework for rapidly building custom user interfaces.
+- [@testing-library/dom](https://www.npmjs.com/package/@testing-library/dom) Simple and complete DOM testing utilities that encourage good testing practices.
 - [@testing-library/jest-dom](https://www.npmjs.com/package/@testing-library/jest-dom) Custom jest matchers to test the state of the DOM
 - [@testing-library/react](https://www.npmjs.com/package/@testing-library/react) Simple and complete React DOM testing utilities that encourage good testing practices.
 - [@testing-library/user-event](https://www.npmjs.com/package/@testing-library/user-event) Fire events the same way the user does
-- [@types/react-dom](https://www.npmjs.com/package/@types/react-dom) TypeScript definitions for react-dom
-- [@types/react-router-dom](https://www.npmjs.com/package/@types/react-router-dom) TypeScript definitions for react-router-dom
-- [@types/react](https://www.npmjs.com/package/@types/react) TypeScript definitions for react
-- [@types/ua-parser-js](https://www.npmjs.com/package/@types/ua-parser-js) TypeScript definitions for ua-parser-js
-- [@types/uuid](https://www.npmjs.com/package/@types/uuid) TypeScript definitions for uuid
-- [@vitejs/plugin-react](https://www.npmjs.com/package/@vitejs/plugin-react) The default Vite plugin for React projects.
-- [@vitest/coverage-v8](https://www.npmjs.com/package/@vitest/coverage-v8) V8 coverage provider for Vitest
-- [@vitest/ui](https://www.npmjs.com/package/@vitest/ui) UI for Vitest
-- [@vonage/client-sdk-video](https://www.npmjs.com/package/@vonage/client-sdk-video) The OpenTok.js library lets you use OpenTok-powered video sessions on the web
-- [@vonage/vcr-sdk](https://www.npmjs.com/package/@vonage/vcr-sdk) This is the Node.JS SDK for [Vonage Cloud Runtime](https://developer.vonage.com/cloud-runtime). To use it you will need a Vonage account. Sign up for free at [vonage.com](https://dashboard.nexmo.com/sign-up?utm_source=DEV_REL&utm_medium=github&utm_campaig
-- [autolinker](https://www.npmjs.com/package/autolinker) Utility to automatically link the URLs, email addresses, phone numbers, hashtags, and mentions (Twitter, Instagram) in a given block of text/HTML
-- [autoprefixer](https://www.npmjs.com/package/autoprefixer) Parse CSS and add vendor prefixes to CSS rules using values from the Can I Use website
-- [axios](https://www.npmjs.com/package/axios) Promise based HTTP client for the browser and node.js
-- [events](https://www.npmjs.com/package/events) Node's event emitter for all engines.
-- [jsdom](https://www.npmjs.com/package/jsdom) A JavaScript implementation of many web standards
-- [opentok-layout-js](https://www.npmjs.com/package/opentok-layout-js) Automatic layout of video elements (publisher and subscriber) minimising white-space for the OpenTok on WebRTC API. This is intended for use with the OpenTok on WebRTC JS API.
-- [opentok-solutions-logging](https://www.npmjs.com/package/opentok-solutions-logging) OpenTok Solutions analytics logging for JavaScript
-- [postcss](https://www.npmjs.com/package/postcss) Tool for transforming styles with JS plugins
-- [react-dom](https://www.npmjs.com/package/react-dom) React package for working with the DOM.
-- [react-router-dom](https://www.npmjs.com/package/react-router-dom) Declarative routing for React web applications
-- [react](https://www.npmjs.com/package/react) React is a JavaScript library for building user interfaces.
-- [resize-observer-polyfill](https://www.npmjs.com/package/resize-observer-polyfill) A polyfill for the Resize Observer API
-- [tailwindcss](https://www.npmjs.com/package/tailwindcss) A utility-first CSS framework for rapidly building custom user interfaces.
-- [typedoc](https://www.npmjs.com/package/typedoc) Create api documentation for TypeScript projects.
-- [ua-parser-js](https://www.npmjs.com/package/ua-parser-js) Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent & Client Hints data. Supports browser & node.js environment
-- [uuid](https://www.npmjs.com/package/uuid) RFC9562 UUIDs
-- [vite](https://www.npmjs.com/package/vite) Native-ESM powered web dev build tool
-- [vitest](https://www.npmjs.com/package/vitest) Next generation testing framework powered by Vite
-- [@tanstack/react-query](https://www.npmjs.com/package/@tanstack/react-query) Hooks for fetching, caching and updating asynchronous data in React
-
-# Backend Dependencies
-- [@jest/globals](https://www.npmjs.com/package/@jest/globals) 
-- [@types/body-parser](https://www.npmjs.com/package/@types/body-parser) TypeScript definitions for body-parser
 - [@types/cors](https://www.npmjs.com/package/@types/cors) TypeScript definitions for cors
 - [@types/express](https://www.npmjs.com/package/@types/express) TypeScript definitions for express
-- [@types/jest](https://www.npmjs.com/package/@types/jest) TypeScript definitions for jest
+- [@types/jsonwebtoken](https://www.npmjs.com/package/@types/jsonwebtoken) TypeScript definitions for jsonwebtoken
 - [@types/node](https://www.npmjs.com/package/@types/node) TypeScript definitions for node
 - [@types/opentok](https://www.npmjs.com/package/@types/opentok) TypeScript definitions for opentok
+- [@types/react](https://www.npmjs.com/package/@types/react) TypeScript definitions for react
+- [@types/react-dom](https://www.npmjs.com/package/@types/react-dom) TypeScript definitions for react-dom
+- [@types/react-syntax-highlighter](https://www.npmjs.com/package/@types/react-syntax-highlighter) TypeScript definitions for react-syntax-highlighter
 - [@types/supertest](https://www.npmjs.com/package/@types/supertest) TypeScript definitions for supertest
-- [@vonage/auth](https://www.npmjs.com/package/@vonage/auth) Vonage Auth Package adds the correct authentication headers to requests to Vonage API's
-- [@vonage/server-sdk](https://www.npmjs.com/package/@vonage/server-sdk) Node.js Client for the Vonage API Platform
-- [@vonage/vcr-sdk](https://www.npmjs.com/package/@vonage/vcr-sdk) This is the Node.JS SDK for [Vonage Cloud Runtime](https://developer.vonage.com/cloud-runtime). To use it you will need a Vonage account. Sign up for free at [vonage.com](https://dashboard.nexmo.com/sign-up?utm_source=DEV_REL&utm_medium=github&utm_campaig
-- [@vonage/video](https://www.npmjs.com/package/@vonage/video) Package to interact with the Vonage Video API (Not OpenTok Compatible)
-- [axios](https://www.npmjs.com/package/axios) Promise based HTTP client for the browser and node.js
-- [body-parser](https://www.npmjs.com/package/body-parser) Node.js body parsing middleware
-- [cors](https://www.npmjs.com/package/cors) Node.js CORS middleware
-- [dotenv](https://www.npmjs.com/package/dotenv) Loads environment variables from .env file
-- [express](https://www.npmjs.com/package/express) Fast, unopinionated, minimalist web framework
-- [form-data](https://www.npmjs.com/package/form-data) A library to create readable "multipart/form-data" streams. Can be used to submit forms and file uploads to other web applications.
-- [jest](https://www.npmjs.com/package/jest) Delightful JavaScript Testing.
-- [opentok](https://www.npmjs.com/package/opentok) OpenTok server-side SDK
+- [@types/ua-parser-js](https://www.npmjs.com/package/@types/ua-parser-js) TypeScript definitions for ua-parser-js
+- [@typescript-eslint/eslint-plugin](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) TypeScript plugin for ESLint
+- [@typescript-eslint/parser](https://www.npmjs.com/package/@typescript-eslint/parser) An ESLint custom parser which leverages TypeScript ESTree
+- [@vitejs/plugin-react](https://www.npmjs.com/package/@vitejs/plugin-react) The default Vite plugin for React projects
+- [@vitejs/plugin-react-swc](https://www.npmjs.com/package/@vitejs/plugin-react-swc) Speed up your Vite dev server with SWC
+- [@vitest/coverage-v8](https://www.npmjs.com/package/@vitest/coverage-v8) V8 coverage provider for Vitest
+- [@vitest/ui](https://www.npmjs.com/package/@vitest/ui) UI for Vitest
+- [ajv](https://www.npmjs.com/package/ajv) Another JSON Schema Validator
+- [ajv-formats](https://www.npmjs.com/package/ajv-formats) Format validation for Ajv v7+
+- [concurrently](https://www.npmjs.com/package/concurrently) Run commands concurrently
+- [copy-webpack-plugin](https://www.npmjs.com/package/copy-webpack-plugin) Copy files && directories with webpack
+- [eslint](https://www.npmjs.com/package/eslint) An AST-based pattern checker for JavaScript.
+- [eslint-config-prettier](https://www.npmjs.com/package/eslint-config-prettier) Turns off all rules that are unnecessary or might conflict with Prettier.
+- [eslint-import-resolver-node](https://www.npmjs.com/package/eslint-import-resolver-node) Node default behavior import resolution plugin for eslint-plugin-import.
+- [eslint-import-resolver-typescript](https://www.npmjs.com/package/eslint-import-resolver-typescript) This plugin adds `TypeScript` support to `eslint-plugin-import`
+- [eslint-plugin-import](https://www.npmjs.com/package/eslint-plugin-import) Import with sanity.
+- [eslint-plugin-jsx-a11y](https://www.npmjs.com/package/eslint-plugin-jsx-a11y) Static AST checker for accessibility rules on JSX elements.
+- [eslint-plugin-prettier](https://www.npmjs.com/package/eslint-plugin-prettier) Runs prettier as an eslint rule
+- [eslint-plugin-react](https://www.npmjs.com/package/eslint-plugin-react) React specific linting rules for ESLint
+- [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks) ESLint rules for React Hooks
+- [eslint-plugin-react-refresh](https://www.npmjs.com/package/eslint-plugin-react-refresh) Validate that your components can safely be updated with Fast Refresh
+- [eslint-plugin-tailwindcss](https://www.npmjs.com/package/eslint-plugin-tailwindcss) Rules enforcing best practices while using Tailwind CSS
+- [husky](https://www.npmjs.com/package/husky) Modern native Git hooks
+- [jiti](https://www.npmjs.com/package/jiti) Runtime typescript and ESM support for Node.js
+- [jsdom](https://www.npmjs.com/package/jsdom) A JavaScript implementation of many web standards
+- [license-checker](https://www.npmjs.com/package/license-checker) Check license info for a package
+- [minimatch](https://www.npmjs.com/package/minimatch) a glob matcher in javascript
+- [nodemon](https://www.npmjs.com/package/nodemon) Simple monitor script for use during development of a Node.js app.
+- [nx](https://www.npmjs.com/package/nx) The core Nx plugin contains the core functionality of Nx like the project graph, nx commands and task orchestration.
+- [prettier](https://www.npmjs.com/package/prettier) Prettier is an opinionated code formatter
+- [storybook](https://www.npmjs.com/package/storybook) Storybook: Develop, document, and test UI components in isolation
 - [supertest](https://www.npmjs.com/package/supertest) SuperAgent driven library for testing HTTP servers
-- [ts-jest](https://www.npmjs.com/package/ts-jest) A Jest transformer with source map support that lets you use Jest to test projects written in TypeScript
+- [tailwindcss](https://www.npmjs.com/package/tailwindcss) A utility-first CSS framework for rapidly building custom user interfaces.
+- [terser](https://www.npmjs.com/package/terser) JavaScript parser, mangler/compressor and beautifier toolkit for ES6+
+- [ts-loader](https://www.npmjs.com/package/ts-loader) TypeScript loader for webpack
+- [tslib](https://www.npmjs.com/package/tslib) Runtime library for TypeScript helper functions
 - [tsx](https://www.npmjs.com/package/tsx) TypeScript Execute (tsx): Node.js enhanced with esbuild to run TypeScript & ESM files
-- [express-rate-limit](https://www.npmjs.com/package/express-rate-limit) Basic IP rate-limiting middleware for Express. Use to limit repeated requests to public APIs and/or endpoints such as password reset.
-- [helmet](https://www.npmjs.com/package/helmet) Helmet helps you secure your Express apps by setting various HTTP headers. It's not a silver bullet, but it can help!
+- [typedoc](https://www.npmjs.com/package/typedoc) Create api documentation for TypeScript projects.
+- [typescript](https://www.npmjs.com/package/typescript) TypeScript is a language for application scale JavaScript development
+- [typescript-eslint](https://www.npmjs.com/package/typescript-eslint) Tooling which enables you to use TypeScript with ESLint
+- [vite](https://www.npmjs.com/package/vite) Native-ESM powered web dev build tool
+- [vite-plugin-checker](https://www.npmjs.com/package/vite-plugin-checker) Vite plugin that runs TypeScript type checker on a separate process.
+- [vite-plugin-dts](https://www.npmjs.com/package/vite-plugin-dts)
+- [vitest](https://www.npmjs.com/package/vitest) Next generation testing framework powered by Vite
+- [webpack](https://www.npmjs.com/package/webpack) Packs ECMAScript/CommonJs/AMD modules for the browser. Allows you to split your codebase into multiple bundles, which can be loaded on demand. Supports loaders to preprocess files, i.e. json, jsx, es7, css, less, ... and your custom stuff.
+- [webpack-cli](https://www.npmjs.com/package/webpack-cli) CLI for webpack & friends

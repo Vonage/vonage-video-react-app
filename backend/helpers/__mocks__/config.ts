@@ -1,18 +1,20 @@
-import { jest } from '@jest/globals';
+import { vi } from 'vitest';
 
-const mockOpentokConfig = () => {
+const mockVonageConfig = () => {
   return {
-    default: jest.fn().mockImplementation(() => {
+    default: vi.fn().mockImplementation(() => {
       return {
         apiKey: 'test-api-key',
         apiSecret: 'test-api-secret',
         applicationId: 'test-application-id',
         privateKey: 'test-private-key',
-        provider: 'opentok',
+        provider: 'vonage',
+        sessionKeySecret: process.env.SESSION_KEY_SECRET,
         gollumUrl: 'https://example.com',
         loggerVerbose: false,
+        authEnabled: false,
       };
     }),
   };
 };
-export default mockOpentokConfig;
+export default mockVonageConfig;

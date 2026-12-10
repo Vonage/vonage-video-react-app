@@ -5,8 +5,8 @@ set -e
 source ./env.sh
 
 # run install skipping post install script which requires husky
-yarn install --production=false --ignore-scripts --frozen-lockfile
-yarn build
+pnpm install --prod=false --ignore-scripts --frozen-lockfile
+pnpm build
 
 # copy VCR manifest to the build output (FAIL if missing)
 if [ -f ./vcr-gha.yml ]; then

@@ -13,10 +13,10 @@ function runCommand(command: string): void {
 }
 
 /**
- * Runs both frontend and backend in development mode.
+ * Runs frontend, backend and the local OIDC provider in development mode.
  */
 function devAll(): void {
-  runCommand("concurrently 'nx run frontend:dev' 'nx run backend:dev'");
+  runCommand("concurrently 'nx run frontend:dev' 'nx run backend:dev' 'nx run local-oidc:dev'");
 }
 
 /**
@@ -51,14 +51,16 @@ function devBackendDebugWait(): void {
  * Runs frontend in dev mode and backend in debug mode (node --inspect on port 9229).
  */
 function devDebug(): void {
-  runCommand("concurrently 'nx run frontend:dev' 'nx run backend:debug'");
+  runCommand("concurrently 'nx run frontend:dev' 'nx run backend:debug' 'nx run local-oidc:dev'");
 }
 
 /**
  * Runs frontend in dev mode and backend in debug mode with --inspect-brk (waits for debugger).
  */
 function devDebugWait(): void {
-  runCommand("concurrently 'nx run frontend:dev' 'nx run backend:debug:wait'");
+  runCommand(
+    "concurrently 'nx run frontend:dev' 'nx run backend:debug:wait' 'nx run local-oidc:dev'"
+  );
 }
 
 /**
@@ -85,15 +87,15 @@ function devRoom(): void {
  * - room: Run Storybook focused on VeraRoom component and backend dev server
  *
  * Usage:
- * - yarn dev           (run frontend and backend)
- * - yarn dev frontend  (run only frontend)
- * - yarn dev backend             (run only backend)
- * - yarn dev backend debug      (run only backend with --inspect on port 9229)
- * - yarn dev backend debug wait (run only backend with --inspect-brk, waits for debugger)
- * - yarn dev debug              (run frontend + backend with --inspect on port 9229)
- * - yarn dev debug wait         (run frontend + backend with --inspect-brk, waits for debugger)
- * - yarn dev room         (run VeraRoom Storybook and backend)
- * - yarn dev studio       (run Vera Studio + backend + frontend Storybook)
+ * - pnpm dev           (run frontend and backend)
+ * - pnpm dev frontend  (run only frontend)
+ * - pnpm dev backend             (run only backend)
+ * - pnpm dev backend debug      (run only backend with --inspect on port 9229)
+ * - pnpm dev backend debug wait (run only backend with --inspect-brk, waits for debugger)
+ * - pnpm dev debug              (run frontend + backend with --inspect on port 9229)
+ * - pnpm dev debug wait         (run frontend + backend with --inspect-brk, waits for debugger)
+ * - pnpm dev room         (run VeraRoom Storybook and backend)
+ * - pnpm dev studio       (run Vera Studio + backend + frontend Storybook)
  */
 function main(): void {
   const [target, subTarget] = args;

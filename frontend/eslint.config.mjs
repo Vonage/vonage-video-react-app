@@ -17,6 +17,16 @@ export default [
     settings: {
       tailwindcss: {
         config: path.join(__dirname, 'src/css/index.css'),
+        callees: ['twMerge', 'cn', 'classNames', 'tv', 'extendTailwindMerge', 'mergeFieldClasses'],
+        ignoredKeys: ['compoundVariants', 'defaultVariants', 'classGroups'],
+        cssFiles: [
+          '**/*.css',
+          '!**/node_modules',
+          '!**/.*',
+          '!**/dist',
+          '!**/build',
+          '!.worktrees',
+        ],
       },
     },
     rules: {
@@ -25,12 +35,13 @@ export default [
         'error',
         {
           whitelist: [
-            'bg-primary-dark',
-            'text-darkGray',
+            // allow component names to be used as class names
+            // this helps to identify components in the DOM
+            '^[A-Z][A-Za-z0-9_-]*$',
+
             'publisher',
             'subscriber',
             'screen-subscriber',
-            'bg-notVeryGray-100',
           ],
         },
       ],

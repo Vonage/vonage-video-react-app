@@ -5,9 +5,12 @@ const ENTRY_EXPIRATION_TIME = 60 * 60 * 4; // 4 hours in seconds
 
 enum StorageResource {
   SessionKeyByRoomName = 'sessionKey',
+  SessionKeyCandidatesByRoomName = 'sessionKeyCandidates',
+  SessionKeyBySessionId = 'sessionKeyById',
   CaptionsId = 'captionsId',
-  CaptionsUserCount = 'captionsUserCount',
   ArchiveIds = 'archiveIds',
+  ServerRotationPending = 'serverRotationPending',
+  TranscriptionWithSummary = 'transcriptionWithSummary',
 }
 
 function makeKey(resource: StorageResource, id: string): string {
@@ -16,11 +19,21 @@ function makeKey(resource: StorageResource, id: string): string {
 
 class VcrSessionStorage implements SessionStorage {
   dbState = vcr.getInstanceState();
-  private async setKeyExpiry(key: string): Promise<void> {
+  private async setKeyExpiry(
+    key: string,
+    expirationTime: number = ENTRY_EXPIRATION_TIME
+  ): Promise<void> {
     // if you try to access a room after the expiry time, you will land on a different session.
-    await this.dbState.expire(key, ENTRY_EXPIRATION_TIME);
+    await this.dbState.expire(key, expirationTime);
   }
   async getSessionKeyByRoomName({ roomName }: { roomName: string }): Promise<string | null> {
+    const candidatesKey = makeKey(StorageResource.SessionKeyCandidatesByRoomName, roomName);
+    const [claimedSessionKey] = await this.dbState.listRange<string>(candidatesKey, 0, 0);
+    if (claimedSessionKey) {
+      await this.setKeyExpiry(candidatesKey);
+      return claimedSessionKey;
+    }
+
     const key = makeKey(StorageResource.SessionKeyByRoomName, roomName);
     const session: string | null = await this.dbState.get(key);
     if (!session) {
@@ -32,19 +45,49 @@ class VcrSessionStorage implements SessionStorage {
     return session;
   }
 
+  async getSessionKeyBySessionId({ sessionId }: { sessionId: string }): Promise<string | null> {
+    const key = makeKey(StorageResource.SessionKeyBySessionId, sessionId);
+    const sessionKey: string | null = await this.dbState.get(key);
+    return sessionKey ?? null;
+  }
+
   async setSession({
+    roomName,
+    sessionKey,
+    sessionId,
+  }: {
+    roomName?: string;
+    sessionKey: string;
+    sessionId: string;
+  }): Promise<void> {
+    if (roomName) {
+      const candidatesKey = makeKey(StorageResource.SessionKeyCandidatesByRoomName, roomName);
+      await this.dbState.listPrepend(candidatesKey, sessionKey);
+      await this.dbState.listTrim(candidatesKey, 0, 0);
+      await this.setKeyExpiry(candidatesKey);
+    }
+
+    const sessionIdKey = makeKey(StorageResource.SessionKeyBySessionId, sessionId);
+    await this.dbState.set(sessionIdKey, sessionKey);
+    await this.setKeyExpiry(sessionIdKey);
+  }
+
+  /** Appending to a State list is atomic, so every pod reads the same first candidate after its own append. */
+  async claimSessionKeyForRoomName({
     roomName,
     sessionKey,
   }: {
     roomName: string;
     sessionKey: string;
-    sessionId: string;
-  }): Promise<void> {
-    const key = makeKey(StorageResource.SessionKeyByRoomName, roomName);
-    await this.dbState.set(key, sessionKey);
-    // setting expiry on the set command in case the room is
-    // created before hand but never accessed.
-    await this.setKeyExpiry(key);
+  }): Promise<string> {
+    const candidatesKey = makeKey(StorageResource.SessionKeyCandidatesByRoomName, roomName);
+    const candidatesCount = await this.dbState.listAppend(candidatesKey, sessionKey);
+    const isFirstCandidate = Number(candidatesCount) === 1;
+    if (isFirstCandidate) await this.setKeyExpiry(candidatesKey);
+
+    await this.dbState.listTrim(candidatesKey, 0, 0);
+    const [claimedSessionKey] = await this.dbState.listRange<string>(candidatesKey, 0, 0);
+    return claimedSessionKey;
   }
 
   async setCaptionsId({
@@ -70,36 +113,6 @@ class VcrSessionStorage implements SessionStorage {
     return captionsId ?? null;
   }
 
-  async incrementCaptionsUserCount({ sessionKey }: { sessionKey: string }): Promise<number> {
-    const key = makeKey(StorageResource.CaptionsUserCount, sessionKey);
-    const currentCaptionsUsersCount = await this.dbState.get(key);
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
-    const newCaptionsUsersCount = currentCaptionsUsersCount ? currentCaptionsUsersCount + 1 : 1;
-    await this.dbState.set(key, newCaptionsUsersCount);
-    await this.setKeyExpiry(key);
-
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-    return newCaptionsUsersCount;
-  }
-
-  async decrementCaptionsUserCount({ sessionKey }: { sessionKey: string }): Promise<number> {
-    const key = makeKey(StorageResource.CaptionsUserCount, sessionKey);
-    const currentCaptionsUsersCount = await this.dbState.get(key);
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    const newCaptionsUsersCount = currentCaptionsUsersCount ? currentCaptionsUsersCount - 1 : 0;
-    if (newCaptionsUsersCount < 0) {
-      await this.dbState.delete(key);
-      return 0;
-    }
-    await this.dbState.set(key, newCaptionsUsersCount);
-    await this.setKeyExpiry(key);
-
-    return newCaptionsUsersCount;
-  }
-
   async setArchiveIds({
     sessionId,
     archiveIds,
@@ -116,6 +129,46 @@ class VcrSessionStorage implements SessionStorage {
     const key = makeKey(StorageResource.ArchiveIds, sessionId);
     const archiveIds: string[] | null = await this.dbState.get(key);
     return archiveIds ?? [];
+  }
+
+  async setServerRotationPending({
+    sessionId,
+    pending,
+  }: {
+    sessionId: string;
+    pending: number;
+  }): Promise<void> {
+    const key = makeKey(StorageResource.ServerRotationPending, sessionId);
+    if (pending <= 0) {
+      await this.dbState.delete(key);
+      return;
+    }
+    await this.dbState.set(key, String(pending));
+    await this.dbState.expire(key, 30);
+  }
+
+  async getServerRotationPending({ sessionId }: { sessionId: string }): Promise<number> {
+    const key = makeKey(StorageResource.ServerRotationPending, sessionId);
+    const value: string | null = await this.dbState.get(key);
+    return value ? Number.parseInt(value, 10) : 0;
+  }
+
+  async setTranscriptionWithSummary({
+    sessionId,
+    withSummary,
+  }: {
+    sessionId: string;
+    withSummary: boolean;
+  }): Promise<void> {
+    const key = makeKey(StorageResource.TranscriptionWithSummary, sessionId);
+    await this.dbState.set(key, String(withSummary));
+    await this.setKeyExpiry(key);
+  }
+
+  async getTranscriptionWithSummary({ sessionId }: { sessionId: string }): Promise<boolean> {
+    const key = makeKey(StorageResource.TranscriptionWithSummary, sessionId);
+    const value: string | null = await this.dbState.get(key);
+    return value !== 'false';
   }
 }
 export default VcrSessionStorage;
