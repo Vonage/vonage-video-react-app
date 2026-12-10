@@ -5,6 +5,9 @@ import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import VividIcon from '@ui/components/VividIcon';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 /**
  * ChatInput component
@@ -82,7 +85,7 @@ const ChatInput = (): ReactElement => {
                   name="message-sent-solid"
                   customSize={-5}
                   style={{ color: text === '' ? 'var(--vera-disabled)' : 'var(--vera-primary)' }}
-                  data-testid="SendIcon"
+                  data-testid={testIds.sendIcon}
                 />
               </IconButton>
             </InputAdornment>
