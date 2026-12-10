@@ -1,0 +1,20 @@
+specs/app-config.schema.json
+  s_86d12f6c2f016d::t_a56c488df2e270 6
+  s_86d12f6c2f016d::t_6af42f98effaa8 181-183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "70f464b5dc4ae44efa9f31c44453f2da003565ee",
+  "prompts": {},
+  "sessions": {
+    "s_86d12f6c2f016d": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_4cda5cff-8a80-409e-bd3b-030d953fbbbe",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

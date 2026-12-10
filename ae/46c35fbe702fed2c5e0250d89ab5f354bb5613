@@ -1,0 +1,20 @@
+integration-tests/fixtures/testWithLogging.ts
+  h_9cf21c851a7c99 44
+integration-tests/tests/advancedSettingsAppliedBehaviour.spec.ts
+  h_9cf21c851a7c99 3-9,13-21,42-43,51,115,117,119,121,141,149
+integration-tests/tests/utils.ts
+  h_9cf21c851a7c99 63-114
+integration-tests/tests/videoFeatures.spec.ts
+  h_9cf21c851a7c99 4-10,94,110,129,135,150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ae46c35fbe702fed2c5e0250d89ab5f354bb5613",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
