@@ -21,7 +21,7 @@ import { notifications$ } from '@core/stores';
 import resolveScreenSharePreferredVideoCodecs from './helpers/resolveScreenSharePreferredVideoCodecs';
 import { AdvancedSettingsScreenShareSurface } from '@components/AdvancedSettingsDialog/schemas';
 
-type ScreenShare = InferAPI<typeof screenShare$>;
+export type ScreenShareAPI = InferAPI<typeof screenShare$>;
 
 const screenShare$ = createContext(initialState, {
   metadata: {
@@ -30,30 +30,17 @@ const screenShare$ = createContext(initialState, {
   },
   callbacks: {
     // Removes the screenshareStreamCreated listener if the provider unmounts mid-share
-    onMounted: function trackScreenshareListenerLifecycle({ actions }) {
+    onMounted: function trackScreenshareListenerLifecycle(storeTools) {
       return function removeScreenshareListenerOnUnmount() {
-        actions.removeScreenshareStreamCreatedListener();
+        removeScreenshareStreamCreatedListener(storeTools);
       };
     },
   },
   actions: {
-    // Every path that ends a local screen share goes through here or unpublishScreenshare, so the
-    // listener is never left behind (and never stacked on the next share).
-    removeScreenshareStreamCreatedListener: () => {
-      return ({ metadata, actions }) => {
-        const actions$ = actions as ScreenShare['actions'];
-
-        metadata.session.vonageVideoClient?.off(
-          'screenshareStreamCreated',
-          actions$.handleStreamCreated
-        );
-      };
-    },
-
-    onScreenShareStopped: function (this: ScreenShare['actions']) {
-      return ({ setState, actions }) => {
-        const actions$ = actions as ScreenShare['actions'];
-        actions$.removeScreenshareStreamCreatedListener();
+    onScreenShareStopped: function (this: ScreenShareAPI['actions']) {
+      return (storeTools) => {
+        const { setState } = storeTools;
+        removeScreenshareStreamCreatedListener(storeTools);
 
         setState((state) => ({
           ...state,
@@ -66,12 +53,12 @@ const screenShare$ = createContext(initialState, {
     },
 
     unpublishScreenshare: () => {
-      return ({ getState, metadata, setState, actions }) => {
+      return (storeTools) => {
+        const { getState, metadata, setState } = storeTools;
         const { publisher } = getState();
         if (!publisher) return;
 
-        const actions$ = actions as ScreenShare['actions'];
-        actions$.removeScreenshareStreamCreatedListener();
+        removeScreenshareStreamCreatedListener(storeTools);
 
         const { session } = metadata;
 
@@ -87,7 +74,7 @@ const screenShare$ = createContext(initialState, {
 
     handleStreamCreated: () => {
       return (props) => {
-        const actions = props.actions as ScreenShare['actions'];
+        const actions = props.actions as ScreenShareAPI['actions'];
         actions.unpublishScreenshare();
       };
     },
@@ -96,7 +83,7 @@ const screenShare$ = createContext(initialState, {
       return async ({ getState, metadata, setState, actions }) => {
         const { user, session } = metadata;
         const { vonageVideoClient, publish } = session;
-        const actions$ = actions as ScreenShare['actions'];
+        const actions$ = actions as ScreenShareAPI['actions'];
 
         if (!vonageVideoClient) return;
 
@@ -299,3 +286,12 @@ export default Object.assign(screenShare$, {
     (state) => state.screenshareVideoElement
   ),
 });
+
+function removeScreenshareStreamCreatedListener({
+  metadata,
+  actions,
+}: Pick<ScreenShareAPI, 'metadata'> & { actions: unknown }) {
+  const { handleStreamCreated } = actions as ScreenShareAPI['actions'];
+
+  metadata.session.vonageVideoClient?.off('screenshareStreamCreated', handleStreamCreated);
+}
