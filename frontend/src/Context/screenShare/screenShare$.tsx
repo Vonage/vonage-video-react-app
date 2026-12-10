@@ -21,7 +21,7 @@ import { notifications$ } from '@core/stores';
 import resolveScreenSharePreferredVideoCodecs from './helpers/resolveScreenSharePreferredVideoCodecs';
 import { AdvancedSettingsScreenShareSurface } from '@components/AdvancedSettingsDialog/schemas';
 
-export type ScreenShareAPI = InferAPI<typeof screenShare$>;
+type ScreenShareAPI = InferAPI<typeof screenShare$>;
 
 const screenShare$ = createContext(initialState, {
   metadata: {
@@ -185,6 +185,8 @@ const screenShare$ = createContext(initialState, {
             actions$.onScreenShareStopped();
           });
 
+          vonageVideoClient?.on('screenshareStreamCreated', actions$.handleStreamCreated);
+
           // Publishing the screen sharing stream
           try {
             await idempotentCallbackWithRetry(() => publish(publisher), {
@@ -220,8 +222,6 @@ const screenShare$ = createContext(initialState, {
               })
             );
           }
-
-          vonageVideoClient?.on('screenshareStreamCreated', actions$.handleStreamCreated);
 
           return;
         }
