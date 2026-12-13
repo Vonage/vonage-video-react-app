@@ -1,0 +1,2010 @@
+frontend/src/Context/screenShare/screenShare$.test.tsx
+  s_f66479d892b10f::t_2396591a830d4b 41,48-52,54-59,61,64,74,78,85-89,91-96,98,102,106,123-127,129-133,135,138,148,155-159,161-166,168,171,176,179,181,186,193-197,199-204,206,209,214,217,219,223,230-234,236-241,243,246,251,254,256,262,264,270,277-281,283-288,290,293,306,309,311,315,322-326,328-333,335,338,341,350-354,356-360,362,365,373,383-387,389-394,396,399,413,415-450,458-462,464-468,470,473,481
+  s_f66479d892b10f::t_0129dc09226d2b 40
+  s_f66479d892b10f::t_40b3953af7b059 62-63
+  s_f66479d892b10f::t_d3f6073c5a7ee1 71-73
+  s_f66479d892b10f::t_de28affcc3c59c 99-101
+  s_f66479d892b10f::t_41272a182cc2a1 104-105
+  s_f66479d892b10f::t_b86fb6c33dc51e 107-109,120-122
+  s_f66479d892b10f::t_2e929c1cbc88dd 128
+  s_f66479d892b10f::t_98e7d7fe0a577e 134
+  s_f66479d892b10f::t_ed8566a11228a0 136-137
+  s_f66479d892b10f::t_7d3dc5294f934d 139-141,145-147
+  s_f66479d892b10f::t_8fb8d7074bc7ec 169-170
+  s_f66479d892b10f::t_455a6f15b0b18f 183-185
+  s_f66479d892b10f::t_510e947d950e91 207-208
+  s_f66479d892b10f::t_1d965da7642ec2 221-222
+  s_f66479d892b10f::t_bd5d28ca992745 244-245
+  s_f66479d892b10f::t_e289089e1ff00b 267-269
+  s_f66479d892b10f::t_8808b19426b375 291-292
+  s_f66479d892b10f::t_fef39652b60080 313-314
+  s_f66479d892b10f::t_3b86bfbf5fb198 336-337
+  s_f66479d892b10f::t_b7849640f7f435 342-344,347-349
+  s_f66479d892b10f::t_2c04c0b4ae9599 355
+  s_f66479d892b10f::t_be63399eaa7df8 361
+  s_f66479d892b10f::t_826d4321c5cc70 363-364
+  s_f66479d892b10f::t_68eded4e0854fa 366-368,370-372
+  s_f66479d892b10f::t_2fd1c7d96d1822 374-376,380-382
+  s_f66479d892b10f::t_05acc37679da6e 388
+  s_f66479d892b10f::t_d490388380bc7f 395
+  s_f66479d892b10f::t_f6fb65cfd8493d 397-398
+  s_f66479d892b10f::t_7cb7a743f14a02 400-402,410-412
+  s_f66479d892b10f::t_1b5cee8c404ef8 414
+  s_f66479d892b10f::t_b9f737cba8e987 451-453,455-457
+  s_f66479d892b10f::t_b4e857d99b7856 463
+  s_f66479d892b10f::t_ea1ab8a012f180 469
+  s_f66479d892b10f::t_3b4549732c6897 471-472
+  s_f66479d892b10f::t_cbe5b7c1141cb7 474-476,478-480
+  h_737cf808c1c597 1,8-12,18,26,66-70,110-119,142-144,258-260,266,317,345-346,369,377-379,403-409,454,477,487-488,491-496,498,502-503,509
+frontend/src/Context/screenShare/screenShare$.tsx
+  h_737cf808c1c597 69,72-74,242
+  s_f66479d892b10f::t_e1ce1c55e4bd49 30-57,65-66,85-86,92-93,99,243-245,287
+  s_f66479d892b10f::t_c1fc0bd629acf0 27-29
+  s_f66479d892b10f::t_1b29dec883dec7 58-60,62-64
+  s_f66479d892b10f::t_45c290f38ab42a 87-91
+  s_f66479d892b10f::t_58798c8151dab7 94-98
+  s_f66479d892b10f::t_4d973ce0764c5b 246-248,284-286
+  s_f66479d892b10f::t_a2faef3c820190 288-290
+  h_737cf808c1c597 1-26,61,67-68,70-71,75-84,100-241,249-283,291-301
+.agents/skills/configure/SKILL.md
+  h_737cf808c1c597 1-28
+.agents/skills/deploy-vcr/SKILL.md
+  h_737cf808c1c597 1-25
+.agents/skills/feature-flag/SKILL.md
+  h_737cf808c1c597 1-104
+.agents/skills/record-snapshots/SKILL.md
+  h_737cf808c1c597 1-23
+.agents/skills/run-tests/SKILL.md
+  h_737cf808c1c597 1-19
+.agents/skills/setup/SKILL.md
+  h_737cf808c1c597 1-45
+.cgcignore
+  h_737cf808c1c597 1-17
+.claude/skills
+  h_737cf808c1c597 1
+.codex/config.toml
+  h_737cf808c1c597 1-19
+.cursorrules
+  h_737cf808c1c597 1
+.dockerignore
+  h_737cf808c1c597 1-11
+.github/actions/deploy-vcr/action.yml
+  h_737cf808c1c597 17-20,30-73
+.github/copilot-instructions.md
+  h_737cf808c1c597 1
+.github/instructions/test-files.instructions.md
+  h_737cf808c1c597 7-8,10-12
+.github/scripts/readAppHost.sh
+  h_737cf808c1c597 1-12
+.github/workflows/ai-shepherd.yml
+  h_737cf808c1c597 1-81
+.github/workflows/auto-set-base.yml
+  h_737cf808c1c597 17
+.github/workflows/check-base-branch.yml
+  h_737cf808c1c597 1-28
+.github/workflows/check-dependencies-list.yml
+  h_737cf808c1c597 1-32
+.github/workflows/check-pull-request-size.yml
+  h_737cf808c1c597 1-28
+.github/workflows/check-pull-request-title.yml
+  h_737cf808c1c597 21,24,31
+.github/workflows/check-release.yml
+  h_737cf808c1c597 1-60
+.github/workflows/deploy-to-vcr-prod.yml
+  h_737cf808c1c597 1-146
+.github/workflows/deploy-to-vcr.yml
+  h_737cf808c1c597 22-27,30,33,35,38,43-50,63
+.github/workflows/lint.yml
+  h_737cf808c1c597 23,25,27,31-36,39,42,45,60,75-80,83,86,89
+.github/workflows/release-notification.yml
+  h_737cf808c1c597 12,15-50,52,57
+.github/workflows/run-tests.yml
+  h_737cf808c1c597 16,34,38-42,44,47,50,53,87,100-104,106,109,114,126-128,142-233,241,247,251-255,257,260,265
+.github/workflows/validate-config-schemas.yml
+  h_737cf808c1c597 1,6-28,31-33,35-37,39-40,42-51,53-55
+.github/workflows/vcr-deploy-on-comment.yml
+  h_737cf808c1c597 20-21,63,67-71,73,76,78,81,85,95-98,102,104-137,152-164
+.github/workflows/vcr-remove-non-use-instance.yml
+  h_737cf808c1c597 19
+.github/workflows/vcr-remove-on-comment.yml
+  h_737cf808c1c597 58
+.github/workflows/video-common-integrity.yml
+  h_737cf808c1c597 1-52
+.github/workflows/video-common-publish.yml
+  h_737cf808c1c597 1-116
+.gitignore
+  h_737cf808c1c597 65-85
+.husky/pre-commit
+  h_737cf808c1c597 7-10,12
+.husky/pre-push
+  h_737cf808c1c597 7-10,12-20
+.kiro/hooks/README.md
+  h_737cf808c1c597 1-33
+.kiro/hooks/git-ai.json
+  h_737cf808c1c597 1-27
+.kiro/scripts/codegraph.sh
+  h_737cf808c1c597 1-23
+.kiro/settings/mcp.json
+  h_737cf808c1c597 1-76
+.kiro/skills
+  h_737cf808c1c597 1
+.kiro/steering/codegraph.md
+  h_737cf808c1c597 1-30
+.kiro/steering/comments.md
+  h_737cf808c1c597 1-9
+.nvmrc
+  h_737cf808c1c597 1
+.prettierignore
+  h_737cf808c1c597 9,21
+.vonage/catalog-info.yaml
+  h_737cf808c1c597 14-15
+.vscode/mcp.json
+  h_737cf808c1c597 1-62
+.vscode/settings.json
+  h_737cf808c1c597 1-10
+.whitesource
+  h_737cf808c1c597 1-3
+.windsurfrules
+  h_737cf808c1c597 1
+AGENTS.md
+  h_737cf808c1c597 1-1961
+CLAUDE.md
+  h_737cf808c1c597 1
+Caddyfile
+  h_737cf808c1c597 1-3
+GEMINI.md
+  h_737cf808c1c597 1
+README.md
+  h_737cf808c1c597 5,7,9,11,13-21,23,25,27-31,33,35,39-86,89,93,95,97,99
+app-config.json
+  h_737cf808c1c597 1-53
+apps/local-oidc/eslint.config.mjs
+  h_737cf808c1c597 1-12
+apps/local-oidc/package.json
+  h_737cf808c1c597 1-8
+apps/local-oidc/project.json
+  h_737cf808c1c597 1-45
+apps/local-oidc/src/main.ts
+  h_737cf808c1c597 1-131
+apps/local-oidc/tsconfig.json
+  h_737cf808c1c597 1-13
+backend/.env.example
+  h_737cf808c1c597 27-28,31-47,63-118
+backend/Dockerfile
+  h_737cf808c1c597 1-31
+backend/eslint.config.mjs
+  h_737cf808c1c597 12-26
+backend/helpers/__mocks__/config.ts
+  h_737cf808c1c597 1,3,5,11-12,15,20
+backend/helpers/assertCorsMatchesAuth.ts
+  h_737cf808c1c597 1-26
+backend/helpers/assertSessionKeySecret.ts
+  h_737cf808c1c597 1-14
+backend/helpers/blockCallsForArgs.ts
+  h_737cf808c1c597 10,12,19-24
+backend/helpers/config.test.ts
+  h_737cf808c1c597 1-2,8,10-12,61-207
+backend/helpers/config.ts
+  h_737cf808c1c597 3-7,9-10,23,28,32-37,49-53,67-69,75,89-91,96,104-148
+backend/helpers/getOrCreateSessionKeyFromRoomName.test.ts
+  h_737cf808c1c597 1-124
+backend/helpers/getOrCreateSessionKeyFromRoomName.ts
+  h_737cf808c1c597 6-9,13,16-20,22-48,56-62,64,66,68-72,74-76
+backend/helpers/redactSensitiveKeys.ts
+  h_737cf808c1c597 1-34
+backend/helpers/reportFatalErrors.test.ts
+  h_737cf808c1c597 1-64
+backend/helpers/reportFatalErrors.ts
+  h_737cf808c1c597 1-24
+backend/helpers/resolveResponseFormat.ts
+  h_737cf808c1c597 1-18
+backend/index.ts
+  h_737cf808c1c597 1
+backend/middleware/anonymousRateLimitMiddleware.ts
+  h_737cf808c1c597 1-21
+backend/middleware/anonymousSessionCreationLimiter.ts
+  h_737cf808c1c597 1-24
+backend/middleware/authMiddleware/authMiddleware.test.ts
+  h_737cf808c1c597 1-371
+backend/middleware/authMiddleware/authMiddleware.ts
+  h_737cf808c1c597 1-205
+backend/middleware/authMiddleware/errors/SignInRequiredError.ts
+  h_737cf808c1c597 1-20
+backend/middleware/authMiddleware/helpers/assertAllowedOrigin.ts
+  h_737cf808c1c597 1-20
+backend/middleware/authMiddleware/helpers/authenticateCookieSession.ts
+  h_737cf808c1c597 1-116
+backend/middleware/authMiddleware/helpers/introspectAccessToken.ts
+  h_737cf808c1c597 1-59
+backend/middleware/authMiddleware/helpers/isTokenIssuedToClient.ts
+  h_737cf808c1c597 1-21
+backend/middleware/authMiddleware/helpers/logAuthFeatures.ts
+  h_737cf808c1c597 1-9
+backend/middleware/authMiddleware/helpers/makeProviderResponseError.ts
+  h_737cf808c1c597 1-21
+backend/middleware/authMiddleware/helpers/readBearerToken.ts
+  h_737cf808c1c597 1-23
+backend/middleware/authMiddleware/helpers/refreshAccessToken.ts
+  h_737cf808c1c597 1-62
+backend/middleware/authMiddleware/helpers/verifyActiveToken.ts
+  h_737cf808c1c597 1-26
+backend/middleware/authMiddleware/index.ts
+  h_737cf808c1c597 1
+backend/middleware/authMiddleware/schemas/AuthConfig.schema.ts
+  h_737cf808c1c597 1-43
+backend/middleware/authMiddleware/schemas/TokenIntrospectionResponse.schema.ts
+  h_737cf808c1c597 1-23
+backend/middleware/corsMiddleware/corsMiddleware.ts
+  h_737cf808c1c597 1-22
+backend/middleware/corsMiddleware/index.ts
+  h_737cf808c1c597 1
+backend/middleware/corsMiddleware/schemas/CorsConfig.schema.ts
+  h_737cf808c1c597 1-32
+backend/middleware/errorHandler.ts
+  h_737cf808c1c597 4-5,54,56,61
+backend/middleware/helmetMiddleware/helmetMiddleware.test.ts
+  h_737cf808c1c597 2-3,5,7,9,14,19,23-30,33-34,48-61,86-87,90
+backend/middleware/helmetMiddleware/helmetMiddleware.ts
+  h_737cf808c1c597 3,7-18,37-41,51-52,65-68
+backend/middleware/index.ts
+  h_737cf808c1c597 4-6
+backend/middleware/rateLimitMiddleware.ts
+  h_737cf808c1c597 14
+backend/package.json
+  h_737cf808c1c597 3,8
+backend/project.json
+  h_737cf808c1c597 12,19,27,51,58,65,67,70
+backend/routes/auth/auth.ts
+  h_737cf808c1c597 1-19
+backend/routes/auth/constants.ts
+  h_737cf808c1c597 1-6
+backend/routes/auth/handlers/callbackHandler.test.ts
+  h_737cf808c1c597 1-194
+backend/routes/auth/handlers/callbackHandler.ts
+  h_737cf808c1c597 1-149
+backend/routes/auth/handlers/signInHandler.test.ts
+  h_737cf808c1c597 1-137
+backend/routes/auth/handlers/signInHandler.ts
+  h_737cf808c1c597 1-85
+backend/routes/auth/handlers/signOutHandler.test.ts
+  h_737cf808c1c597 1-145
+backend/routes/auth/handlers/signOutHandler.ts
+  h_737cf808c1c597 1-115
+backend/routes/auth/helpers/buildAuthCookieOptions.ts
+  h_737cf808c1c597 1-25
+backend/routes/auth/helpers/clearSessionCookies.ts
+  h_737cf808c1c597 1-29
+backend/routes/auth/helpers/computeCodeChallenge.ts
+  h_737cf808c1c597 1-10
+backend/routes/auth/helpers/cookiePayloadFormat.ts
+  h_737cf808c1c597 1
+backend/routes/auth/helpers/decryptCookiePayload.ts
+  h_737cf808c1c597 1-54
+backend/routes/auth/helpers/encryptCookiePayload.test.ts
+  h_737cf808c1c597 1-40
+backend/routes/auth/helpers/encryptCookiePayload.ts
+  h_737cf808c1c597 1-25
+backend/routes/auth/helpers/generateOpaqueToken.ts
+  h_737cf808c1c597 1-12
+backend/routes/auth/helpers/isSafeReturnToPath.test.ts
+  h_737cf808c1c597 1-17
+backend/routes/auth/helpers/isSafeReturnToPath.ts
+  h_737cf808c1c597 1-5
+backend/routes/auth/helpers/readCallbackPath.ts
+  h_737cf808c1c597 1-5
+backend/routes/auth/helpers/readCookiePayload.ts
+  h_737cf808c1c597 1-22
+backend/routes/auth/helpers/readStringQueryParam.ts
+  h_737cf808c1c597 1-5
+backend/routes/auth/helpers/revokeTokens.ts
+  h_737cf808c1c597 1-41
+backend/routes/auth/helpers/writeCookiePayload.ts
+  h_737cf808c1c597 1-28
+backend/routes/auth/helpers/writeSessionCookies.ts
+  h_737cf808c1c597 1-77
+backend/routes/auth/index.ts
+  h_737cf808c1c597 1
+backend/routes/auth/schemas/AuthTransactionCookie.schema.ts
+  h_737cf808c1c597 1-11
+backend/routes/auth/schemas/IdTokenCookie.schema.ts
+  h_737cf808c1c597 1-9
+backend/routes/auth/schemas/SessionCookie.schema.ts
+  h_737cf808c1c597 1-11
+backend/routes/auth/schemas/SignOutRequestBody.schema.ts
+  h_737cf808c1c597 1-9
+backend/routes/auth/schemas/TokenExchangeResponse.schema.ts
+  h_737cf808c1c597 1-16
+backend/routes/index.ts
+  h_737cf808c1c597 7,16
+backend/routes/session.ts
+  h_737cf808c1c597 5-6,16-20
+backend/routes/video/constants/captionsMaxDurationSeconds.ts
+  h_737cf808c1c597 1-3
+backend/routes/video/constants/enableCaptions.test.ts
+  h_737cf808c1c597 1-10
+backend/routes/video/constants/enableCaptions.ts
+  h_737cf808c1c597 2-3,12,17
+backend/routes/video/constants/joinSession.test.ts
+  h_737cf808c1c597 1-53
+backend/routes/video/constants/joinSession.ts
+  h_737cf808c1c597 4,7-24
+backend/routes/video/constants/startArchive.ts
+  h_737cf808c1c597 2-28,31-50,52-53
+backend/routes/video/helpers/getCaptionsTranslationOptions.test.ts
+  h_737cf808c1c597 1-31
+backend/routes/video/helpers/getCaptionsTranslationOptions.ts
+  h_737cf808c1c597 1-33
+backend/routes/video/helpers/hasVerifiedSessionKey.test.ts
+  h_737cf808c1c597 1-29
+backend/routes/video/helpers/hasVerifiedSessionKey.ts
+  h_737cf808c1c597 1-23
+backend/routes/video/helpers/index.ts
+  h_737cf808c1c597 1
+backend/routes/video/helpers/isAnonymousCaller.ts
+  h_737cf808c1c597 1-8
+backend/routes/video/helpers/isLegacySessionKeyAllowed.ts
+  h_737cf808c1c597 1-11
+backend/routes/video/helpers/resignSessionKey.ts
+  h_737cf808c1c597 1-16
+backend/routes/video/helpers/restartArchivingAfterServerRotation.ts
+  h_737cf808c1c597 1-66
+backend/routes/video/helpers/verifySessionKeySignature.ts
+  h_737cf808c1c597 1-32
+backend/routes/video/schemas/ArchiveHookPayload.schema.ts
+  h_737cf808c1c597 24,27-28
+backend/routes/video/schemas/CaptionsHookPayload.schema.ts
+  h_737cf808c1c597 7,22-27
+backend/routes/video/setup.test.ts
+  h_737cf808c1c597 1-380
+backend/routes/video/setup.ts
+  h_737cf808c1c597 2,5-14,18-65,69,72-80,82-87
+backend/routes/video/types/VideoRouteContext.ts
+  h_737cf808c1c597 1-7
+backend/routes/video/video.ts
+  h_737cf808c1c597 4,6,11,13,16-18,24-34,37-38,41,43,69-121,123,134,136-170,176-192,197,203,208-210,213,215-226,230,246-253,256-258,264-270,274-285,291-297,301,304-307,309-311
+backend/routes/wellKnown.ts
+  h_737cf808c1c597 34-35,61-64,69-71
+backend/server.ts
+  h_737cf808c1c597 1-2,8-9,11-21,36-45,52,57-64,72-110,125
+backend/services/loggerService.ts
+  h_737cf808c1c597 4,13-27,56,64,112
+backend/services/tests/feedbackService.test.ts
+  h_737cf808c1c597 1,7
+backend/services/tests/jiraFeedbackService.test.ts
+  h_737cf808c1c597 2,7,18,22,76,78-79,167
+backend/services/tests/loggerService.test.ts
+  h_737cf808c1c597 1-2,5-6,16-17,26,39,42,50,64,67,98-118,132,144
+backend/services/tests/loggerServiceWarnOnce.test.ts
+  h_737cf808c1c597 1-2,5-6,11-12,20,32-33,36,38,51,66
+backend/storage/inMemorySessionStorage/inMemorySessionStorage.test.ts
+  h_737cf808c1c597 1,16-17,19-20,24-25,27-28,32-33,40,46,55-68,70-76,78-90,95-96,98-99,102-110,112-115,118-122
+backend/storage/inMemorySessionStorage/inMemorySessionStorage.ts
+  h_737cf808c1c597 8-9,13-14,17-21,29,33-44,48-57,61,99-130,132
+backend/storage/sessionStorage.ts
+  h_737cf808c1c597 3-5,12-17
+backend/storage/vcrSessionStorage.test.ts
+  h_737cf808c1c597 1-47
+backend/storage/vcrSessionStorage.ts
+  h_737cf808c1c597 8-9,12-13,22-25,27,30-36,48-53,57,59,63-90,133-172
+backend/testSetup/documentPolyfill.test.ts
+  h_737cf808c1c597 1
+backend/testSetup/setEnvVars.js
+  h_737cf808c1c597 11,15-16
+backend/testSetup/setEnvVars.test.ts
+  h_737cf808c1c597 1,64-66
+backend/tests/anonymousReports.auth.test.ts
+  h_737cf808c1c597 1-89
+backend/tests/apple-app-site-association.test.ts
+  h_737cf808c1c597 1-2,6,16,40-42,55-58
+backend/tests/assetlinks.test.ts
+  h_737cf808c1c597 1-2,6,16,56
+backend/tests/blockCallsForArgs.test.ts
+  h_737cf808c1c597 2,8,16,18-23,49,51-56,82-90,93-94
+backend/tests/errorHandler.test.ts
+  h_737cf808c1c597 1-2,6,20,24,27,30-31,39,42
+backend/tests/feedback.test.ts
+  h_737cf808c1c597 1-2,6,8,10,15,17,25,42
+backend/tests/health.test.ts
+  h_737cf808c1c597 1-2,8,18
+backend/tests/helpers/closeServer.ts
+  h_737cf808c1c597 1-8,10-13,15-16
+backend/tests/helpers/doPartialMock.ts
+  h_737cf808c1c597 1-41
+backend/tests/helpers/index.ts
+  h_737cf808c1c597 1-3
+backend/tests/helpers/makeEncryptedCookieHeader.ts
+  h_737cf808c1c597 1-8
+backend/tests/helpers/mockVonageVideoSdk.ts
+  h_737cf808c1c597 1-88
+backend/tests/helpers/readEncryptedSetCookie.ts
+  h_737cf808c1c597 1-21
+backend/tests/helpers/readSetCookie.ts
+  h_737cf808c1c597 1-16
+backend/tests/helpers/testAuthCookieSecret.ts
+  h_737cf808c1c597 1
+backend/tests/logger.test.ts
+  h_737cf808c1c597 1-2,6,8,10,13-14,20,34,40,50,67,143,159,171,177,188,192-197
+backend/tests/redactSensitiveKeys.test.ts
+  h_737cf808c1c597 1-30
+backend/tests/scheduledSession.test.ts
+  h_737cf808c1c597 1-7,9-10,12-20,22-25,27-29,31-63
+backend/tests/session.auth.test.ts
+  h_737cf808c1c597 1-109
+backend/tests/session.test.ts
+  h_737cf808c1c597 1-3,5,8,10-23,25,27-36,41-54,71,82-87,89-90,92,94,97-98,127-152,174,188-221,266,299,305-475,481-486,489
+backend/tests/sessionStorageService.test.ts
+  h_737cf808c1c597 1,7
+backend/tsconfig.json
+  h_737cf808c1c597 10,19-22
+backend/types/config.ts
+  h_737cf808c1c597 12-14,16,32-36,38-41,43
+backend/videoService/opentokVideoService.ts
+  h_737cf808c1c597 6,115
+backend/videoService/tests/opentokVideoService.test.ts
+  h_737cf808c1c597 1,11-13,18,22,42,47,56,58
+backend/videoService/tests/vonageVideoService.test.ts
+  h_737cf808c1c597 1,3,13,15-16,19,23,26,29,32,35,58
+backend/videoService/vonageVideoService.ts
+  h_737cf808c1c597 13,83
+backend/vitest.config.ts
+  h_737cf808c1c597 1-41
+backend/webpack.config.cjs
+  h_737cf808c1c597 37,39
+customWordList.mjs
+  h_737cf808c1c597 2,20,34-39
+docker-compose.yml
+  h_737cf808c1c597 1-31
+docs/ARCHITECTURE.md
+  h_737cf808c1c597 11,15-19,33-34,64-71,76
+docs/AUTHENTICATION.md
+  h_737cf808c1c597 1-210
+docs/CODE_STYLE.md
+  h_737cf808c1c597 25-26,30,38,40,42,44-47,49-64
+docs/CONFIGURATION.md
+  h_737cf808c1c597 3,5,7,9-36,78-104,127,129-131,135,137-158,161-185,200-201,211-212,215,259,262,272,304,308,312,315-317
+docs/CONTRIBUTING.md
+  h_737cf808c1c597 19-20,100,102-104
+docs/DEPENDENCIES.md
+  h_737cf808c1c597 1,3,6-9,11-15,18-21,23-33,36,38-39,41,43-47,49-65,68,71-73,75-105,107-110,112-120
+docs/DEPLOY_DOCKER.md
+  h_737cf808c1c597 1-131
+docs/DEPLOY_VCR.md
+  h_737cf808c1c597 1-153
+docs/FEATURES.md
+  h_737cf808c1c597 1-17
+docs/GETTING_STARTED.md
+  h_737cf808c1c597 3,5,7,9-10,12,14-16,45-53,55,59,62-70,72-74,76,78,81,84-113,117-125,127-129,138,177,180-181,184,189,191,194,197,199,201,203,206,209,211,214,217,219,221
+docs/LOCALIZATION.md
+  h_737cf808c1c597 1-55
+docs/SESSION_MIGRATION.md
+  h_737cf808c1c597 1-72
+docs/TESTING.md
+  h_737cf808c1c597 3,5,7,9-20,22-26,28,30,32,34,36-40,42,44,46-56,58,60,62-73,76,78,80-85,87,89,91-95,98-125
+docs/VONAGE_TEAM.md
+  h_737cf808c1c597 1-56
+env.defaults.sh
+  h_737cf808c1c597 1-39
+env.sh
+  h_737cf808c1c597 2-4,6,8-14,19-20,24-25,27-31,33,35,37,39,43-44
+eslint.config.mjs
+  h_737cf808c1c597 41,68,73
+frontend/.env.example
+  h_737cf808c1c597 2-3,29,31,34,44-47
+frontend/eslint.config.mjs
+  h_737cf808c1c597 20-29,38-41
+frontend/package.json
+  h_737cf808c1c597 3
+frontend/project.json
+  h_737cf808c1c597 74
+frontend/src/App.tsx
+  h_737cf808c1c597 24-26,55-60
+frontend/src/Context/AdvancedSettings/AdvancedSettings.tsx
+  h_737cf808c1c597 4,7,10,14,16,21-25,29-31,33-35,37-38,41,46-63,73,75,77,164-253,258,265
+frontend/src/Context/AdvancedSettings/index.ts
+  h_737cf808c1c597 2
+frontend/src/Context/AdvancedSettings/useAdvancesSettingsHandlers/index.ts
+  h_737cf808c1c597 1
+frontend/src/Context/AdvancedSettings/useAdvancesSettingsHandlers/useAdvancesSettingsHandlers.spec.ts
+  h_737cf808c1c597 9,12,16,37,50-52,54,56-57,60-62,64,66-69,71,73,75-76,79-80,83-84,86-87,89-90,93-94,98-100,102,104,106-107,110-111,114,116,118-120,122-123,127-143,146-147,150-152,154-155
+frontend/src/Context/AdvancedSettings/useAdvancesSettingsHandlers/useAdvancesSettingsHandlers.ts
+  h_737cf808c1c597 4-5,12,14,18,21-22,25-37,39,44-52,55-60,63-65,88-89,99-100,110-203,209-215,219
+frontend/src/Context/BackgroundPublisherProvider/useBackgroundPublisher/useBackgroundPublisher.spec.tsx
+  h_737cf808c1c597 10,43-46,61-124,129,131,134-147,151
+frontend/src/Context/BackgroundPublisherProvider/useBackgroundPublisher/useBackgroundPublisher.tsx
+  h_737cf808c1c597 9,20,24,36,89,101,112-116,181-183,186-194,196-211,213-222,224-230,232-237,291
+frontend/src/Context/MiniMode/MiniModeContext.spec.tsx
+  h_737cf808c1c597 1-277
+frontend/src/Context/MiniMode/MiniModeContext.tsx
+  h_737cf808c1c597 1-144
+frontend/src/Context/MiniMode/UnavailableMiniModeProvider.tsx
+  h_737cf808c1c597 1-27
+frontend/src/Context/MiniMode/helpers/resolveMiniModeParticipant.ts
+  h_737cf808c1c597 1-55
+frontend/src/Context/MiniMode/index.ts
+  h_737cf808c1c597 1-4
+frontend/src/Context/MiniMode/isMiniModeSupported.spec.ts
+  h_737cf808c1c597 1-33
+frontend/src/Context/MiniMode/isMiniModeSupported.ts
+  h_737cf808c1c597 1-12
+frontend/src/Context/PreviewPublisherProvider/usePreviewPublisher/usePreviewPublisher.spec.tsx
+  h_737cf808c1c597 13,41-44,57-59,64,66,69-80,82
+frontend/src/Context/PreviewPublisherProvider/usePreviewPublisher/usePreviewPublisher.tsx
+  h_737cf808c1c597 2,4,10-11,23,102,106,185,189,196,204-216,219-225
+frontend/src/Context/PublisherProvider/useApplyAdvancedSettings/applyAdvancedSettingsToPublisher.spec.ts
+  h_737cf808c1c597 9,18,57,66,69-71,77,79,88,91-93,97,99,108,111-113
+frontend/src/Context/PublisherProvider/useApplyAdvancedSettings/applyAdvancedSettingsToPublisher.ts
+  h_737cf808c1c597 2,4-5,8,11,44-54,84,87,89-95,97-103,105-110,113-119
+frontend/src/Context/PublisherProvider/useApplyAdvancedSettings/handleApplyAdvancedSettingsError.ts
+  h_737cf808c1c597 1-29
+frontend/src/Context/PublisherProvider/useApplyAdvancedSettings/index.ts
+  h_737cf808c1c597 2-8
+frontend/src/Context/PublisherProvider/useApplyAdvancedSettings/useApplyAdvancedSettings.tsx
+  h_737cf808c1c597 10-11,18
+frontend/src/Context/PublisherProvider/usePublisher/hooks/useSyncPublisherDevices/useSyncPublisherDevices.ts
+  h_737cf808c1c597 30,36-38,54,60-62
+frontend/src/Context/PublisherProvider/usePublisher/usePublisher.spec.tsx
+  h_737cf808c1c597 17,43,360,370,380-383,392,587-605
+frontend/src/Context/PublisherProvider/usePublisher/usePublisher.tsx
+  h_737cf808c1c597 11-12,21,114,118,161-167,179,202,218,232,341,346-348,398,400-401,410,451
+frontend/src/Context/PublisherProvider/usePublisherOptions/usePublisherOptions.spec.tsx
+  h_737cf808c1c597 67,76-79,81,83,142,154-155,157
+frontend/src/Context/PublisherProvider/usePublisherOptions/usePublisherOptions.tsx
+  h_737cf808c1c597 2,5,28,35-46,49,59,64,73-74,79,88,117-120
+frontend/src/Context/PublisherProvider/usePublisherQuality/usePublisherQuality.spec.tsx
+  h_737cf808c1c597 33-47,49,57-92
+frontend/src/Context/PublisherProvider/usePublisherQuality/usePublisherQuality.tsx
+  h_737cf808c1c597 39-40,42-53
+frontend/src/Context/RoomProvider.tsx
+  h_737cf808c1c597 1-3,11-18
+frontend/src/Context/SessionProvider/session.migration.spec.tsx
+  h_737cf808c1c597 1-249
+frontend/src/Context/SessionProvider/session.spec.tsx
+  h_737cf808c1c597 9-14,17-20,29,43-44,64-66,71,75-78,81-91,127,155-159,168-169,317-354,377-403,414-447,459-476,550,560,567-607,670-696,705-745
+frontend/src/Context/SessionProvider/session.tsx
+  h_737cf808c1c597 13-15,39,41-43,46,62,70-73,76-79,88,110,118-121,124-127,136,156,194,206-208,224-225,230-236,239-248,276-279,286-288,310,380-387,403,406-419,421-430,433-453,455,477-478,513,527-540,550,559-562,573,575,579-581,593-605,607,609,613,624-641,673-680,705,717-724,749,761-765
+frontend/src/Context/SessionProvider/useResubscribeFailureNotifier/index.ts
+  h_737cf808c1c597 1
+frontend/src/Context/SessionProvider/useResubscribeFailureNotifier/useResubscribeFailureNotifier.spec.ts
+  h_737cf808c1c597 1-72
+frontend/src/Context/SessionProvider/useResubscribeFailureNotifier/useResubscribeFailureNotifier.ts
+  h_737cf808c1c597 1-37
+frontend/src/Context/index.ts
+  h_737cf808c1c597 1
+frontend/src/Context/screenShare/constants/index.ts
+  h_737cf808c1c597 1
+frontend/src/Context/screenShare/constants/initialState.ts
+  h_737cf808c1c597 1,8-9,14,17-24,26
+frontend/src/Context/screenShare/helpers/resolveScreenSharePreferredVideoCodecs.ts
+  h_737cf808c1c597 1-48
+frontend/src/Context/screenShare/index.tsx
+  h_737cf808c1c597 1
+frontend/src/VeraRoom/VeraRoom.tsx
+  h_737cf808c1c597 2,64-71,77-78
+frontend/src/VeraRoom/VeraRoomElement.spec.tsx
+  h_737cf808c1c597 133-151
+frontend/src/VeraRoom/VeraRoomElement.tsx
+  h_737cf808c1c597 17-18,34-50,110-119,129-132,134,136-139
+frontend/src/VeraRoom/helpers/createBridgeVideoClient.spec.ts
+  h_737cf808c1c597 1-45
+frontend/src/VeraRoom/helpers/createBridgeVideoClient.ts
+  h_737cf808c1c597 1-37
+frontend/src/VeraRoom/hooks/useStateSynchronizer.ts
+  h_737cf808c1c597 5,16-24,38-41
+frontend/src/VeraRoom/index.ts
+  h_737cf808c1c597 6-8
+frontend/src/VeraRoom/stages/GoodByeStage/GoodByeStage.spec.tsx
+  h_737cf808c1c597 15-17,32,37
+frontend/src/VeraRoom/stages/GoodByeStage/GoodByeStage.tsx
+  h_737cf808c1c597 6,22,32-39,42
+frontend/src/VeraRoom/stages/MeetingRoomStage/MeetingRoomStage.spec.tsx
+  h_737cf808c1c597 10-24,67-71
+frontend/src/VeraRoom/stages/MeetingRoomStage/MeetingRoomStage.tsx
+  h_737cf808c1c597 5,15-17
+frontend/src/VeraRoom/stages/WaitingRoomStage/WaitingRoomStage.spec.tsx
+  h_737cf808c1c597 147-151
+frontend/src/VeraRoom/stages/WaitingRoomStage/WaitingRoomStage.tsx
+  h_737cf808c1c597 9,33,36,47,72,116
+frontend/src/VeraRoom/stores/bridge/constants/bridgeAttributes.ts
+  h_737cf808c1c597 1
+frontend/src/VeraRoom/stores/bridge/constants/bridgeAttributesMap.ts
+  h_737cf808c1c597 15,32-41
+frontend/src/VeraRoom/stores/bridge/constants/initialState.ts
+  h_737cf808c1c597 2,12,17-18
+frontend/src/VeraRoom/vite.veraroom.config.ts
+  h_737cf808c1c597 8,35-39
+frontend/src/api/reportFeedback.ts
+  h_737cf808c1c597 3,24-34
+frontend/src/components/AdvancedSettingsDialog/AdvancedSettingsDialog.spec.tsx
+  h_737cf808c1c597 1,35-46
+frontend/src/components/AdvancedSettingsDialog/AdvancedSettingsDialog.tsx
+  h_737cf808c1c597 12-14,24,26-30,49
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsAudioTab/AdvancedSettingsAudioTab.spec.tsx
+  h_737cf808c1c597 4,6-9,13-17,19,21-33,51-53,62-63,73-74,82-123,125,127,130,133,135-159,161-164
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsAudioTab/AdvancedSettingsAudioTab.tsx
+  h_737cf808c1c597 4,6-8,16-18,23,40-52,67,87,104,106,118-221
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsCaptionsTab/AdvancedSettingsCaptionsTab.spec.tsx
+  h_737cf808c1c597 1-33
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsCaptionsTab/AdvancedSettingsCaptionsTab.tsx
+  h_737cf808c1c597 1-26,28-29,31,33-58,60-72
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsCaptionsTab/index.tsx
+  h_737cf808c1c597 1
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsCodecPriorityField/AdvancedSettingsCodecPriorityField.spec.tsx
+  h_737cf808c1c597 3,16-17,34,38-55
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsCodecPriorityField/AdvancedSettingsCodecPriorityField.tsx
+  h_737cf808c1c597 1,5-18,32,38-49,95-103,106,110,114,118-120,136-137,139,143-212
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsCustomVideoBitrateField/AdvancedSettingsCustomVideoBitrateField.spec.tsx
+  h_737cf808c1c597 6-8,19,32
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsCustomVideoBitrateField/AdvancedSettingsCustomVideoBitrateField.tsx
+  h_737cf808c1c597 5,9-12,15,18,20-23,28,32,47,51,53
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsGeneralTab/AdvancedSettingsGeneralTab.spec.tsx
+  h_737cf808c1c597 2-5,9-12,20-42
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsGeneralTab/AdvancedSettingsGeneralTab.tsx
+  h_737cf808c1c597 3-7,11-13,17,20-37,45
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsScreenSharingTab/AdvancedSettingsScreenSharingTab.spec.tsx
+  h_737cf808c1c597 1-76
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsScreenSharingTab/AdvancedSettingsScreenSharingTab.tsx
+  h_737cf808c1c597 1-240
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsScreenSharingTab/index.tsx
+  h_737cf808c1c597 1
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsSidebar/AdvancedSettingsSidebar.spec.tsx
+  h_737cf808c1c597 4-5,12-43,50,52
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsSidebar/AdvancedSettingsSidebar.tsx
+  h_737cf808c1c597 5-7,9-16,22,26,28-41,47,50,52-53,58-60
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsStatisticsGroup/AdvancedSettingsStatisticsGroup.tsx
+  h_737cf808c1c597 70,103,115
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsStatisticsTab/AdvancedSettingsStatisticsTab.spec.tsx
+  h_737cf808c1c597 129
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsStatisticsTab/AdvancedSettingsStatisticsTab.tsx
+  h_737cf808c1c597 5,27,30-43,49,54-56
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsStatisticsTab/components/SubscriberStatistics.tsx
+  h_737cf808c1c597 6,9,12,15
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsVideoTab/AdvancedSettingsVideoTab.spec.tsx
+  h_737cf808c1c597 1,6,8,19,22-43,46-49,51-60,63-69,71-74
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsVideoTab/AdvancedSettingsVideoTab.tsx
+  h_737cf808c1c597 4,7-15,18-19,35-42,50-69,101-105,109,113-129,132,146,163,172,178-204
+frontend/src/components/AdvancedSettingsDialog/components/LabeledValueList/LabeledValueList.tsx
+  h_737cf808c1c597 16,26,29
+frontend/src/components/AdvancedSettingsDialog/helpers/isCaptionsTabAvailable.ts
+  h_737cf808c1c597 1-7
+frontend/src/components/AdvancedSettingsDialog/schemas/advancedSettings.schema.ts
+  h_737cf808c1c597 1-53
+frontend/src/components/AdvancedSettingsDialog/schemas/advancedSettingsTab.schema.ts
+  h_737cf808c1c597 1-23
+frontend/src/components/AdvancedSettingsDialog/schemas/audioBitrateMode.schema.ts
+  h_737cf808c1c597 1-15
+frontend/src/components/AdvancedSettingsDialog/schemas/bitrateMode.schema.ts
+  h_737cf808c1c597 1,8,10-15,17,19
+frontend/src/components/AdvancedSettingsDialog/schemas/captionsTranslationLanguage.schema.ts
+  h_737cf808c1c597 1-64
+frontend/src/components/AdvancedSettingsDialog/schemas/codecMode.schema.ts
+  h_737cf808c1c597 1-15
+frontend/src/components/AdvancedSettingsDialog/schemas/contentHint.schema.ts
+  h_737cf808c1c597 1-23
+frontend/src/components/AdvancedSettingsDialog/schemas/customAudioBitrate.schema.ts
+  h_737cf808c1c597 1-14
+frontend/src/components/AdvancedSettingsDialog/schemas/customVideoBitrate.schema.ts
+  h_737cf808c1c597 1-12
+frontend/src/components/AdvancedSettingsDialog/schemas/frameRate.schema.ts
+  h_737cf808c1c597 1-26
+frontend/src/components/AdvancedSettingsDialog/schemas/index.ts
+  h_737cf808c1c597 1-14
+frontend/src/components/AdvancedSettingsDialog/schemas/manualCodecOrder.schema.ts
+  h_737cf808c1c597 1-12
+frontend/src/components/AdvancedSettingsDialog/schemas/screenShareCodecMode.schema.ts
+  h_737cf808c1c597 1-18
+frontend/src/components/AdvancedSettingsDialog/schemas/screenShareSurface.schema.ts
+  h_737cf808c1c597 1-12
+frontend/src/components/AdvancedSettingsDialog/schemas/videoCodec.schema.ts
+  h_737cf808c1c597 1-21
+frontend/src/components/AdvancedSettingsDialog/types/AdvancedSettingsSelectOption.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/BackgroundEffects/BackgroundGallery/BackgroundGallery.spec.tsx
+  h_737cf808c1c597 87-96
+frontend/src/components/BackgroundEffects/BackgroundGallery/BackgroundGallery.tsx
+  h_737cf808c1c597 8,102,110
+frontend/src/components/BackgroundEffects/BackgroundVideoContainer/BackgroundVideoContainer.tsx
+  h_737cf808c1c597 9,80-81
+frontend/src/components/Banner/Banner.spec.tsx
+  h_737cf808c1c597 1,4,7-14,16-20,22-40,42
+frontend/src/components/Banner/Banner.tsx
+  h_737cf808c1c597 2,6-8,13-14,29-35
+frontend/src/components/BannerLogout/BannerLogout.tsx
+  h_737cf808c1c597 1-45
+frontend/src/components/BannerLogout/index.tsx
+  h_737cf808c1c597 1-3
+frontend/src/components/CreateRoomWizard/CreateRoomWizard.spec.tsx
+  h_737cf808c1c597 1-191
+frontend/src/components/CreateRoomWizard/CreateRoomWizard.tsx
+  h_737cf808c1c597 1-25
+frontend/src/components/CreateRoomWizard/components/CreateMeetingButton/CreateMeetingButton.tsx
+  h_737cf808c1c597 1-65
+frontend/src/components/CreateRoomWizard/components/CreateMeetingButton/index.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/CreateRoomWizard/components/CreateMeetingButton/testIds.ts
+  h_737cf808c1c597 1
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardDialog/CreateRoomWizardDialog.tsx
+  h_737cf808c1c597 1-81
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardDialog/index.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardDialog/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardFooterActions/CreateRoomWizardFooterActions.tsx
+  h_737cf808c1c597 1-61
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardFooterActions/index.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardFooterActions/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardStep/CreateRoomWizardStep.tsx
+  h_737cf808c1c597 1-16
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardStep/helpers/getStepPanels.ts
+  h_737cf808c1c597 1-11
+frontend/src/components/CreateRoomWizard/components/CreateRoomWizardStep/index.ts
+  h_737cf808c1c597 1-5
+frontend/src/components/CreateRoomWizard/components/DetailsStep/DetailsStep.tsx
+  h_737cf808c1c597 1-45
+frontend/src/components/CreateRoomWizard/components/DetailsStep/components/MeetingNameField.tsx
+  h_737cf808c1c597 1-49
+frontend/src/components/CreateRoomWizard/components/DetailsStep/components/ScheduleFields.tsx
+  h_737cf808c1c597 1-84
+frontend/src/components/CreateRoomWizard/components/DetailsStep/components/meetingNameFieldTestIds.ts
+  h_737cf808c1c597 1
+frontend/src/components/CreateRoomWizard/components/DetailsStep/components/scheduleFieldsTestIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/CreateRoomWizard/components/DetailsStep/index.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/CreateRoomWizard/components/DetailsStep/testIds.ts
+  h_737cf808c1c597 1
+frontend/src/components/CreateRoomWizard/components/ShareStep/ShareStep.tsx
+  h_737cf808c1c597 1-51
+frontend/src/components/CreateRoomWizard/components/ShareStep/components/LinkCopyField/LinkCopyField.tsx
+  h_737cf808c1c597 1-80
+frontend/src/components/CreateRoomWizard/components/ShareStep/components/LinkCopyField/index.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/CreateRoomWizard/components/ShareStep/components/LinkCopyField/testIds.ts
+  h_737cf808c1c597 1-5
+frontend/src/components/CreateRoomWizard/components/ShareStep/components/MeetingScheduleSummary/MeetingScheduleSummary.tsx
+  h_737cf808c1c597 1-34
+frontend/src/components/CreateRoomWizard/components/ShareStep/components/MeetingScheduleSummary/index.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/CreateRoomWizard/components/ShareStep/index.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/CreateRoomWizard/components/WizardStepProgress/WizardStepProgress.tsx
+  h_737cf808c1c597 1-40
+frontend/src/components/CreateRoomWizard/components/WizardStepProgress/index.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/CreateRoomWizard/constants/createRoomWizardSteps.ts
+  h_737cf808c1c597 1-5
+frontend/src/components/CreateRoomWizard/constants/meetingDurationLabelKeys.ts
+  h_737cf808c1c597 1-9
+frontend/src/components/CreateRoomWizard/constants/meetingDurationOptions.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/CreateRoomWizard/context/createRoomWizardContext.ts
+  h_737cf808c1c597 1-52
+frontend/src/components/CreateRoomWizard/helpers/getCreateSessionPayload/getCreateSessionPayload.spec.ts
+  h_737cf808c1c597 1-37
+frontend/src/components/CreateRoomWizard/helpers/getCreateSessionPayload/getCreateSessionPayload.ts
+  h_737cf808c1c597 1-37
+frontend/src/components/CreateRoomWizard/helpers/getCreateSessionPayload/index.ts
+  h_737cf808c1c597 1-2
+frontend/src/components/CreateRoomWizard/helpers/getDefaultMeetingStart/getDefaultMeetingStart.ts
+  h_737cf808c1c597 1-18
+frontend/src/components/CreateRoomWizard/helpers/getDefaultMeetingStart/index.ts
+  h_737cf808c1c597 1
+frontend/src/components/CreateRoomWizard/helpers/getMeetingStartsAt/getMeetingStartsAt.ts
+  h_737cf808c1c597 1-14
+frontend/src/components/CreateRoomWizard/helpers/getMeetingStartsAt/index.ts
+  h_737cf808c1c597 1
+frontend/src/components/CreateRoomWizard/helpers/isMeetingStartValid/index.ts
+  h_737cf808c1c597 1
+frontend/src/components/CreateRoomWizard/helpers/isMeetingStartValid/isMeetingStartValid.spec.ts
+  h_737cf808c1c597 1-11
+frontend/src/components/CreateRoomWizard/helpers/isMeetingStartValid/isMeetingStartValid.ts
+  h_737cf808c1c597 1-23
+frontend/src/components/CreateRoomWizard/hooks/useIsMeetingNameValid.ts
+  h_737cf808c1c597 1-10
+frontend/src/components/CreateRoomWizard/hooks/useIsMeetingStartValid.ts
+  h_737cf808c1c597 1-12
+frontend/src/components/CreateRoomWizard/hooks/useMeetingDraft.ts
+  h_737cf808c1c597 1-14
+frontend/src/components/CreateRoomWizard/index.ts
+  h_737cf808c1c597 1,3-4
+frontend/src/components/CreateRoomWizard/types/CreateRoomWizardStepName.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/CreateRoomWizard/types/MeetingDraft.ts
+  h_737cf808c1c597 1-11
+frontend/src/components/CreateRoomWizard/types/MeetingDurationMinutes.ts
+  h_737cf808c1c597 1-5
+frontend/src/components/FooterLinks/FooterLinks.tsx
+  h_737cf808c1c597 6-8,22,28
+frontend/src/components/FooterLinks/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/GoodBye/ArchiveList/ArchiveList.spec.tsx
+  h_737cf808c1c597 10,25,72-120
+frontend/src/components/GoodBye/ArchiveList/ArchiveList.tsx
+  h_737cf808c1c597 9-14,52,68-88,91-95,97,107,113,115-117,125,147,150-152,172,194-209
+frontend/src/components/GoodBye/ReenterRoomButton/ReenterRoomButton.spec.tsx
+  h_737cf808c1c597 2,4-5,9-11,13-19,21-22
+frontend/src/components/GoodBye/ReenterRoomButton/ReenterRoomButton.tsx
+  h_737cf808c1c597 4,12,14,22,24-34
+frontend/src/components/GoodBye/useShouldShowReenterRoom.ts
+  h_737cf808c1c597 1-25
+frontend/src/components/JoinExistingRoom/JoinExistingRoom.spec.tsx
+  h_737cf808c1c597 1-2,7,22-26
+frontend/src/components/JoinExistingRoom/JoinExistingRoom.tsx
+  h_737cf808c1c597 5-6,14,18,20-21,26
+frontend/src/components/JoinWaitRoomButton/JoinWaitRoomButton.spec.tsx
+  h_737cf808c1c597 1,3,19,22,25,31-32,35,38
+frontend/src/components/JoinWaitRoomButton/JoinWaitRoomButton.tsx
+  h_737cf808c1c597 5-9,12,22,28,35,37-38,43,47-53
+frontend/src/components/JoinWaitRoomButton/helpers/parseRoomIdInput.spec.ts
+  h_737cf808c1c597 1-18
+frontend/src/components/JoinWaitRoomButton/helpers/parseRoomIdInput.ts
+  h_737cf808c1c597 1-13
+frontend/src/components/JoinWaitRoomButton/testIds.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/LanguageSelector/LanguageSelector.spec.tsx
+  h_737cf808c1c597 25,106,120,176-192,248,254-263
+frontend/src/components/LanguageSelector/LanguageSelector.tsx
+  h_737cf808c1c597 14-16,25-26,94,97
+frontend/src/components/LanguageSelector/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/MeetingRoom/AdvancedSettingsButton/AdvancedSettingsButton.spec.tsx
+  h_737cf808c1c597 5,11,18,20
+frontend/src/components/MeetingRoom/AdvancedSettingsButton/AdvancedSettingsButton.tsx
+  h_737cf808c1c597 1,8-11,37,43,52
+frontend/src/components/MeetingRoom/ArchivingButton/ArchivingButton.spec.tsx
+  h_737cf808c1c597 7,29-32,42,47,53,56,74-77,81,89-92,99,109-110,113
+frontend/src/components/MeetingRoom/ArchivingButton/ArchivingButton.tsx
+  h_737cf808c1c597 11-15,31,36,40-42,47,80-81,86,91-95,105-121,123-130
+frontend/src/components/MeetingRoom/AudioIndicator/AudioIndicator.tsx
+  h_737cf808c1c597 11,60-67,97
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsBox/CaptionsBox.spec.tsx
+  h_737cf808c1c597 2,4-5,26-27,56-92
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsBox/CaptionsBox.tsx
+  h_737cf808c1c597 6,15-16,42,45-46,50,52,54
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsBox/UserCaption/UserCaption.spec.tsx
+  h_737cf808c1c597 10-12,14,32-33,57-59,63,67-68,72-74,78,82-83
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsBox/UserCaption/UserCaption.tsx
+  h_737cf808c1c597 5,9-10,18,24,27,30,75
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsBox/UserCaption/hooks/useCaptionsTranslation.spec.ts
+  h_737cf808c1c597 1-47
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsBox/UserCaption/hooks/useCaptionsTranslation.ts
+  h_737cf808c1c597 1-30
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsButton.spec.tsx
+  h_737cf808c1c597 9,74,80
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsButton.tsx
+  h_737cf808c1c597 10-13,34,40,98-119
+frontend/src/components/MeetingRoom/Chat/Chat.spec.tsx
+  h_737cf808c1c597 1,5,11,17,23,29,63-98
+frontend/src/components/MeetingRoom/Chat/Chat.tsx
+  h_737cf808c1c597 33,38,49
+frontend/src/components/MeetingRoom/ChatButton/ChatButton.spec.tsx
+  h_737cf808c1c597 6,19-20,34
+frontend/src/components/MeetingRoom/ChatButton/ChatButton.tsx
+  h_737cf808c1c597 7-11,28,34,38-54
+frontend/src/components/MeetingRoom/ChatInput/ChatInput.spec.tsx
+  h_737cf808c1c597 1-2,6,10,20-23,135-177
+frontend/src/components/MeetingRoom/ChatInput/ChatInput.tsx
+  h_737cf808c1c597 22,28-29,31-34,41
+frontend/src/components/MeetingRoom/DeviceControlButton/DeviceControlButton.spec.tsx
+  h_737cf808c1c597 11,144-157,199-215
+frontend/src/components/MeetingRoom/DeviceControlButton/DeviceControlButton.tsx
+  h_737cf808c1c597 1,14,17-27,55-59,86,88-89,96,98-99,107-108,115-120,128-129,137-138,163,168-193,204,211-221,226
+frontend/src/components/MeetingRoom/DeviceSettingsMenu/DeviceSettingsMenu.spec.tsx
+  h_737cf808c1c597 7,23-32,121,157,192,214,235,291,308-310,330,349,373,378-492,495-498
+frontend/src/components/MeetingRoom/DeviceSettingsMenu/DeviceSettingsMenu.tsx
+  h_737cf808c1c597 2,15,18-22,33-44,71,73,75-77,90-104,111-116,118,120,128,140,142
+frontend/src/components/MeetingRoom/DropdownSeparator/DropdownSeparator.tsx
+  h_737cf808c1c597 4-7,17-18
+frontend/src/components/MeetingRoom/EmojiGrid/EmojiGrid.tsx
+  h_737cf808c1c597 6,56,58,62,80,84-87,89,93
+frontend/src/components/MeetingRoom/EmojiGridButton/EmojiGridButton.spec.tsx
+  h_737cf808c1c597 6,34,42
+frontend/src/components/MeetingRoom/EmojiGridButton/EmojiGridButton.tsx
+  h_737cf808c1c597 2,7-10,28,35,43-58,60-68,72
+frontend/src/components/MeetingRoom/ExitButton/ExitButton.tsx
+  h_737cf808c1c597 17,30
+frontend/src/components/MeetingRoom/FormattedMessageBody/FormattedMessageBody.spec.tsx
+  h_737cf808c1c597 2,14-26
+frontend/src/components/MeetingRoom/FormattedMessageBody/FormattedMessageBody.tsx
+  h_737cf808c1c597 19,25,33,40
+frontend/src/components/MeetingRoom/InputAudioDevices/InputAudioDevices.tsx
+  h_737cf808c1c597 12-16,27,29,58-63,65-83,85-100
+frontend/src/components/MeetingRoom/LayoutButton/LayoutButton.spec.tsx
+  h_737cf808c1c597 5,28,77
+frontend/src/components/MeetingRoom/LayoutButton/LayoutButton.tsx
+  h_737cf808c1c597 8-12,59-62,67,73-74,80-81,85
+frontend/src/components/MeetingRoom/MeetingTimer/MeetingTimer.spec.tsx
+  h_737cf808c1c597 1-58
+frontend/src/components/MeetingRoom/MeetingTimer/MeetingTimer.tsx
+  h_737cf808c1c597 1-36
+frontend/src/components/MeetingRoom/MeetingTimer/hooks/useEndOfMeetingWarning.spec.tsx
+  h_737cf808c1c597 1-75
+frontend/src/components/MeetingRoom/MeetingTimer/hooks/useEndOfMeetingWarning.ts
+  h_737cf808c1c597 1-59
+frontend/src/components/MeetingRoom/MeetingTimer/hooks/useLeaveAtMeetingEnd.spec.tsx
+  h_737cf808c1c597 1-186
+frontend/src/components/MeetingRoom/MeetingTimer/hooks/useLeaveAtMeetingEnd.ts
+  h_737cf808c1c597 1-48
+frontend/src/components/MeetingRoom/MeetingTimer/hooks/useShouldShowMeetingTimer.ts
+  h_737cf808c1c597 1-17
+frontend/src/components/MeetingRoom/MeetingTimer/index.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/MeetingRoom/MeetingTimer/meetingTimerVariants.ts
+  h_737cf808c1c597 1-16
+frontend/src/components/MeetingRoom/MiniCallWindow/MiniCallWindow.spec.tsx
+  h_737cf808c1c597 1-106
+frontend/src/components/MeetingRoom/MiniCallWindow/MiniCallWindow.tsx
+  h_737cf808c1c597 1-126
+frontend/src/components/MeetingRoom/MiniCallWindow/MiniCallWindowButton.tsx
+  h_737cf808c1c597 1-44
+frontend/src/components/MeetingRoom/MiniCallWindow/MiniCallWindowStylesProvider.spec.tsx
+  h_737cf808c1c597 1-31
+frontend/src/components/MeetingRoom/MiniCallWindow/MiniCallWindowStylesProvider.tsx
+  h_737cf808c1c597 1-43
+frontend/src/components/MeetingRoom/MiniCallWindow/MiniModeIcon.spec.tsx
+  h_737cf808c1c597 1-91
+frontend/src/components/MeetingRoom/MiniCallWindow/MiniModeIcon.tsx
+  h_737cf808c1c597 1-40
+frontend/src/components/MeetingRoom/MiniCallWindow/index.tsx
+  h_737cf808c1c597 1-3
+frontend/src/components/MeetingRoom/MiniCallWindow/useHostedVideoElement.ts
+  h_737cf808c1c597 1-36
+frontend/src/components/MeetingRoom/MiniCallWindow/useIconSvg.ts
+  h_737cf808c1c597 1-135
+frontend/src/components/MeetingRoom/MiniModeButton/MiniModeButton.spec.tsx
+  h_737cf808c1c597 1-66
+frontend/src/components/MeetingRoom/MiniModeButton/MiniModeButton.tsx
+  h_737cf808c1c597 1-50
+frontend/src/components/MeetingRoom/MiniModeButton/index.tsx
+  h_737cf808c1c597 1-3
+frontend/src/components/MeetingRoom/MutingDialog/MutingDialog.spec.tsx
+  h_737cf808c1c597 2,56-58,69-73,78-99
+frontend/src/components/MeetingRoom/MutingDialog/MutingDialog.tsx
+  h_737cf808c1c597 10,47-54
+frontend/src/components/MeetingRoom/OutputAudioDevices/OutputAudioDevices.tsx
+  h_737cf808c1c597 1,17-21,32,34,67-72,74-76,78-82,84-96,98-117
+frontend/src/components/MeetingRoom/OutputAudioDevices/OutputDevices.spec.tsx
+  h_737cf808c1c597 14,62
+frontend/src/components/MeetingRoom/ParticipantList/ParticipantList.tsx
+  h_737cf808c1c597 1,72-79,86-87
+frontend/src/components/MeetingRoom/ParticipantListButton/ParticipantListButton.tsx
+  h_737cf808c1c597 7-9,34,38-45,47-61
+frontend/src/components/MeetingRoom/ParticipantListButton/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/MeetingRoom/PopupDialog/PopupDialog.tsx
+  h_737cf808c1c597 8,22-23,43-44,49-55,62
+frontend/src/components/MeetingRoom/PostCallTranscriptionButton/PostCallTranscriptionButton.spec.tsx
+  h_737cf808c1c597 1-157
+frontend/src/components/MeetingRoom/PostCallTranscriptionButton/PostCallTranscriptionButton.tsx
+  h_737cf808c1c597 1-171
+frontend/src/components/MeetingRoom/RecordingPopupIndicator/RecordingPopupIndicator.spec.tsx
+  h_737cf808c1c597 82-98
+frontend/src/components/MeetingRoom/RecordingPopupIndicator/RecordingPopupIndicator.tsx
+  h_737cf808c1c597 66
+frontend/src/components/MeetingRoom/ReduceNoiseTestSpeakers/ReduceNoiseTestSpeakers.spec.tsx
+  h_737cf808c1c597 1-2,8,28,38
+frontend/src/components/MeetingRoom/ReduceNoiseTestSpeakers/ReduceNoiseTestSpeakers.tsx
+  h_737cf808c1c597 1,11-12,14,21-29
+frontend/src/components/MeetingRoom/ReportIssueButton/ReportIssueButton.tsx
+  h_737cf808c1c597 7-10,41,47
+frontend/src/components/MeetingRoom/ScreenSharePublisher/ScreenSharePublisher.spec.tsx
+  h_737cf808c1c597 48
+frontend/src/components/MeetingRoom/ScreenSharePublisher/ScreenSharePublisher.tsx
+  h_737cf808c1c597 44-45
+frontend/src/components/MeetingRoom/ScreenshareVideoTile/ScreenshareVideoTile.spec.tsx
+  h_737cf808c1c597 363-368
+frontend/src/components/MeetingRoom/ScreenshareVideoTile/ScreenshareVideoTile.tsx
+  h_737cf808c1c597 11,49,57-68,113,117-124,126-130,132-135,137-147,151,156-159,161-165,207,226,239
+frontend/src/components/MeetingRoom/SmallViewportHeader/SmallViewportHeader.spec.tsx
+  h_737cf808c1c597 219-224,226-235,237-239
+frontend/src/components/MeetingRoom/SmallViewportHeader/SmallViewportHeader.tsx
+  h_737cf808c1c597 12,14,21,26-29,51,60,66
+frontend/src/components/MeetingRoom/Toolbar/Toolbar.spec.tsx
+  h_737cf808c1c597 2,11-13,16-25,55,58,90,96,108,110-113,129-133,140,142-264,267-283
+frontend/src/components/MeetingRoom/Toolbar/Toolbar.tsx
+  h_737cf808c1c597 1-9,13,15-16,30-35,89-91,95-98,100-195,199,214,220-221,223,233,237-241,245-246,256-259,268,274-279,287
+frontend/src/components/MeetingRoom/Toolbar/helpers/getToolbarButtonVisibility.ts
+  h_737cf808c1c597 1-33
+frontend/src/components/MeetingRoom/Toolbar/helpers/isDisplayableToolbarButton.ts
+  h_737cf808c1c597 1-12
+frontend/src/components/MeetingRoom/ToolbarButton/ToolbarButton.tsx
+  h_737cf808c1c597 3,5,10-19,26,35,39
+frontend/src/components/MeetingRoom/ToolbarOverflowButton/ToolbarOverflowButton.spec.tsx
+  h_737cf808c1c597 5-7,12-15,51,66-68,70,72-74,90,100,105
+frontend/src/components/MeetingRoom/ToolbarOverflowButton/ToolbarOverflowButton.tsx
+  h_737cf808c1c597 9-13,47,68,75-80
+frontend/src/components/MeetingRoom/ToolbarOverflowMenu/ToolbarOverflowMenu.spec.tsx
+  h_737cf808c1c597 2,9-12,14-22,72,78,86-94,101-143,151,161,167,179,184
+frontend/src/components/MeetingRoom/ToolbarOverflowMenu/ToolbarOverflowMenu.tsx
+  h_737cf808c1c597 1,17-25,80-81,92-101,109-139,142,150-167,174-175
+frontend/src/components/MeetingRoom/TranscriptionIndicator/TranscriptionIndicator.spec.tsx
+  h_737cf808c1c597 1-25
+frontend/src/components/MeetingRoom/TranscriptionIndicator/TranscriptionIndicator.tsx
+  h_737cf808c1c597 1-4,6-7,10-12,14-28,32
+frontend/src/components/MeetingRoom/TranscriptionIndicator/index.tsx
+  h_737cf808c1c597 1-3
+frontend/src/components/MeetingRoom/UnreadMessagesBadge/UnreadMessagesBadge.spec.tsx
+  h_737cf808c1c597 6,33-34,52-53,63,76,98,120,133,154,177
+frontend/src/components/MeetingRoom/UnreadMessagesBadge/UnreadMessagesBadge.tsx
+  h_737cf808c1c597 4-7,29,34,36
+frontend/src/components/MeetingRoom/VideoDevices/VideoDevices.tsx
+  h_737cf808c1c597 1,12-16,27,33,62-67,69-87,89-104
+frontend/src/components/MeetingRoom/VideoDevicesOptions/VideoDevicesOptions.spec.tsx
+  h_737cf808c1c597 3,30
+frontend/src/components/MeetingRoom/VideoDevicesOptions/VideoDevicesOptions.tsx
+  h_737cf808c1c597 6-10,30-38
+frontend/src/components/MeetingRoom/VideoTileCanvas/VideoTileCanvas.tsx
+  h_737cf808c1c597 1,59-66,144
+frontend/src/components/NewRoomButton/NewRoomButton.tsx
+  h_737cf808c1c597 6-8,12,23,27,33
+frontend/src/components/NewRoomButton/testIds.ts
+  h_737cf808c1c597 1-3
+frontend/src/components/Publisher/Publisher.tsx
+  h_737cf808c1c597 11,13,35-36,41-44,46-51,53-56,60
+frontend/src/components/RoomJoinContainer/RoomJoinContainer.spec.tsx
+  h_737cf808c1c597 1-4,6-7,47-48,55-64
+frontend/src/components/RoomJoinContainer/RoomJoinContainer.tsx
+  h_737cf808c1c597 1,7-10,20,22-23,28-31,38-42,46-56
+frontend/src/components/RoomJoinContainer/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/RoomNameInput/RoomNameInput.spec.tsx
+  h_737cf808c1c597 2-3,6-8,10,13-15,17,19-20,23,25,28
+frontend/src/components/RoomNameInput/RoomNameInput.tsx
+  h_737cf808c1c597 4-6,9-10,18,20-21,27-28,34-36,45-46,49-50
+frontend/src/components/RoomNameInput/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/ScreenSharingButton/ScreenSharingButton.spec.tsx
+  h_737cf808c1c597 5,18,27
+frontend/src/components/ScreenSharingButton/ScreenSharingButton.tsx
+  h_737cf808c1c597 2,7-9,34,59-92,96
+frontend/src/components/ScreenSharingButton/index.tsx
+  h_737cf808c1c597 1-2
+frontend/src/components/ScreenSharingButton/shouldDisplayScreenShareButton.ts
+  h_737cf808c1c597 1-13
+frontend/src/components/ScreenSharingButton/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/SoundTest/SoundTest.spec.tsx
+  h_737cf808c1c597 5,43,55,93,109,126,142
+frontend/src/components/SoundTest/SoundTest.tsx
+  h_737cf808c1c597 9-13,64,69
+frontend/src/components/Subscriber/Subscriber.spec.tsx
+  h_737cf808c1c597 2-4,36,145-162,181-189
+frontend/src/components/Subscriber/Subscriber.tsx
+  h_737cf808c1c597 2,18,27-38,57,59,61,76,90,109,124-129
+frontend/src/components/WaitingRoom/BackgroundEffects/BackgroundEffectsButton/BackgroundEffectsButton.tsx
+  h_737cf808c1c597 5,7,10-12,30,36,55-57,59
+frontend/src/components/WaitingRoom/BackgroundEffects/BackgroundEffectsButton/testIds.ts
+  h_737cf808c1c597 1-5
+frontend/src/components/WaitingRoom/ControlPanel/ControlPanel.spec.tsx
+  h_737cf808c1c597 11,34,143-164
+frontend/src/components/WaitingRoom/ControlPanel/ControlPanel.tsx
+  h_737cf808c1c597 10,100-118,120-125,127-141,143-148,150-164,166-173
+frontend/src/components/WaitingRoom/MenuDevices/MenuDevices.spec.tsx
+  h_737cf808c1c597 9,113,135
+frontend/src/components/WaitingRoom/MenuDevices/MenuDevices.tsx
+  h_737cf808c1c597 83-84
+frontend/src/components/WaitingRoom/MenuMoreOptions/MenuMoreOptions.spec.tsx
+  h_737cf808c1c597 13-16,29-32,128,132-147,152-155
+frontend/src/components/WaitingRoom/MenuMoreOptions/MenuMoreOptions.tsx
+  h_737cf808c1c597 14-15,42-44
+frontend/src/components/WaitingRoom/MicButton/MicButton.tsx
+  h_737cf808c1c597 73
+frontend/src/components/WaitingRoom/PrecallNetworkTestDialog/PrecallNetworkTestDialog.tsx
+  h_737cf808c1c597 36,57,65
+frontend/src/components/WaitingRoom/PrecallNetworkTestDialog/hooks/useNetworkTest.spec.tsx
+  h_737cf808c1c597 121-132
+frontend/src/components/WaitingRoom/PrecallNetworkTestDialog/hooks/useNetworkTest.tsx
+  h_737cf808c1c597 10,130,143-148
+frontend/src/components/WaitingRoom/UserNameInput/UserNameInput.skeleton.spec.tsx
+  h_737cf808c1c597 1-5,7,14-65,67-76
+frontend/src/components/WaitingRoom/UserNameInput/UserNameInput.skeleton.tsx
+  h_737cf808c1c597 1,3,6-9,14-22,30-33,37-42,44-47,49
+frontend/src/components/WaitingRoom/UserNameInput/UserNameInput.spec.tsx
+  h_737cf808c1c597 1-205
+frontend/src/components/WaitingRoom/UserNameInput/UserNameInput.tsx
+  h_737cf808c1c597 2,15-23,27-28,32-33,41,46,50,60-69,90,102,113-114,117-127,129-151,155,162,168-176,180,182,184-198,200
+frontend/src/components/WaitingRoom/UserNameInput/components/JoinBlockerText/JoinBlockerText.tsx
+  h_737cf808c1c597 1-46
+frontend/src/components/WaitingRoom/UserNameInput/components/JoinBlockerText/index.ts
+  h_737cf808c1c597 1
+frontend/src/components/WaitingRoom/UserNameInput/components/ScheduleCountdownPanel/ScheduleCountdownPanel.skeleton.tsx
+  h_737cf808c1c597 1-3,5-9,12,14-16,19-32,36
+frontend/src/components/WaitingRoom/UserNameInput/components/ScheduleCountdownPanel/ScheduleCountdownPanel.tsx
+  h_737cf808c1c597 1-76
+frontend/src/components/WaitingRoom/UserNameInput/components/ScheduleCountdownPanel/index.ts
+  h_737cf808c1c597 1
+frontend/src/components/WaitingRoom/UserNameInput/helpers/formatCountdown.ts
+  h_737cf808c1c597 1-8
+frontend/src/components/WaitingRoom/UserNameInput/helpers/getCountdownText.spec.ts
+  h_737cf808c1c597 1-36
+frontend/src/components/WaitingRoom/UserNameInput/helpers/getCountdownText.ts
+  h_737cf808c1c597 1-23
+frontend/src/components/WaitingRoom/UserNameInput/helpers/isToday.ts
+  h_737cf808c1c597 1-5
+frontend/src/components/WaitingRoom/UserNameInput/hooks/useScheduleCopy.ts
+  h_737cf808c1c597 1-66
+frontend/src/components/WaitingRoom/UserNameInput/hooks/useScheduleTabTitle.spec.ts
+  h_737cf808c1c597 1-51
+frontend/src/components/WaitingRoom/UserNameInput/hooks/useScheduleTabTitle.ts
+  h_737cf808c1c597 1-51
+frontend/src/components/WaitingRoom/UserNameInput/testIds.ts
+  h_737cf808c1c597 1-4
+frontend/src/components/WaitingRoom/VideoContainer/VideoContainer.tsx
+  h_737cf808c1c597 37-42,68,74,80,82,89
+frontend/src/env.ts
+  h_737cf808c1c597 39,42,46,55,66,87,89,93,99
+frontend/src/hooks/tests/useChat.spec.tsx
+  h_737cf808c1c597 4,12,29-84,95-97,102,105-129
+frontend/src/hooks/tests/useElementDimensions.spec.tsx
+  h_737cf808c1c597 1,28-43
+frontend/src/hooks/tests/useEmoji.spec.tsx
+  h_737cf808c1c597 36
+frontend/src/hooks/tests/useMeetingRoom.spec.tsx
+  h_737cf808c1c597 2,9,55-59,139-206,235-241,249-250
+frontend/src/hooks/tests/useToolbarButtons.spec.tsx
+  h_737cf808c1c597 35,100,125,151,177,188-233
+frontend/src/hooks/tests/useWaitingRoom.spec.tsx
+  h_737cf808c1c597 85,89
+frontend/src/hooks/useChat.tsx
+  h_737cf808c1c597 4,6-7,10,16,18-28,32,36,48,53-69,71,77-78,82
+frontend/src/hooks/useElementDimensions.tsx
+  h_737cf808c1c597 34-35
+frontend/src/hooks/useEmoji.tsx
+  h_737cf808c1c597 1,13,32,42-51,65,120-127,136-137,140
+frontend/src/hooks/useLeaveMeeting.ts
+  h_737cf808c1c597 1-27
+frontend/src/hooks/useMeetingRoom.ts
+  h_737cf808c1c597 1,14-16,62,65,68-72,74,80,102-103,118-119,123-132,135,153,179-182,184-193,213,221,317-349
+frontend/src/hooks/useRoomShareUrl.tsx
+  h_737cf808c1c597 1,10
+frontend/src/hooks/useSelfViewMirroring.ts
+  h_737cf808c1c597 4-9,11-12,14-17,19
+frontend/src/hooks/useToolbarButtons.tsx
+  h_737cf808c1c597 12,28-29,39,85,110,113-115,121-123,130
+frontend/src/hooks/useWaitingRoom.ts
+  h_737cf808c1c597 13,18-19,49-53,83
+frontend/src/i18n.ts
+  h_737cf808c1c597 5,7-13
+frontend/src/index.d.ts
+  h_737cf808c1c597 17-22
+frontend/src/locales/de.json
+  h_737cf808c1c597 4,6-14,21,23,26-29,47-49,59-78,96-103,106-108,167,185,191-217,307-316,324,339,346-353,355-364,367-369,377,382-385,396,413-431,439-440
+frontend/src/locales/detectLanguage/detectLanguage.spec.ts
+  h_737cf808c1c597 1-62
+frontend/src/locales/detectLanguage/detectLanguage.ts
+  h_737cf808c1c597 1-38
+frontend/src/locales/detectLanguage/index.ts
+  h_737cf808c1c597 1-3
+frontend/src/locales/en.json
+  h_737cf808c1c597 4,6-14,21,23,26-29,47-49,59-78,96-103,106-108,167,185,191-217,307-316,324,339,346-347,350-351,355-364,367-369,377,382-385,396,413-431,439-440
+frontend/src/locales/es-MX.json
+  h_737cf808c1c597 4,6-14,21,23,26-29,47-49,59-78,96-108,167,185,191-217,224-225,307-316,324,339,346-347,350-351,355-364,367-369,377,382-385,396,413-431,439-440
+frontend/src/locales/es.json
+  h_737cf808c1c597 4,6-14,21,23,26-29,47-49,59-78,96-108,167,185,191-217,224-225,307-316,324,339,346-347,350-351,355-364,367-369,377,382-385,396,413-431,439-440
+frontend/src/locales/fr.json
+  h_737cf808c1c597 1-441
+frontend/src/locales/index.ts
+  h_737cf808c1c597 6-7,37-42
+frontend/src/locales/it.json
+  h_737cf808c1c597 4,6-14,21,23,26-29,47-49,59-78,96-103,106-108,167,185,191-217,224-225,307-316,324,339,346-347,350-351,355-364,367-369,377,382-385,396,413-431,439-440
+frontend/src/locales/ja.json
+  h_737cf808c1c597 1-451
+frontend/src/locales/localeParity.spec.ts
+  h_737cf808c1c597 1-35
+frontend/src/logger/FrontendLogger.ts
+  h_737cf808c1c597 1,11,14
+frontend/src/logger/event/createClientEvent.spec.ts
+  h_737cf808c1c597 18,25,28,43,51,56,65,69,72-73,76,80,83-88,95,100
+frontend/src/logger/event/createClientEvent.ts
+  h_737cf808c1c597 1,13,33-34,39,50-53
+frontend/src/logger/event/index.ts
+  h_737cf808c1c597 2
+frontend/src/logger/event/splitSessionFromExtra.ts
+  h_737cf808c1c597 1-24
+frontend/src/logger/index.ts
+  h_737cf808c1c597 3-7
+frontend/src/logger/providers/backendLoggingProvider.spec.ts
+  h_737cf808c1c597 57,90
+frontend/src/logger/transport/backendLogTransport.ts
+  h_737cf808c1c597 5,15,20-21,29,44,69
+frontend/src/pages/GoodBye/GoodBye.spec.tsx
+  h_737cf808c1c597 1-3,8-12,15-19,25,27-82,87,95,106-108
+frontend/src/pages/GoodBye/GoodBye.tsx
+  h_737cf808c1c597 1-2,6,13,27,29-30,42-54,57,72-79
+frontend/src/pages/MeetingRoom/MeetingRoom.spec.tsx
+  h_737cf808c1c597 23,189,192,429,555-563,565,578-579
+frontend/src/pages/MeetingRoom/MeetingRoom.tsx
+  h_737cf808c1c597 1,17,21,57,64,69-70,73-77,98-112,147,154
+frontend/src/pages/WaitingRoom/WaitingRoom.spec.tsx
+  h_737cf808c1c597 1,6,17,22,27-42,120-124,157-161,211-236,277-320,341,346,350,355-357,403,414,425,428-430,436
+frontend/src/pages/WaitingRoom/WaitingRoom.tsx
+  h_737cf808c1c597 9,17-18,46,53-56,98-101
+frontend/src/services/auth/redirectToAuthProvider.ts
+  h_737cf808c1c597 1-25
+frontend/src/services/videoClient.spec.ts
+  h_737cf808c1c597 1-54
+frontend/src/services/videoClient.ts
+  h_737cf808c1c597 3-20,24
+frontend/src/test/providers/makeMiniModeProviderWrapper.tsx
+  h_737cf808c1c597 1-46
+frontend/src/test/providers/makeScreenShareProviderWrapper.tsx
+  h_737cf808c1c597 1-11
+frontend/src/test/providers/makeTestProvider.ts
+  h_737cf808c1c597 7-8,11-12,19-20,28,34-35,39,46-47,51,62-65,72,77,79-80,164-167,195-202
+frontend/src/test/providers/makersIndex.ts
+  h_737cf808c1c597 32-44
+frontend/src/test/setup.ts
+  h_737cf808c1c597 49-63
+frontend/src/types/chat.ts
+  h_737cf808c1c597 1-6,8
+frontend/src/types/session.ts
+  h_737cf808c1c597 45
+frontend/src/utils/ActiveSpeakerTracker/activeSpeakerTracker.spec.ts
+  h_737cf808c1c597 2,5,12-65,131-136,192-197
+frontend/src/utils/ActiveSpeakerTracker/activeSpeakerTracker.ts
+  h_737cf808c1c597 21-24,38-39,53,58,75-85,109,111-114,116-136
+frontend/src/utils/SpeakingDetector/speakingDetector.spec.ts
+  h_737cf808c1c597 4
+frontend/src/utils/VonageVideoClient/index.ts
+  h_737cf808c1c597 3
+frontend/src/utils/VonageVideoClient/vonageVideoClient.spec.ts
+  h_737cf808c1c597 2,35-36,38-39,42,62-63,66,76-77,79-80,85-86,114-117,120-128,247-307,310-364,366-377,391-405,413-450,457,461,464-499,509,516-522,524-534,536-544,550,553-554,560,567-569,571-572,576-579,623
+frontend/src/utils/VonageVideoClient/vonageVideoClient.ts
+  h_737cf808c1c597 24,28-30,32-33,46,48,64,68,84-86,88-90,102,141-144,149,164-165,189,193,195,198-208,210,212-213,223-238,242,250-259,278-283,292,299,304,306-309,320,322-323,329-331,333-334,437,447,459,468,471-472,477,480-481,488,491-492,494,496-497,499-505,511,518-527,530-538,545,554-561,563-585,591,593-599,611,622
+frontend/src/utils/backgroundFilter/applyBackgroundFilter/applyBackgroundFilter.spec.ts
+  h_737cf808c1c597 24
+frontend/src/utils/backgroundFilter/applyBackgroundFilter/applyBackgroundFilter.ts
+  h_737cf808c1c597 1-2,36
+frontend/src/utils/constants.tsx
+  h_737cf808c1c597 122-129
+frontend/src/utils/formatMinutesAndSeconds/formatMinutesAndSeconds.ts
+  h_737cf808c1c597 1-15
+frontend/src/utils/formatMinutesAndSeconds/index.ts
+  h_737cf808c1c597 1-3
+frontend/src/utils/generateRoomName/generateRoomName.spec.ts
+  h_737cf808c1c597 1,12-20
+frontend/src/utils/getOverflowMenuButtons/getOverflowMenuButtons.spec.ts
+  h_737cf808c1c597 1,11
+frontend/src/utils/getOverflowMenuButtons/getOverflowMenuButtons.tsx
+  h_737cf808c1c597 5,7,9-10,12-14
+frontend/src/utils/getRoomShareUrl.ts
+  h_737cf808c1c597 1-9
+frontend/src/utils/hasMediaProcessorSupport/hasMediaProcessorSupport.spec.ts
+  h_737cf808c1c597 1-47
+frontend/src/utils/hasMediaProcessorSupport/hasMediaProcessorSupport.ts
+  h_737cf808c1c597 1-22
+frontend/src/utils/hasMediaProcessorSupport/index.ts
+  h_737cf808c1c597 1-3
+frontend/src/utils/helpers/getSubscribersInDisplayOrder/getSubscribersInDisplayOrder.ts
+  h_737cf808c1c597 112-114
+frontend/src/utils/isDeviceEnabledOnJoin/index.ts
+  h_737cf808c1c597 1
+frontend/src/utils/isDeviceEnabledOnJoin/isDeviceEnabledOnJoin.spec.ts
+  h_737cf808c1c597 1-30
+frontend/src/utils/isDeviceEnabledOnJoin/isDeviceEnabledOnJoin.ts
+  h_737cf808c1c597 1-20
+frontend/src/utils/isSignedIn.ts
+  h_737cf808c1c597 1-12
+frontend/src/utils/movingAverageAudioLevelTracker.ts
+  h_737cf808c1c597 13-16,27,29-33,37-38
+frontend/tailwind.config.cjs
+  h_737cf808c1c597 4-8,21-23
+frontend/tsconfig.json
+  h_737cf808c1c597 26-27,54-55,63,79-80
+frontend/vite.config.ts
+  h_737cf808c1c597 30,32,36,42-47,52,90,97,164-167,170,180-199,202-209,243,246,257-274
+integration-tests/baseUrl.ts
+  h_737cf808c1c597 1-15
+integration-tests/fixtures/testWithLogging.ts
+  h_737cf808c1c597 10
+integration-tests/package.json
+  h_737cf808c1c597 3
+integration-tests/playwright.auth.config.ts
+  h_737cf808c1c597 1-53
+integration-tests/playwright.config.ts
+  h_737cf808c1c597 5,10-11,53,69-70,137-145,147-153
+integration-tests/test-api/apiIntegrity.test.ts
+  h_737cf808c1c597 1,8-9,22-23,26-27,30-31,39-46,49-50,53-54,62,64,69,71,74,76,78,81,88-89,95-96,99,104,139
+integration-tests/test-api/tsconfig.json
+  h_737cf808c1c597 11,20-21
+integration-tests/test-api/vitest.config.ts
+  h_737cf808c1c597 1-28
+integration-tests/test-sync/syncUpstream.test.ts
+  h_737cf808c1c597 1-308
+integration-tests/test-sync/vitest.config.ts
+  h_737cf808c1c597 1-15
+integration-tests/tests-auth/anonymousMeetingLink.spec.ts
+  h_737cf808c1c597 1-57
+integration-tests/tests-auth/apiAccess.spec.ts
+  h_737cf808c1c597 1-36
+integration-tests/tests-auth/authEnabled.setup.ts
+  h_737cf808c1c597 1-15
+integration-tests/tests-auth/constants.ts
+  h_737cf808c1c597 1-21
+integration-tests/tests-auth/helpers/readCookie.ts
+  h_737cf808c1c597 1-15
+integration-tests/tests-auth/helpers/requestAccessToken.ts
+  h_737cf808c1c597 1-43
+integration-tests/tests-auth/logout.spec.ts
+  h_737cf808c1c597 1-61
+integration-tests/tests-auth/roomByName.spec.ts
+  h_737cf808c1c597 1-34
+integration-tests/tests-auth/session.spec.ts
+  h_737cf808c1c597 1-83
+integration-tests/tests-auth/signIn.spec.ts
+  h_737cf808c1c597 1-45
+integration-tests/tests/activeSpeaker.spec.ts
+  h_737cf808c1c597 4-28,74-130
+integration-tests/tests/advancedSettings.spec.ts
+  h_737cf808c1c597 26,89-110,125-138
+integration-tests/tests/captions.spec.ts
+  h_737cf808c1c597 1-306
+integration-tests/tests/emoji.spec.ts
+  h_737cf808c1c597 1-231
+integration-tests/tests/joiningAndRouting.spec.ts
+  h_737cf808c1c597 1-322
+integration-tests/tests/landing.spec.ts
+  h_737cf808c1c597 1-26,28-29,39,41,47-48,55,57-58,60,62-77,81-82,89-113,124,134,145-212
+integration-tests/tests/miniMode.spec.ts
+  h_737cf808c1c597 1-53
+integration-tests/tests/multiparty.spec.ts
+  h_737cf808c1c597 1,4-116,272-409
+integration-tests/tests/postCallTranscription.spec.ts
+  h_737cf808c1c597 1-106
+integration-tests/tests/recording.spec.ts
+  h_737cf808c1c597 1,3,6-9,32,51-52,130-430
+integration-tests/tests/screenShare.spec.ts
+  h_737cf808c1c597 1-147
+integration-tests/tests/utils.ts
+  h_737cf808c1c597 29
+integration-tests/tests/videoFeatures.spec.ts
+  h_737cf808c1c597 1-439
+integration-tests/tests/visualComparisons.spec.ts
+  h_737cf808c1c597 1-21,23-29,39-56,95-519
+integration-tests/tests/waitingRoom.spec.ts
+  h_737cf808c1c597 3-4,11-17,32-36,48,72-76,87,93-258
+libs/api/project.json
+  h_737cf808c1c597 26
+libs/api/src/constants/maxDateMilliseconds.ts
+  h_737cf808c1c597 1-6
+libs/api/src/constants/schemasByAction.ts
+  h_737cf808c1c597 12,27
+libs/api/src/core/VideoClient/VideoClient.test.ts
+  h_737cf808c1c597 6-8,15,18-20,73-75,99-101,116,124-151,161-179,311-368,438-452,487-499,644-697,701-705,711,731-732,743-762
+libs/api/src/core/VideoClient/VideoClient.ts
+  h_737cf808c1c597 18,25,72-73,80-82,94-104,130-131,179-183
+libs/api/src/errors/assertions/index.ts
+  h_737cf808c1c597 1
+libs/api/src/errors/handlers/index.ts
+  h_737cf808c1c597 1
+libs/api/src/errors/helpers/index.ts
+  h_737cf808c1c597 1
+libs/api/src/errors/index.ts
+  h_737cf808c1c597 1
+libs/api/src/errors/types/index.ts
+  h_737cf808c1c597 1
+libs/api/src/executions/index.ts
+  h_737cf808c1c597 1
+libs/api/src/handlers/createEphemeralToken.test.ts
+  h_737cf808c1c597 1-32
+libs/api/src/handlers/createEphemeralToken.ts
+  h_737cf808c1c597 5-7,14-15,20-23,28,30,35-42,44
+libs/api/src/handlers/createSession.ts
+  h_737cf808c1c597 1-5,7-9,17-18,21-28,34-42,46,55
+libs/api/src/handlers/createSessionAndJoin.ts
+  h_737cf808c1c597 10-13
+libs/api/src/handlers/getServerSettings.ts
+  h_737cf808c1c597 1-7
+libs/api/src/handlers/index.ts
+  h_737cf808c1c597 13
+libs/api/src/handlers/startArchive.ts
+  h_737cf808c1c597 3-5,15-18,21
+libs/api/src/handlers/stopArchive.ts
+  h_737cf808c1c597 1-5,14-15,17-26,29
+libs/api/src/index.ts
+  h_737cf808c1c597 1,3-5,7-8
+libs/api/src/routing/index.ts
+  h_737cf808c1c597 3
+libs/api/src/routing/runExpressMiddleware/index.ts
+  h_737cf808c1c597 1
+libs/api/src/routing/runExpressMiddleware/runExpressMiddleware.test.ts
+  h_737cf808c1c597 1-60
+libs/api/src/routing/runExpressMiddleware/runExpressMiddleware.ts
+  h_737cf808c1c597 1-26
+libs/api/src/routing/videoHandler/createVideoHandler.test.ts
+  h_737cf808c1c597 11,13-15,24,41,466,500,547
+libs/api/src/routing/videoHandler/createVideoHandler.ts
+  h_737cf808c1c597 32,38-44
+libs/api/src/routing/videoRouter/createVideoRouter.test.ts
+  h_737cf808c1c597 10,12-14,23,40,138-225,795
+libs/api/src/routing/videoRouter/createVideoRouter.ts
+  h_737cf808c1c597 34,209,216-222,423
+libs/api/src/schedule/assertScheduleOpen.ts
+  h_737cf808c1c597 1-21
+libs/api/src/schedule/errors/MeetingEndedError.ts
+  h_737cf808c1c597 1-20
+libs/api/src/schedule/errors/MeetingNotStartedError.ts
+  h_737cf808c1c597 1-22
+libs/api/src/schedule/index.ts
+  h_737cf808c1c597 1-9
+libs/api/src/schemas/CaptionOptions.schema.ts
+  h_737cf808c1c597 3,10-11
+libs/api/src/schemas/CaptionsTranslationLevel.schema.ts
+  h_737cf808c1c597 1-19
+libs/api/src/schemas/CreateSessionAndJoinPayload.schema.ts
+  h_737cf808c1c597 2,6-8,10
+libs/api/src/schemas/CreateSessionPayload.schema.ts
+  h_737cf808c1c597 3,9
+libs/api/src/schemas/GetServerSettingsPayload.schema.ts
+  h_737cf808c1c597 1-10
+libs/api/src/schemas/MeetingSchedule.schema.ts
+  h_737cf808c1c597 1-21
+libs/api/src/schemas/StartArchivePayload.schema.ts
+  h_737cf808c1c597 7-8
+libs/api/src/schemas/StopArchivePayload.schema.ts
+  h_737cf808c1c597 3,6-7
+libs/api/src/schemas/VideoClientConfig.schema.ts
+  h_737cf808c1c597 13,33-34,36
+libs/api/src/schemas/VideoRouterConfig.schema.ts
+  h_737cf808c1c597 27
+libs/api/src/schemas/index.ts
+  h_737cf808c1c597 24,31-32
+libs/api/src/types/CreateSessionDefaults.ts
+  h_737cf808c1c597 1-7
+libs/api/src/types/HandlerConfig.ts
+  h_737cf808c1c597 3,8-10
+libs/api/src/types/VideoAction.ts
+  h_737cf808c1c597 15
+libs/api/src/types/index.ts
+  h_737cf808c1c597 1-2,21,25,31-38
+libs/api/tsconfig.json
+  h_737cf808c1c597 23-24,27-28
+libs/api/tsconfig.lib.json
+  h_737cf808c1c597 14,16
+libs/api/tsconfig.spec.json
+  h_737cf808c1c597 16,18
+libs/api/vite.config.ts
+  h_737cf808c1c597 12,14,33
+libs/common/README.md
+  h_737cf808c1c597 1,3,5,7-104
+libs/common/docs/node.md
+  h_737cf808c1c597 1-155
+libs/common/docs/node.test.md
+  h_737cf808c1c597 1-84
+libs/common/docs/universal.md
+  h_737cf808c1c597 1-543
+libs/common/docs/universal.test.md
+  h_737cf808c1c597 1-95
+libs/common/docs/web.md
+  h_737cf808c1c597 1-309
+libs/common/docs/web.test.md
+  h_737cf808c1c597 1-132
+libs/common/manifest.json
+  h_737cf808c1c597 1-5
+libs/common/node-test/environment/index.ts
+  h_737cf808c1c597 1-2
+libs/common/node-test/fixtures/index.ts
+  h_737cf808c1c597 1-2
+libs/common/node-test/helpers/index.ts
+  h_737cf808c1c597 1-2
+libs/common/node-test/index.ts
+  h_737cf808c1c597 1-2
+libs/common/node/constants/index.ts
+  h_737cf808c1c597 1-2
+libs/common/node/errors/ApplicationServerError.test.ts
+  h_737cf808c1c597 34-77
+libs/common/node/errors/ApplicationServerError.ts
+  h_737cf808c1c597 65-90,123,127
+libs/common/node/errors/assertions/index.ts
+  h_737cf808c1c597 1-3
+libs/common/node/errors/handlers/index.ts
+  h_737cf808c1c597 1-7
+libs/common/node/errors/handlers/makeForbiddenErrorHandler/index.ts
+  h_737cf808c1c597 1
+libs/common/node/errors/handlers/makeForbiddenErrorHandler/makeForbiddenErrorHandler.test.ts
+  h_737cf808c1c597 1-12
+libs/common/node/errors/handlers/makeForbiddenErrorHandler/makeForbiddenErrorHandler.ts
+  h_737cf808c1c597 1-16
+libs/common/node/errors/helpers/index.ts
+  h_737cf808c1c597 1
+libs/common/node/errors/index.ts
+  h_737cf808c1c597 1-7
+libs/common/node/errors/types/index.ts
+  h_737cf808c1c597 1-4
+libs/common/node/executions/assertResult.test.ts
+  h_737cf808c1c597 1-61
+libs/common/node/executions/index.ts
+  h_737cf808c1c597 1-4
+libs/common/node/index.ts
+  h_737cf808c1c597 1-12
+libs/common/node/logger/index.ts
+  h_737cf808c1c597 1-2
+libs/common/node/routing/httpHandler/helpers/composeHandlers.ts
+  h_737cf808c1c597 3-4
+libs/common/node/routing/httpHandler/httpHandler.ts
+  h_737cf808c1c597 8
+libs/common/node/routing/index.ts
+  h_737cf808c1c597 1
+libs/common/node/schemas/LayoutType.schema.ts
+  h_737cf808c1c597 4
+libs/common/node/types/ApplicationHandler.ts
+  h_737cf808c1c597 6-9
+libs/common/node/types/ApplicationRequest.ts
+  h_737cf808c1c597 2-3
+libs/common/node/types/ApplicationRequestHandler.ts
+  h_737cf808c1c597 2-5
+libs/common/node/types/ParamsDictionary.ts
+  h_737cf808c1c597 1,3
+libs/common/node/types/Query.ts
+  h_737cf808c1c597 1,3
+libs/common/node/types/index.ts
+  h_737cf808c1c597 3-9
+libs/common/package.json
+  h_737cf808c1c597 2-21
+libs/common/project.json
+  h_737cf808c1c597 26,40-95
+libs/common/scripts/helpers/index.ts
+  h_737cf808c1c597 1-3
+libs/common/scripts/helpers/scanExternalPackages.ts
+  h_737cf808c1c597 1-83
+libs/common/scripts/helpers/validateChannelFormat.ts
+  h_737cf808c1c597 1-16
+libs/common/scripts/helpers/validateVersionSync.ts
+  h_737cf808c1c597 1-12
+libs/common/scripts/printExternals.ts
+  h_737cf808c1c597 1-32
+libs/common/scripts/publishPackage.dev.ts
+  h_737cf808c1c597 1-371
+libs/common/src/assertions/assertNotEmptyString.ts
+  h_737cf808c1c597 1,5-6
+libs/common/src/assertions/isFunction/isFunction.ts
+  h_737cf808c1c597 1-4
+libs/common/src/constants/SessionKeyClaim.ts
+  h_737cf808c1c597 1-5
+libs/common/src/constants/archiveNames.ts
+  h_737cf808c1c597 1-2
+libs/common/src/constants/index.ts
+  h_737cf808c1c597 3-4
+libs/common/src/execution/assertResult/assertResult.ts
+  h_737cf808c1c597 15-27,29-41
+libs/common/src/execution/attempt/attempt.test.ts
+  h_737cf808c1c597 20-22,31
+libs/common/src/execution/attempt/attempt.ts
+  h_737cf808c1c597 3,11-24,29
+libs/common/src/execution/enqueue/enqueue.ts
+  h_737cf808c1c597 18-27
+libs/common/src/execution/idempotentCallbackWithRetry/idempotentCallbackWithRetry.spec.ts
+  h_737cf808c1c597 49,54
+libs/common/src/execution/idempotentCallbackWithRetry/idempotentCallbackWithRetry.ts
+  h_737cf808c1c597 13-15,27
+libs/common/src/execution/throttle/throttle.ts
+  h_737cf808c1c597 8-24
+libs/common/src/helpers/decodeSessionKey/decodeSessionKey.test.ts
+  h_737cf808c1c597 1-19
+libs/common/src/helpers/decodeSessionKey/decodeSessionKey.ts
+  h_737cf808c1c597 1-2,10-19
+libs/common/src/helpers/getCookieValue/getCookieValue.test.ts
+  h_737cf808c1c597 1-14
+libs/common/src/helpers/getCookieValue/getCookieValue.ts
+  h_737cf808c1c597 1-28
+libs/common/src/helpers/getCookieValue/index.ts
+  h_737cf808c1c597 1
+libs/common/src/helpers/getLocalDateInputValue/getLocalDateInputValue.ts
+  h_737cf808c1c597 1-9
+libs/common/src/helpers/getLocalDateInputValue/index.ts
+  h_737cf808c1c597 1
+libs/common/src/helpers/index.ts
+  h_737cf808c1c597 2,10-11
+libs/common/src/helpers/isAllowedOrigin/index.ts
+  h_737cf808c1c597 1
+libs/common/src/helpers/isAllowedOrigin/isAllowedOrigin.test.ts
+  h_737cf808c1c597 1-29
+libs/common/src/helpers/isAllowedOrigin/isAllowedOrigin.ts
+  h_737cf808c1c597 1-39
+libs/common/src/index.ts
+  h_737cf808c1c597 1-8
+libs/common/src/logger/Logger.spec.ts
+  h_737cf808c1c597 2
+libs/common/src/logger/Logger.ts
+  h_737cf808c1c597 59,235,250,286
+libs/common/src/logger/index.ts
+  h_737cf808c1c597 1
+libs/common/src/schemas/ClientLogEvent/ClientLogEvent.schema.spec.ts
+  h_737cf808c1c597 22,26,37-41
+libs/common/src/schemas/ClientLogEvent/ClientLogEvent.schema.ts
+  h_737cf808c1c597 2,11,26-27
+libs/common/src/schemas/ClientLogEvent/ClientLogSession.schema.ts
+  h_737cf808c1c597 1-10
+libs/common/src/schemas/ClientLogEvent/index.ts
+  h_737cf808c1c597 6
+libs/common/src/schemas/Lang.schema.ts
+  h_737cf808c1c597 10-11
+libs/common/src/types/ScheduleWindow.ts
+  h_737cf808c1c597 1-9
+libs/common/src/types/SessionKeyPayload.ts
+  h_737cf808c1c597 1-3,7
+libs/common/src/types/VideoSessionDetails.ts
+  h_737cf808c1c597 3,6-9
+libs/common/src/types/index.ts
+  h_737cf808c1c597 5,7,19
+libs/common/test/environment/setupCancelablePromiseHook.ts
+  h_737cf808c1c597 1-2,4-83,86-87,89-91,94
+libs/common/test/helpers/setupPartialMock.ts
+  h_737cf808c1c597 3,78-79
+libs/common/tsconfig.json
+  h_737cf808c1c597 4,13-16,19-22
+libs/common/tsconfig.lib.json
+  h_737cf808c1c597 12-14,17-19,21
+libs/common/tsconfig.spec.json
+  h_737cf808c1c597 15-17,19-23
+libs/common/vite.config.ts
+  h_737cf808c1c597 2,6-7,9-61,64-69,72-159,161-185,194,200-201,204-414
+libs/common/web-test/environment/setupFrontendTestEnvironment.ts
+  h_737cf808c1c597 46-48
+libs/common/web-test/fixtures/index.ts
+  h_737cf808c1c597 10
+libs/common/web-test/fixtures/makeArchive.ts
+  h_737cf808c1c597 3-39
+libs/common/web-test/fixtures/makeWindowNavigatorMock/helpers/makeLanguagesMock.ts
+  h_737cf808c1c597 1-12
+libs/common/web-test/fixtures/makeWindowNavigatorMock/makeWindowNavigatorMock.ts
+  h_737cf808c1c597 3,23,36-40
+libs/common/web-test/fixtures/mockPlatformModule.ts
+  h_737cf808c1c597 3-5
+libs/common/web-test/helpers/index.ts
+  h_737cf808c1c597 1-2
+libs/common/web-test/index.ts
+  h_737cf808c1c597 6,8-9
+libs/common/web-test/mocks/index.ts
+  h_737cf808c1c597 4
+libs/common/web-test/mocks/languagesMock.ts
+  h_737cf808c1c597 1-18
+libs/common/web-test/renderAsyncComponent.ts
+  h_737cf808c1c597 9
+libs/common/web-test/renderAsyncHook.ts
+  h_737cf808c1c597 2
+libs/common/web/assertions/createStoreApiAssertion/createStoreApiAssertion.ts
+  h_737cf808c1c597 44,46,51
+libs/common/web/components/SuspenseBoundary/SuspenseBoundary.test.tsx
+  h_737cf808c1c597 5,7
+libs/common/web/components/index.ts
+  h_737cf808c1c597 1
+libs/common/web/constants/index.ts
+  h_737cf808c1c597 1-2
+libs/common/web/documentPictureInPicture/copyStylesToDocument.spec.ts
+  h_737cf808c1c597 1-69
+libs/common/web/documentPictureInPicture/copyStylesToDocument.ts
+  h_737cf808c1c597 1-34
+libs/common/web/documentPictureInPicture/documentPictureInPicture.spec.ts
+  h_737cf808c1c597 1-69
+libs/common/web/documentPictureInPicture/index.ts
+  h_737cf808c1c597 1-9
+libs/common/web/documentPictureInPicture/isDocumentPictureInPictureSupported.ts
+  h_737cf808c1c597 1-25
+libs/common/web/documentPictureInPicture/registerEnterPictureInPictureAction.spec.ts
+  h_737cf808c1c597 1-51
+libs/common/web/documentPictureInPicture/registerEnterPictureInPictureAction.ts
+  h_737cf808c1c597 1-33
+libs/common/web/documentPictureInPicture/syncStylesToWindow.spec.ts
+  h_737cf808c1c597 1-62
+libs/common/web/documentPictureInPicture/syncStylesToWindow.ts
+  h_737cf808c1c597 1-72
+libs/common/web/documentPictureInPicture/useDocumentPictureInPicture.ts
+  h_737cf808c1c597 1-89
+libs/common/web/documentPictureInPicture/waitForStylesheets.spec.ts
+  h_737cf808c1c597 1-26
+libs/common/web/documentPictureInPicture/waitForStylesheets.ts
+  h_737cf808c1c597 1-21
+libs/common/web/errors/index.ts
+  h_737cf808c1c597 1-2
+libs/common/web/execution/index.ts
+  h_737cf808c1c597 1-2
+libs/common/web/hooks/index.ts
+  h_737cf808c1c597 1
+libs/common/web/hooks/use/use$.test.tsx
+  h_737cf808c1c597 4
+libs/common/web/hooks/useStableRef/hooks/useNonDisposableStableRef.ts
+  h_737cf808c1c597 4,16
+libs/common/web/hooks/useStableRef/useStableRef.ts
+  h_737cf808c1c597 6
+libs/common/web/hooks/useSuspenseMemo/useSuspenseMemo.ts
+  h_737cf808c1c597 2
+libs/common/web/index.ts
+  h_737cf808c1c597 1-10
+libs/common/web/logger/index.ts
+  h_737cf808c1c597 1-2
+libs/common/web/platform/index.ts
+  h_737cf808c1c597 4
+libs/core/project.json
+  h_737cf808c1c597 26
+libs/core/src/constants/coreQueryKeys.ts
+  h_737cf808c1c597 1-23
+libs/core/src/constants/index.ts
+  h_737cf808c1c597 1
+libs/core/src/hooks/index.ts
+  h_737cf808c1c597 5-11
+libs/core/src/hooks/useArchives/index.ts
+  h_737cf808c1c597 2-8
+libs/core/src/hooks/useArchives/useArchives.ts
+  h_737cf808c1c597 4,17-36,60,85-99
+libs/core/src/hooks/usePublisherStats/helpers/index.ts
+  h_737cf808c1c597 1-2
+libs/core/src/hooks/usePublisherStats/helpers/readHighestLayerFrameRate.spec.ts
+  h_737cf808c1c597 1-31
+libs/core/src/hooks/usePublisherStats/helpers/readHighestLayerFrameRate.ts
+  h_737cf808c1c597 1-11
+libs/core/src/hooks/usePublisherStats/helpers/readHighestLayerResolution.spec.ts
+  h_737cf808c1c597 1-37
+libs/core/src/hooks/usePublisherStats/helpers/readHighestLayerResolution.ts
+  h_737cf808c1c597 1-19
+libs/core/src/hooks/usePublisherStats/usePublisherStats.spec.ts
+  h_737cf808c1c597 55-88,117-143
+libs/core/src/hooks/usePublisherStats/usePublisherStats.ts
+  h_737cf808c1c597 3,21,65-68,89-93,95-102,168-173
+libs/core/src/hooks/useSubscriberStats/useSubscriberStats.ts
+  h_737cf808c1c597 3,50,58,158-163
+libs/core/src/logger/logger.ts
+  h_737cf808c1c597 1,3
+libs/core/src/stores/index.ts
+  h_737cf808c1c597 5
+libs/core/src/stores/mediaDevices/actions/selectDevice/selectDevice.ts
+  h_737cf808c1c597 36-37,54
+libs/core/src/stores/mediaDevices/actions/syncMediaDevicesInfo.ts
+  h_737cf808c1c597 14,18,20,46,56-58
+libs/core/src/stores/mediaDevices/helpers/getMediaDevicesInfo/getMediaDevicesInfo.ts
+  h_737cf808c1c597 14
+libs/core/src/stores/mediaDevices/helpers/setupDeviceStore/setupDeviceStore.test.ts
+  h_737cf808c1c597 281,446-447
+libs/core/src/stores/mediaDevices/helpers/setupDeviceStore/setupDeviceStore.ts
+  h_737cf808c1c597 31,38,43,76-78
+libs/core/src/stores/notifications/actions/pushNotification.ts
+  h_737cf808c1c597 25-26
+libs/core/src/stores/serverSettings/actions/getSecondsUntilEnd.ts
+  h_737cf808c1c597 1-13
+libs/core/src/stores/serverSettings/actions/internalActions.ts
+  h_737cf808c1c597 1-15
+libs/core/src/stores/serverSettings/hooks/useScheduleStatus.test.ts
+  h_737cf808c1c597 1-92
+libs/core/src/stores/serverSettings/hooks/useServerSettings.ts
+  h_737cf808c1c597 1-38
+libs/core/src/stores/serverSettings/hooks/useServerSettingsInitializer.ts
+  h_737cf808c1c597 1-42
+libs/core/src/stores/serverSettings/index.ts
+  h_737cf808c1c597 1-3
+libs/core/src/stores/serverSettings/selectors/getScheduleStatus/getScheduleStatus.test.ts
+  h_737cf808c1c597 1-32
+libs/core/src/stores/serverSettings/selectors/getScheduleStatus/getScheduleStatus.ts
+  h_737cf808c1c597 1-51
+libs/core/src/stores/serverSettings/selectors/getScheduleStatus/index.ts
+  h_737cf808c1c597 1
+libs/core/src/stores/serverSettings/serverSettings$.test.tsx
+  h_737cf808c1c597 1-148
+libs/core/src/stores/serverSettings/serverSettings$.tsx
+  h_737cf808c1c597 1-111
+libs/core/src/stores/serverSettings/types/ScheduleStatus.ts
+  h_737cf808c1c597 1-16
+libs/core/src/stores/serverSettings/types/ServerSettingsAPI.ts
+  h_737cf808c1c597 1
+libs/core/src/stores/serverSettings/types/ServerSettingsResult.ts
+  h_737cf808c1c597 1-10
+libs/core/src/stores/serverSettings/types/ServerSettingsState.ts
+  h_737cf808c1c597 1-28
+libs/core/src/stores/serverSettings/types/index.ts
+  h_737cf808c1c597 1-4
+libs/core/test/fixtures/makeVideoClientMock.ts
+  h_737cf808c1c597 3,30
+libs/core/test/providers/makeServerSettingsProviderWrapper.ts
+  h_737cf808c1c597 1-13
+libs/core/test/providers/makeTestProvider.ts
+  h_737cf808c1c597 2-7,14,19,24,32,120-124
+libs/core/test/providers/makersIndex.ts
+  h_737cf808c1c597 5-8
+libs/core/tsconfig.json
+  h_737cf808c1c597 26-27,30-31,35
+libs/core/tsconfig.lib.json
+  h_737cf808c1c597 18-19,22-23,27
+libs/core/tsconfig.spec.json
+  h_737cf808c1c597 15-16,19-20
+libs/core/vite.config.ts
+  h_737cf808c1c597 19,21,65
+libs/ui/eslint.config.mjs
+  h_737cf808c1c597 18-27,35-38
+libs/ui/project.json
+  h_737cf808c1c597 24
+libs/ui/src/components/ChoiceChip/ChoiceChip.tsx
+  h_737cf808c1c597 1-33
+libs/ui/src/components/ChoiceChip/index.ts
+  h_737cf808c1c597 1-4
+libs/ui/src/components/Collapsible/components/Summary.tsx
+  h_737cf808c1c597 41
+libs/ui/src/components/Field/Field.tsx
+  h_737cf808c1c597 1,4,6-13,20-43,45-58,63-66
+libs/ui/src/components/Field/FieldDescription.tsx
+  h_737cf808c1c597 1-3,5-7,10-12,14
+libs/ui/src/components/Field/FieldInput.test.tsx
+  h_737cf808c1c597 16,28,40,50,53,55,59,61,73-79
+libs/ui/src/components/Field/FieldInput.tsx
+  h_737cf808c1c597 1,3,5-11,16,18,20,23-42,46,48-62
+libs/ui/src/components/Field/FieldLabel.tsx
+  h_737cf808c1c597 1-2,4-6,9-12,14
+libs/ui/src/components/Field/mergeFieldClasses.ts
+  h_737cf808c1c597 1-14
+libs/ui/src/components/SelectField/SelectField.tsx
+  h_737cf808c1c597 42,51,74
+libs/ui/src/components/Skeleton/Skeleton.tsx
+  h_737cf808c1c597 1-27
+libs/ui/src/components/Skeleton/index.ts
+  h_737cf808c1c597 1
+libs/ui/src/components/index.ts
+  h_737cf808c1c597 7
+libs/ui/src/helpers/handleClientApplicationError/handleClientApplicationError.tsx
+  h_737cf808c1c597 55,63
+libs/ui/src/layout/SplitPanel/SplitPanel.spec.tsx
+  h_737cf808c1c597 1-19
+libs/ui/src/layout/SplitPanel/SplitPanel.tsx
+  h_737cf808c1c597 1-35
+libs/ui/src/layout/SplitPanel/index.ts
+  h_737cf808c1c597 1
+libs/ui/src/theme/helpers/designTokens/designTokens.json
+  h_737cf808c1c597 2-6,8-98,100-106,108-233
+libs/ui/src/theme/helpers/designTokens/helpers/tokensToJson.ts
+  h_737cf808c1c597 5,8-9,15,18-20,25-47,49-50,52,55-57,60,64,66-86,88-96,98-105,107,109-111,115-116,118-135,154
+libs/ui/src/theme/helpers/tailwind/generateTailwindPlugin.ts
+  h_737cf808c1c597 5-6,20-34,36-41,43-48,50-52,54,57-64,66-69,71-79,81-89,91,93,101-102,104,106-114,116-122,124-125,127-142,146-147,152-153,159,161-164,168-174,176-177,179-184,187-188,191-202,205,209-212,214,225-226,228-229,232-238,241-244,262-265,286-287,301-302,365,367
+libs/ui/src/theme/helpers/tailwind/validateVeraThemeTokens.cjs
+  h_737cf808c1c597 1-131
+libs/ui/src/theme/helpers/tailwind/veraUI.cjs
+  h_737cf808c1c597 9-10,12-23,25,27-38,40-41,43-47,50-53,68-276,279-768,771-828
+libs/ui/src/theme/helpers/veraUI.types.ts
+  h_737cf808c1c597 149-153,155,157-180
+libs/ui/tailwind.config.cjs
+  h_737cf808c1c597 4-6
+libs/ui/tsconfig.json
+  h_737cf808c1c597 15-16,19-20,28
+libs/ui/tsconfig.lib.json
+  h_737cf808c1c597 18-19,22-23,29
+libs/ui/tsconfig.spec.json
+  h_737cf808c1c597 22-23
+libs/ui/vite.config.ts
+  h_737cf808c1c597 20,22,67
+nx.json
+  h_737cf808c1c597 61
+package.json
+  h_737cf808c1c597 3,7,11,14-43,46-64,70-73,79,86-87,89,117-118,121,136,158,160,165-167,177-179,181-183,185,193,195-196,200,202,206,208
+pnpm-lock.yaml
+  h_737cf808c1c597 1-16946
+pnpm-workspace.yaml
+  h_737cf808c1c597 1-9
+prebuilds.json
+  h_737cf808c1c597 1-48
+scripts/assertPackageManager.mjs
+  h_737cf808c1c597 1-74
+scripts/assertPnpmInstall.mjs
+  h_737cf808c1c597 1-99
+scripts/build.ts
+  h_737cf808c1c597 84-90,98,103-108,120-122
+scripts/commonPackage/checkVersionBump.ts
+  h_737cf808c1c597 1-99
+scripts/commonPackage/hash.ts
+  h_737cf808c1c597 1-334
+scripts/commonPackage/publish.ts
+  h_737cf808c1c597 1-274
+scripts/commonPackage/publishTarball.cjs
+  h_737cf808c1c597 1-201
+scripts/commonPackage/publishTarball.test.cjs
+  h_737cf808c1c597 1-175
+scripts/debugger/withDebuggerAutoAttach.ts
+  h_737cf808c1c597 1-29
+scripts/dev.ts
+  h_737cf808c1c597 16,19,54,61-63,90-98
+scripts/generateDependenciesList.js
+  h_737cf808c1c597 2,4-7,10-13,15-17,19,21-24,26,28,30-34,37-44,47-57
+scripts/generateEnv.ts
+  h_737cf808c1c597 1-187
+scripts/generateSecret.ts
+  h_737cf808c1c597 1-17
+scripts/generateTokens.ts
+  h_737cf808c1c597 4,16,26,28,34,44,60-62,71
+scripts/lintFileNames.sh
+  h_737cf808c1c597 6-11
+scripts/lintFix.ts
+  h_737cf808c1c597 14-15,18-21,41-42,48-51
+scripts/migrateToYarn.mjs
+  h_737cf808c1c597 1-142
+scripts/prebuilds/applyPrebuildsManifest.ts
+  h_737cf808c1c597 1-75
+scripts/prebuilds/buildCleanedVeraCommit.ts
+  h_737cf808c1c597 1-59
+scripts/prebuilds/connectExistingRepository.ts
+  h_737cf808c1c597 1-51
+scripts/prebuilds/connectToUpstream.ts
+  h_737cf808c1c597 1-53
+scripts/prebuilds/ensureUpstreamRemote.ts
+  h_737cf808c1c597 1-29
+scripts/prebuilds/fetchVera.ts
+  h_737cf808c1c597 1-19
+scripts/prebuilds/findCleanedVeraCommit.ts
+  h_737cf808c1c597 1-32
+scripts/prebuilds/pullFromUpstream.ts
+  h_737cf808c1c597 1-69
+scripts/prebuilds/readPrebuildsManifest.ts
+  h_737cf808c1c597 1-29
+scripts/prebuilds/readSourceCommit.ts
+  h_737cf808c1c597 1-23
+scripts/prebuilds/removeTaggedLines.ts
+  h_737cf808c1c597 1-22
+scripts/prebuilds/runGit.ts
+  h_737cf808c1c597 1-30
+scripts/prebuilds/runGitOrFail.ts
+  h_737cf808c1c597 1-21
+scripts/prebuilds/veraRepository.ts
+  h_737cf808c1c597 1-5
+scripts/preparePackage.ts
+  h_737cf808c1c597 1-69
+scripts/publishPackage.ts
+  h_737cf808c1c597 1-176
+scripts/qualityCheck.ts
+  h_737cf808c1c597 13-14,17-20,39-40,46-48,80-81,88
+scripts/start.ts
+  h_737cf808c1c597 78-79
+scripts/startBackend.ts
+  h_737cf808c1c597 48-50
+scripts/syncUpstream.ts
+  h_737cf808c1c597 1-50
+scripts/testBackend.ts
+  h_737cf808c1c597 3,16,21,28,32,34,41,47-51,57,62,64-65,78,80-83,87-89,91,99,111-119,145-148
+scripts/testFrontend.ts
+  h_737cf808c1c597 4,19-20,22-29,74-75,112-118,143-146
+scripts/testIntegration.ts
+  h_737cf808c1c597 4,10,17,22-26,38-39,45-47,59,65-66,71-84,101-111,115,177-186,189,203,205-206,210,214-224,256-259,269-278
+scripts/testLibs.ts
+  h_737cf808c1c597 22,33,46,60,80-88,102-104,126-129
+scripts/tsCheck.ts
+  h_737cf808c1c597 20-21,27-29,52,64
+scripts/validateConfig.ts
+  h_737cf808c1c597 1-55
+scripts/vcr/findVcrDeployProblems.ts
+  h_737cf808c1c597 1-99
+scripts/vcrDev.ts
+  h_737cf808c1c597 3,8-9,12-27,49-50
+sonar-project.properties
+  h_737cf808c1c597 21,45-49,80
+specs/app-config.schema.json
+  h_737cf808c1c597 1-297
+specs/prebuilds.schema.json
+  h_737cf808c1c597 1-60
+specs/theme.schema.json
+  h_737cf808c1c597 1-130
+theme.example.json
+  h_737cf808c1c597 1-235
+theme.json
+  h_737cf808c1c597 1-235
+vcr-gha.yml
+  h_737cf808c1c597 1-2,4-5,7-8,10,12,16,18,21,26,33-34,37,44,47,54,59,62-63,66-144,146
+vcrBuild.dev.sh
+  h_737cf808c1c597 7-8,10-15
+vcrBuild.sh
+  h_737cf808c1c597 8-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "75669c4543f21375e0e6556252173d7a5eafa035",
+  "prompts": {},
+  "humans": {
+    "h_737cf808c1c597": {
+      "author": "OscarFava <Oscar.Fava@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_f66479d892b10f": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_7440eaf1-6a48-4df4-9912-1cf812ef8a83",
+        "model": "auto"
+      },
+      "human_author": "OscarFava <Oscar.Fava@vonage.com>"
+    }
+  }
+}
