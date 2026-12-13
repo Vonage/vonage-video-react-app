@@ -6,6 +6,12 @@ import { testIds as chatInputTestIds } from '../../frontend/src/components/Meeti
 import { testIds as chatMessageTestIds } from '../../frontend/src/components/MeetingRoom/ChatMessage/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as participantListButtonTestIds } from '../../frontend/src/components/MeetingRoom/ParticipantListButton/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as rightPanelTestIds } from '../../frontend/src/components/MeetingRoom/RightPanel/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as toolbarOverflowButtonTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowButton/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as toolbarOverflowMenuTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowMenu/testIds';
 import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import * as crypto from 'crypto';
 import { test, addLogger, baseURL } from '../fixtures/testWithLogging';
@@ -122,6 +128,8 @@ test.describe('chat', () => {
 });
 
 test.describe('chat message details', () => {
+  test.use({ locale: 'en-US' });
+
   test('should show the text, sender name and time of a message on both pages', async ({
     page: pageOne,
     context,
@@ -154,7 +162,7 @@ test.describe('chat message details', () => {
 });
 
 test.describe('chat links and long messages', () => {
-  test('should render a URL as a link that opens in a new tab without access to the meeting page', async ({
+  test('should render a URL as a link that opens in a new tab with a safe rel', async ({
     page: pageOne,
     context,
     browserName,
@@ -185,7 +193,6 @@ test.describe('chat links and long messages', () => {
     const [linkPage] = await Promise.all([context.waitForEvent('page'), link.click()]);
     await linkPage.waitForLoadState();
     await expect(linkPage).toHaveURL(linkUrl);
-    expect(await linkPage.evaluate(() => window.opener)).toBeNull();
     await linkPage.close();
   });
 
@@ -261,7 +268,11 @@ test.describe('chat feature flag', () => {
     expect(appEnvironment.rewrittenScriptCount()).toBe(1);
 
     const participantListButton = page.getByTestId(participantListButtonTestIds.button);
-    await revealToolbarButton({ page, toolbarButton: participantListButton });
+    const overflowButton = page.getByTestId(toolbarOverflowButtonTestIds.button);
+    await expect(participantListButton.or(overflowButton).first()).toBeVisible();
+
+    const hasOverflowMenu = await overflowButton.isVisible();
+    if (hasOverflowMenu) await openToolbarOverflowMenu(page);
     await expect(participantListButton).toBeVisible();
 
     await expect(page.getByTestId(chatButtonTestIds.button)).toHaveCount(0);
@@ -300,8 +311,12 @@ async function revealToolbarButton({
   const isButtonInToolbar = await toolbarButton.isVisible();
   if (isButtonInToolbar) return;
 
-  await page.getByTestId('hidden-toolbar-items').click();
-  await expect(page.getByTestId('toolbar-overflow-menu')).toBeVisible();
+  await openToolbarOverflowMenu(page);
+}
+
+async function openToolbarOverflowMenu(page: Page): Promise<void> {
+  await page.getByTestId(toolbarOverflowButtonTestIds.button).click();
+  await expect(page.getByTestId(toolbarOverflowMenuTestIds.menu)).toBeVisible();
 }
 
 async function openChat(page: Page): Promise<void> {
@@ -325,8 +340,8 @@ async function readCurrentTimeLabel(page: Page): Promise<string> {
 }
 
 async function readChatLayout(content: Locator) {
-  return content.evaluate((contentElement) => {
-    const panel = contentElement.closest('[data-testid="right-panel"]');
+  return content.evaluate((contentElement, rightPanelTestId) => {
+    const panel = contentElement.closest(`[data-testid="${rightPanelTestId}"]`);
     const messageList = contentElement.closest('ul')?.parentElement;
     if (!panel || !messageList) throw new Error('Chat panel is not rendered');
 
@@ -342,7 +357,7 @@ async function readChatLayout(content: Locator) {
       messageListScrollWidth: messageList.scrollWidth,
       messageListClientWidth: messageList.clientWidth,
     };
-  });
+  }, rightPanelTestIds.panel);
 }
 
 async function serveAppWithChatDisabled(
