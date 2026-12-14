@@ -14,16 +14,9 @@ import usePushToTalk from '@hooks/usePushToTalk';
 import hasMediaProcessorSupport from '@utils/hasMediaProcessorSupport';
 import { env } from '../../../env';
 
-export const testIds = {
-  microphoneDisabledIcon: 'MicDisabledIcon',
-  microphoneOnIcon: 'MicNoneIcon',
-  microphoneOffIcon: 'MicOffToolbar',
-  cameraDisabledIcon: 'VideoCamDisabledIcon',
-  cameraOnIcon: 'VideoCamIcon',
-  cameraOffIcon: 'VideoCamOffIcon',
-  audioDropdownButton: 'audio-dropdown-button',
-  videoDropdownButton: 'video-dropdown-button',
-} as const;
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type DeviceControlButtonProps = {
   deviceType: 'audio' | 'video';

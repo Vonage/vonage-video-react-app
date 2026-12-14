@@ -24,10 +24,16 @@ import { testIds as wizardDialogTestIds } from '../../frontend/src/components/Cr
 import { testIds as wizardFooterTestIds } from '../../frontend/src/components/CreateRoomWizard/components/CreateRoomWizardFooterActions/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as linkCopyTestIds } from '../../frontend/src/components/CreateRoomWizard/components/ShareStep/components/LinkCopyField/testIds';
-import { expect } from '@playwright/test';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as exitButtonTestIds } from '../../frontend/src/components/MeetingRoom/ExitButton/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as deviceControlButtonTestIds } from '../../frontend/src/components/MeetingRoom/DeviceControlButton/testIds';
+import { expect, type Locator, type Page } from '@playwright/test';
+import * as crypto from 'crypto';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import assertNotEmptyString from '../../libs/common/src/assertions/assertNotEmptyString';
 import { test, baseURL } from '../fixtures/testWithLogging';
+import { waitUntilReady } from './utils';
 
 test.beforeEach(async ({ page }) => {
   await page.goto(baseURL);
@@ -185,11 +191,26 @@ test('should keep landing content equivalent across languages', async ({ page })
       joinWaitingRoomButton: 'Unirse a la sala de espera',
       emptyRoomNameErrorText: 'Escribe un ID de sala',
     },
+    {
+      languageCode: 'es',
+      sectionHeading: 'Iniciar una nueva videoconferencia',
+      joinHeading: 'Unirse a una sala',
+      roomNameLabel: 'ID de sala',
+      joinWaitingRoomButton: 'Unirse a la sala de espera',
+      emptyRoomNameErrorText: 'Ingresa un ID de sala válido',
+    },
+    {
+      languageCode: 'ja',
+      sectionHeading: '新しいビデオ会議を開始',
+      joinHeading: 'ルームに参加',
+      roomNameLabel: 'ルームID',
+      joinWaitingRoomButton: '待機ルームに参加',
+      emptyRoomNameErrorText: '有効なルームIDを入力してください',
+    },
   ];
 
   for (const expectation of localizedLandingExpectations) {
-    await page.getByTestId(languageSelectorTestIds.selector).getByRole('combobox').click();
-    await page.getByTestId(languageSelectorTestIds.option(expectation.languageCode)).click();
+    await selectLanguage({ page, languageCode: expectation.languageCode });
 
     await expect(page.getByTestId(roomJoinContainerTestIds.createHeading)).toContainText(
       expectation.sectionHeading
@@ -210,3 +231,74 @@ test('should keep landing content equivalent across languages', async ({ page })
     );
   }
 });
+
+test('should keep the language chosen on the landing page in the waiting room and the meeting room', async ({
+  page,
+  browserName,
+}) => {
+  await selectLanguage({ page, languageCode: 'ja' });
+  await expect(page.getByTestId(roomJoinContainerTestIds.createHeading)).toContainText(
+    '新しいビデオ会議を開始'
+  );
+
+  await page.getByTestId(roomNameInputTestIds.input).fill(crypto.randomBytes(5).toString('hex'));
+  await page.getByTestId(joinWaitRoomButtonTestIds.button).click();
+  await expect(page).toHaveURL(/\/waiting-room\/.+/);
+  await waitUntilReady(page, browserName);
+
+  await expect(page.getByText('参加の準備', { exact: true })).toBeVisible();
+  await expect(page.getByTestId(userNameInputTestIds.input)).toHaveAttribute(
+    'placeholder',
+    'お客様のお名前'
+  );
+  await expect(page.getByTestId(userNameInputTestIds.joinButton)).toHaveText('会議に参加');
+
+  await page.getByTestId(userNameInputTestIds.input).fill('Language User');
+  await page.getByTestId(userNameInputTestIds.joinButton).click();
+  await expect(page).toHaveURL(/\/room\/.+/);
+  await expect(page.locator('.publisher')).toBeVisible();
+
+  await expectTooltip({
+    page,
+    trigger: toolbarButtonWithIcon({ page, iconTestId: exitButtonTestIds.icon }),
+    text: '会議を退出',
+  });
+  await expectTooltip({
+    page,
+    trigger: toolbarButtonWithIcon({
+      page,
+      iconTestId: deviceControlButtonTestIds.microphoneOnIcon,
+    }),
+    text: 'マイクを無効にする',
+  });
+});
+
+async function selectLanguage({
+  page,
+  languageCode,
+}: {
+  page: Page;
+  languageCode: string;
+}): Promise<void> {
+  await page.getByTestId(languageSelectorTestIds.selector).getByRole('combobox').click();
+  await page.getByTestId(languageSelectorTestIds.option(languageCode)).click();
+}
+
+function toolbarButtonWithIcon({ page, iconTestId }: { page: Page; iconTestId: string }): Locator {
+  return page.getByRole('button').filter({ has: page.getByTestId(iconTestId) });
+}
+
+async function expectTooltip({
+  page,
+  trigger,
+  text,
+}: {
+  page: Page;
+  trigger: Locator;
+  text: string;
+}): Promise<void> {
+  await trigger.hover();
+  await expect(page.getByRole('tooltip')).toHaveText(text);
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole('tooltip')).toBeHidden();
+}
