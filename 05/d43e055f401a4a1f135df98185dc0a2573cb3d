@@ -1,0 +1,44 @@
+frontend/src/components/MeetingRoom/ReportIssue/FeedbackForm/FeedbackForm.tsx
+  h_9cf21c851a7c99 16-18,105,115,126,136,146,157,168,182,193
+frontend/src/components/MeetingRoom/ReportIssue/FeedbackForm/FilePicker/FilePicker.spec.tsx
+  h_9cf21c851a7c99 3,59-73
+frontend/src/components/MeetingRoom/ReportIssue/FeedbackForm/FilePicker/FilePicker.tsx
+  h_9cf21c851a7c99 11-13,49,148,161
+frontend/src/components/MeetingRoom/ReportIssue/FeedbackForm/FilePicker/testIds.ts
+  h_9cf21c851a7c99 1-4
+frontend/src/components/MeetingRoom/ReportIssue/FeedbackForm/testIds.ts
+  h_9cf21c851a7c99 1-11
+frontend/src/components/MeetingRoom/ReportIssue/FormSubmitted/FormSubmitted.tsx
+  h_9cf21c851a7c99 7-9,61,64,67,71,89,110
+frontend/src/components/MeetingRoom/ReportIssue/FormSubmitted/testIds.ts
+  h_9cf21c851a7c99 1-8
+frontend/src/components/MeetingRoom/ReportIssueButton/ReportIssueButton.tsx
+  h_9cf21c851a7c99 6,8
+frontend/src/components/MeetingRoom/ReportIssueButton/testIds.ts
+  h_9cf21c851a7c99 1-3
+frontend/src/components/MeetingRoom/RightPanel/RightPanel.tsx
+  h_9cf21c851a7c99 11-13,37
+frontend/src/components/MeetingRoom/RightPanel/testIds.ts
+  h_9cf21c851a7c99 1-3
+frontend/src/components/MeetingRoom/ToolbarOverflowButton/ToolbarOverflowButton.tsx
+  h_9cf21c851a7c99 8,10
+frontend/src/components/MeetingRoom/ToolbarOverflowButton/testIds.ts
+  h_9cf21c851a7c99 1-4
+frontend/src/components/MeetingRoom/ToolbarOverflowMenu/ToolbarOverflowMenu.tsx
+  h_9cf21c851a7c99 22,24
+frontend/src/components/MeetingRoom/ToolbarOverflowMenu/testIds.ts
+  h_9cf21c851a7c99 1-3
+integration-tests/tests/reportIssue.spec.ts
+  h_9cf21c851a7c99 2-17,19-26,85-277
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "05d43e055f401a4a1f135df98185dc0a2573cb3d",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
