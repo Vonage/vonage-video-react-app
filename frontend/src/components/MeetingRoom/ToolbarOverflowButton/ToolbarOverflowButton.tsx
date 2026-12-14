@@ -5,11 +5,9 @@ import { useTranslation } from 'react-i18next';
 import ToolbarButton from '../ToolbarButton';
 import ToolbarOverflowMenu from '../ToolbarOverflowMenu';
 import UnreadMessagesBadge from '../UnreadMessagesBadge';
+import { testIds } from './testIds';
 
-export const testIds = {
-  button: 'hidden-toolbar-items',
-  icon: 'MoreVertIcon',
-} as const;
+export { testIds } from './testIds';
 
 export type CaptionsState = {
   isUserCaptionsEnabled: boolean;

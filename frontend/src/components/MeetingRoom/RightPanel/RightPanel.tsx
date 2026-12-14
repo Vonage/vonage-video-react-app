@@ -8,6 +8,9 @@ import Box from '@mui/material/Box';
 import type { BoxProps } from '@mui/material/Box';
 import classNames from 'classnames';
 import { twMerge } from 'tailwind-merge';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type RightPanelProps = {
   handleClose: () => void;
@@ -31,7 +34,7 @@ const RightPanel = ({
 }: RightPanelProps): ReactElement => {
   return (
     <Box
-      data-testid="right-panel"
+      data-testid={testIds.panel}
       className={twMerge(
         classNames([
           'w-dvw vera-desktop:w-[350px]',

@@ -6,6 +6,9 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type ChatMessageProps = {
   avatarColor: string;
@@ -37,7 +40,7 @@ const ChatMessage = ({
   const { i18n } = useTranslation();
 
   return (
-    <ListItem alignItems="flex-start" data-testid="chat-message">
+    <ListItem alignItems="flex-start" data-testid={testIds.message}>
       <Avatar
         sx={{
           bgcolor: avatarColor,
@@ -58,7 +61,7 @@ const ChatMessage = ({
               variant="body2"
               className="text-vera-text-secondary"
               sx={{ display: 'inline' }}
-              data-testid="chat-msg-participant-name"
+              data-testid={testIds.participantName}
             >
               {name}
             </Typography>
@@ -67,7 +70,7 @@ const ChatMessage = ({
               variant="body2"
               className="text-vera-text-secondary"
               sx={{ paddingLeft: '8px', display: 'inline' }}
-              data-testid="chat-msg-timestamp"
+              data-testid={testIds.timestamp}
             >
               {getFormattedTime(i18n.language, timestamp)}
             </Typography>
@@ -79,7 +82,7 @@ const ChatMessage = ({
             component="span"
             className="text-vera-text-secondary"
             sx={{ overflowWrap: 'break-word' }}
-            data-testid="chat-msg-content"
+            data-testid={testIds.content}
           >
             <FormattedMessageBody message={message} />
           </Typography>
