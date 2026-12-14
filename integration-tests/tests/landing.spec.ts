@@ -35,6 +35,17 @@ import assertNotEmptyString from '../../libs/common/src/assertions/assertNotEmpt
 import { test, baseURL } from '../fixtures/testWithLogging';
 import { waitUntilReady } from './utils';
 
+type LanguageCode = keyof typeof import('../../frontend/src/locales').default;
+
+type LandingLanguageExpectation = {
+  languageCode: LanguageCode;
+  sectionHeading: string;
+  joinHeading: string;
+  roomNameLabel: string;
+  joinWaitingRoomButton: string;
+  emptyRoomNameErrorText: string;
+};
+
 test.beforeEach(async ({ page }) => {
   await page.goto(baseURL);
 });
@@ -150,7 +161,7 @@ test('User should be able to navigate to the next page using enter key', async (
 });
 
 test('should keep landing content equivalent across languages', async ({ page }) => {
-  const localizedLandingExpectations = [
+  const localizedLandingExpectations: LandingLanguageExpectation[] = [
     {
       languageCode: 'en',
       sectionHeading: 'Start a new video meeting',
@@ -206,6 +217,14 @@ test('should keep landing content equivalent across languages', async ({ page })
       roomNameLabel: 'ルームID',
       joinWaitingRoomButton: '待機ルームに参加',
       emptyRoomNameErrorText: '有効なルームIDを入力してください',
+    },
+    {
+      languageCode: 'fr',
+      sectionHeading: 'Démarrer une nouvelle réunion vidéo',
+      joinHeading: 'Rejoindre la salle',
+      roomNameLabel: 'Nom de la salle',
+      joinWaitingRoomButton: "Rejoindre la salle d'attente",
+      emptyRoomNameErrorText: "Ne peut pas être vide ni contenir d'espaces",
     },
   ];
 
@@ -278,7 +297,7 @@ async function selectLanguage({
   languageCode,
 }: {
   page: Page;
-  languageCode: string;
+  languageCode: LanguageCode;
 }): Promise<void> {
   await page.getByTestId(languageSelectorTestIds.selector).getByRole('combobox').click();
   await page.getByTestId(languageSelectorTestIds.option(languageCode)).click();
