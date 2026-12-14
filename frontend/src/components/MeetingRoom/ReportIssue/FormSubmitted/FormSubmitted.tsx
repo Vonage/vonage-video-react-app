@@ -4,6 +4,9 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Link from '@mui/material/Link';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type TicketResponseType = {
   message: string;
@@ -55,17 +58,17 @@ const FormSubmitted = ({
         >
           {ticketResponse.ticketUrl ? (
             <Box component="span">
-              <Typography data-testid="thank-you-text" variant="h6" sx={{ mb: 1 }}>
+              <Typography data-testid={testIds.thankYouText} variant="h6" sx={{ mb: 1 }}>
                 {t('feedbackForm.submitted.thanks')}
               </Typography>
-              <Typography variant="body2" data-testid="submitted-content-text">
+              <Typography variant="body2" data-testid={testIds.submittedContentText}>
                 {t('feedbackForm.submitted.content')}
               </Typography>
-              <Typography variant="body2" data-testid="message-text" sx={{ mb: 1.5 }}>
+              <Typography variant="body2" data-testid={testIds.messageText} sx={{ mb: 1.5 }}>
                 {ticketResponse.message}
               </Typography>
               <Link
-                data-testid="track-progress-text"
+                data-testid={testIds.trackProgressText}
                 href={ticketResponse.ticketUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -83,7 +86,7 @@ const FormSubmitted = ({
           ) : (
             <Typography
               variant="body1"
-              data-testid="error-text"
+              data-testid={testIds.errorText}
               className="text-vera-text-secondary"
             >
               {t('feedbackForm.submitted.error')}
@@ -104,7 +107,7 @@ const FormSubmitted = ({
           type="submit"
           variant="contained"
           fullWidth
-          data-testid="close-button-form-submitted"
+          data-testid={testIds.closeButton}
           onClick={handleCloseFormSubmitted}
           sx={{
             textTransform: 'none',

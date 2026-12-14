@@ -13,6 +13,9 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type FormType = {
   title: string;
@@ -99,7 +102,7 @@ const FeedbackForm = ({
       >
         <Typography
           variant="body1"
-          data-testid="title-report-issue"
+          data-testid={testIds.titleLabel}
           className="text-vera-text-secondary"
           sx={getStyleTypography()}
         >
@@ -109,7 +112,7 @@ const FeedbackForm = ({
           fullWidth
           variant="outlined"
           name="title"
-          data-testid="title-input"
+          data-testid={testIds.titleInput}
           value={formData.title}
           onChange={handleChange}
           error={errors.title}
@@ -120,7 +123,7 @@ const FeedbackForm = ({
               textLimit={REPORT_TITLE_LIMIT}
               isError={errors.title}
               formText={formData.title}
-              testId="title-error"
+              testId={testIds.titleError}
             />
           }
           sx={{
@@ -130,7 +133,7 @@ const FeedbackForm = ({
         />
         <Typography
           variant="body1"
-          data-testid="name-report-issue"
+          data-testid={testIds.nameLabel}
           className="text-vera-text-secondary"
           sx={getStyleTypography()}
         >
@@ -140,7 +143,7 @@ const FeedbackForm = ({
           fullWidth
           variant="outlined"
           name="name"
-          data-testid="name-input"
+          data-testid={testIds.nameInput}
           value={formData.name}
           onChange={handleChange}
           error={errors.name}
@@ -151,7 +154,7 @@ const FeedbackForm = ({
               textLimit={REPORT_NAME_LIMIT}
               isError={errors.name}
               formText={formData.name}
-              testId="name-error"
+              testId={testIds.nameError}
             />
           }
           sx={{
@@ -162,7 +165,7 @@ const FeedbackForm = ({
         />
 
         <Typography
-          data-testid="description-report-issue"
+          data-testid={testIds.issueLabel}
           variant="body1"
           className="text-vera-text-secondary"
           sx={getStyleTypography()}
@@ -176,7 +179,7 @@ const FeedbackForm = ({
           multiline
           rows={8}
           name="issue"
-          data-testid="issue-input"
+          data-testid={testIds.issueInput}
           value={formData.issue}
           onChange={handleChange}
           error={errors.issue}
@@ -187,7 +190,7 @@ const FeedbackForm = ({
               textLimit={REPORT_DESCRIPTION_LIMIT}
               isError={errors.issue}
               formText={formData.issue}
-              testId="description-error"
+              testId={testIds.issueError}
             />
           }
           sx={{

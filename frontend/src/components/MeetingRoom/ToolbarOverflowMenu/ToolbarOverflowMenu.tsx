@@ -19,10 +19,9 @@ import { useMiniMode } from '../../../Context/MiniMode';
 import PostCallTranscriptionButton from '../PostCallTranscriptionButton/PostCallTranscriptionButton';
 import getToolbarButtonVisibility from '../Toolbar/helpers/getToolbarButtonVisibility';
 import isDisplayableToolbarButton from '../Toolbar/helpers/isDisplayableToolbarButton';
+import { testIds } from './testIds';
 
-export const testIds = {
-  menu: 'toolbar-overflow-menu',
-} as const;
+export { testIds } from './testIds';
 
 export type CaptionsState = {
   isUserCaptionsEnabled: boolean;

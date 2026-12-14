@@ -8,6 +8,9 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import VividIcon from '@ui/components/VividIcon';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 // Setting the maximum file size to 20MB
 const maxFileSize = 2e7;
@@ -43,6 +46,7 @@ const FilePicker = ({
    */
   const handleDeleteFile = () => {
     setImageSrc('');
+    onFileSelect('');
   };
 
   /**
@@ -141,6 +145,7 @@ const FilePicker = ({
               <Box
                 component="img"
                 alt="screenshot"
+                data-testid={testIds.screenshotPreview}
                 width={100}
                 height={80}
                 ref={imageRef}
@@ -153,7 +158,7 @@ const FilePicker = ({
               />
               <Tooltip arrow title={t('filePicker.delete')}>
                 <IconButton
-                  data-testid="delete-screenshot"
+                  data-testid={testIds.deleteScreenshot}
                   onClick={handleDeleteFile}
                   className="bg-vera-tertiary hover:bg-vera-tertiary-hover"
                   sx={{
