@@ -1,6 +1,6 @@
 import * as fs from 'node:fs';
 
-const SOURCE_COMMIT_FILE = 'SOURCE_COMMIT.txt';
+export const SOURCE_COMMIT_FILE = 'SOURCE_COMMIT.txt';
 const FULL_SHA = /^[0-9a-f]{40}$/i;
 
 /**

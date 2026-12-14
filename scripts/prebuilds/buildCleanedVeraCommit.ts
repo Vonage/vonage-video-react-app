@@ -44,7 +44,7 @@ function buildCleanedVeraCommit({
         tree,
         ...parentArgs,
         '-m',
-        `VERA ${shortVeraCommit} without the Vonage-only files`,
+        `VERA ${shortVeraCommit}`,
         '-m',
         `${VERA_COMMIT_TRAILER}: ${veraCommit}`,
       ],

@@ -24,13 +24,27 @@ Also available for [iOS](https://github.com/Vonage/vonage-video-ios-app) and [An
 
 You need a Vonage application with Video turned on, and its private key ([how to create one](./docs/GETTING_STARTED.md#2-create-a-vonage-application)).
 
-```bash
-pnpm install
-cp backend/.env.example backend/.env   # set VONAGE_APP_ID, VONAGE_PRIVATE_KEY and SESSION_KEY_SECRET (pnpm generate:secret)
-pnpm dev
-```
+1. Install the project:
 
-Open [http://localhost:5173](http://localhost:5173), create a room and open its link in a second tab; both tabs should show both videos. [Getting Started](./docs/GETTING_STARTED.md) covers every step, including `backend/.env`.
+   ```bash
+   pnpm install
+   ```
+
+2. Create `backend/.env` with your application ID, private key and session secret, as [Getting Started › Create `backend/.env`](./docs/GETTING_STARTED.md#4-create-backendenv) describes.
+
+3. Sync with VERA upstream to get the latest updates ([how it works](./docs/GETTING_STARTED.md#get-updates-from-vera)):
+
+   ```bash
+   pnpm sync:upstream
+   ```
+
+4. Start the app:
+
+   ```bash
+   pnpm dev
+   ```
+
+Open [http://localhost:5173](http://localhost:5173), create a room and open its link in a second tab; both tabs should show both videos. [Getting Started](./docs/GETTING_STARTED.md) covers every step.
 
 **Building the iOS or Android app?** Use this backend's URL as its base API URL, running it [on your machine](./docs/GETTING_STARTED.md#backend-for-the-android-or-ios-app) or [on VCR](./docs/DEPLOY_VCR.md).
 
