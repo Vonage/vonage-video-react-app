@@ -3,10 +3,9 @@ import { ReactElement, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import ToolbarButton from '../ToolbarButton';
 import VividIcon from '@ui/components/VividIcon';
+import { testIds } from './testIds';
 
-export const testIds = {
-  button: 'report-issue-button',
-} as const;
+export { testIds } from './testIds';
 
 export type ReportIssueButtonProps = {
   handleClick: () => void;
