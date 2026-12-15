@@ -1,0 +1,22 @@
+README.md
+  h_c939f8fae0de97 18
+docs/ARCHITECTURE.md
+  h_c939f8fae0de97 70
+frontend/src/utils/VonageVideoClient/vonageVideoClient.ts
+  h_c939f8fae0de97 165
+package.json
+  h_c939f8fae0de97 178
+pnpm-lock.yaml
+  h_c939f8fae0de97 39-40,3392-3393,11579
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0895580fa35abfd036aa6519e398de66718bde74",
+  "prompts": {},
+  "humans": {
+    "h_c939f8fae0de97": {
+      "author": "Hossein Movahed <hr.movahed6@gmail.com>"
+    }
+  }
+}
