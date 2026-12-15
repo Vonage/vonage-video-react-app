@@ -5,6 +5,7 @@ import connectToUpstream from './prebuilds/connectToUpstream';
 import connectExistingRepository from './prebuilds/connectExistingRepository';
 import findCleanedVeraCommit from './prebuilds/findCleanedVeraCommit';
 import pullFromUpstream from './prebuilds/pullFromUpstream';
+import { SOURCE_COMMIT_FILE } from './prebuilds/readSourceCommit';
 
 /**
  * Keeps a copy downloaded from the Vonage dashboard connected to VERA.
@@ -17,6 +18,17 @@ function main() {
   const isGitInstalled = runGit({ args: ['--version'] }).isSuccess;
   if (!isGitInstalled) throw new Error('git is not installed or not on your PATH.');
 
+  const isRepository = fs.existsSync('.git');
+  const previous = isRepository ? findCleanedVeraCommit() : null;
+  const isDownloadedCopy = fs.existsSync(SOURCE_COMMIT_FILE);
+
+  if (previous === null && !isDownloadedCopy) {
+    console.log(
+      `\n✅ Nothing to sync: this folder has no ${SOURCE_COMMIT_FILE}, so it isn't a copy downloaded from the Vonage dashboard.\n`
+    );
+    return;
+  }
+
   const hasGitIdentity = ['user.name', 'user.email'].every(
     (key) => runGit({ args: ['config', key] }).output !== ''
   );
@@ -28,12 +40,11 @@ function main() {
 
   process.on('SIGINT', function waitForGitToStop() {});
 
-  if (!fs.existsSync('.git')) {
+  if (!isRepository) {
     connectToUpstream();
     return;
   }
 
-  const previous = findCleanedVeraCommit();
   if (previous === null) {
     connectExistingRepository();
     return;

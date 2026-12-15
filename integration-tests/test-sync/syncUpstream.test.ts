@@ -126,6 +126,18 @@ describe('pnpm sync:upstream', () => {
     expect(git(sandbox.copyFolder, 'log', '-1', '--format=%s')).toMatch(/^Connect to VERA /);
   });
 
+  it('does nothing in a VERA clone, which is not a downloaded copy', () => {
+    const headBefore = git(sandbox.veraFolder, 'rev-parse', 'HEAD');
+
+    const result = runSync({ folder: sandbox.veraFolder });
+
+    expect(result.status).toBe(0);
+    expect(result.output).toContain('Nothing to sync');
+    expect(git(sandbox.veraFolder, 'rev-parse', 'HEAD')).toBe(headBefore);
+    expect(git(sandbox.veraFolder, 'branch', '--list', VERA_BRANCH)).toBe('');
+    expect(git(sandbox.veraFolder, 'remote')).toBe('');
+  });
+
   it('merges VERA changes with the user changes and keeps the Vonage-only files out', () => {
     expect(runSync().status).toBe(0);
     writeCopyFile('README.md', `${readCopyFile('README.md')}My note\n`);
@@ -273,9 +285,12 @@ function createDownload(veraCommit: string) {
   writeCopyFile('SOURCE_COMMIT.txt', `${veraCommit}\n`);
 }
 
-function runSync({ env = sandbox.env }: { env?: NodeJS.ProcessEnv } = {}) {
+function runSync({
+  env = sandbox.env,
+  folder = sandbox.copyFolder,
+}: { env?: NodeJS.ProcessEnv; folder?: string } = {}) {
   const result = spawnSync(TSX_PATH, ['scripts/syncUpstream.ts'], {
-    cwd: sandbox.copyFolder,
+    cwd: folder,
     env,
     encoding: 'utf8',
   });
