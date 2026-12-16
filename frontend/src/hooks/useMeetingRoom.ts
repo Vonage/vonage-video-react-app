@@ -177,7 +177,7 @@ const useMeetingRoom = () => {
 
       const { result: payload } = tryCatch(() => JSON.parse(data ?? '') as { event?: string });
 
-      if (payload?.event !== 'restartFailed') return;
+      if (payload?.event !== 'restartFailed' || !isUserCaptionsEnabled) return;
 
       setIsUserCaptionsEnabled(false);
       setCaptionsErrorResponse(t('captions.restartFailed'));
@@ -188,7 +188,7 @@ const useMeetingRoom = () => {
     return () => {
       vonageVideoClient.off('signal:captions', handleCaptionsSignal);
     };
-  }, [vonageVideoClient, t]);
+  }, [vonageVideoClient, t, isUserCaptionsEnabled]);
 
   useRedirectOnPublisherError({
     publishingError,
