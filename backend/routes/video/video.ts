@@ -221,10 +221,7 @@ videoRouter.post(
       }
 
       const isMatchingRestartTrigger =
-        event === 'sessionStatus' &&
-        status === 'stopped' &&
-        captionsRestartFlag !== null &&
-        captionsId === captionsRestartFlag;
+        event === 'sessionStatus' && status === 'stopped' && captionsId === captionsRestartFlag;
 
       if (!isMatchingRestartTrigger) return;
 
