@@ -172,7 +172,9 @@ const useMeetingRoom = () => {
   useEffect(() => {
     if (!vonageVideoClient) return undefined;
 
-    const handleCaptionsSignal = ({ data }: SignalEvent) => {
+    const handleCaptionsSignal = ({ data, from }: SignalEvent) => {
+      if (from) return;
+
       const { result: payload } = tryCatch(() => JSON.parse(data ?? '') as { event?: string });
 
       if (payload?.event !== 'restartFailed') return;
