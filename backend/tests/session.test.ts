@@ -754,6 +754,31 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
             expect(response.statusCode).toEqual(200);
             expect(captionsIdAfter).toEqual('captions-id-active');
           });
+
+          it('a per-stream failure while the session is still transcribing is a no-op', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                realPerStreamFailedWhileTranscribingPayload({
+                  sessionId: validSessionId,
+                  captionsId: 'captions-id-active',
+                  streamId: 'stream-id-1',
+                })
+              );
+
+            const captionsIdAfter = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsIdAfter).toEqual('captions-id-active');
+          });
         });
       });
     });
@@ -848,6 +873,37 @@ function realPerStreamStoppedPayload({
     targetLanguageCode: 'en-US',
     status: 'stopped',
     updatedAt: 1797371420,
+    group: 'captions',
+  };
+}
+
+/**
+ * Payload shape captured from a real Vonage webhook sent when a single stream fails to be
+ * captioned while the session's top-level status is still "transcribing" for the other streams.
+ */
+function realPerStreamFailedWhileTranscribingPayload({
+  sessionId,
+  captionsId,
+  streamId,
+}: {
+  sessionId: string;
+  captionsId: string;
+  streamId: string;
+}) {
+  return {
+    captionsId,
+    reason: 'failed to caption the audio stream',
+    sessionId,
+    languageCode: 'en-US',
+    duration: 182,
+    createdAt: 1797437085,
+    provider: 'aws-transcribe',
+    stream: { streamId, streamStatus: 'failed' },
+    event: 'streamStatus',
+    projectId: '21cac582-688a-406e-8ab6-91bcbe6a0491',
+    targetLanguageCode: 'en-US',
+    status: 'transcribing',
+    updatedAt: 1797437268,
     group: 'captions',
   };
 }
