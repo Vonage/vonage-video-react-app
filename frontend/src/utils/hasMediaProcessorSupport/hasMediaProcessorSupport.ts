@@ -4,8 +4,6 @@ import { isFirefox, isWebKit } from '@web/platform';
 
 type MediaProcessorType = Parameters<typeof hasSdkMediaProcessorSupport>[0];
 
-const isDesktop = (): boolean => new UAParser(navigator.userAgent).getDevice().type === undefined;
-
 /**
  * Wraps the SDK `hasMediaProcessorSupport` to gate background effects and advanced noise suppression.
  * WebKit and non-desktop Firefox stay excluded although the SDK can report support on them.
@@ -20,5 +18,9 @@ const hasMediaProcessorSupport = (type: MediaProcessorType): boolean => {
 
   return hasSdkMediaProcessorSupport(type);
 };
+
+function isDesktop(): boolean {
+  return new UAParser(navigator.userAgent).getDevice().type === undefined;
+}
 
 export default hasMediaProcessorSupport;
