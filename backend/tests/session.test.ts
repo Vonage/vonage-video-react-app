@@ -587,6 +587,44 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
             expect(captionsId).toBeNull();
           });
 
+          it('captions self-healed by Vonage after a migration are disabled and then restarted for the active streams', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            singletonVideoInstance.disableCaptions.mockClear();
+            singletonVideoInstance.enableCaptions.mockClear();
+
+            const selfHealedResponse = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                realSelfHealedAfterMigrationPayload({
+                  sessionId: validSessionId,
+                  captionsId: 'captions-id-active',
+                })
+              );
+
+            expect(selfHealedResponse.statusCode).toEqual(200);
+            expect(singletonVideoInstance.disableCaptions).toHaveBeenCalledWith(
+              'captions-id-active'
+            );
+            expect(singletonVideoInstance.enableCaptions).not.toHaveBeenCalled();
+
+            const restartResponse = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                realSessionLevelStoppedPayload({
+                  sessionId: validSessionId,
+                  captionsId: 'captions-id-active',
+                })
+              );
+
+            expect(restartResponse.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).toHaveBeenCalledTimes(1);
+          });
+
           it('the same stopped webhook sent twice only restarts captions once', async () => {
             await sessionService.setCaptionsId({
               sessionId: validSessionId,
@@ -745,6 +783,33 @@ function realSessionLevelStoppedPayload({
     sessionId,
     event: 'sessionStatus',
     status: 'stopped',
+    provider: 'aws-transcribe',
+    languageCode: 'en-US',
+    targetLanguageCode: 'en-US',
+    projectId: '21cac582-688a-406e-8ab6-91bcbe6a0491',
+    createdAt: 1797371306,
+    updatedAt: 1797371420,
+    group: 'captions',
+  };
+}
+
+/**
+ * Payload shape captured from a real Vonage session-level "started" captions webhook, sent when
+ * Vonage restarts the captions job itself after a server rotation, keeping the same captionsId.
+ */
+function realSelfHealedAfterMigrationPayload({
+  sessionId,
+  captionsId,
+}: {
+  sessionId: string;
+  captionsId: string;
+}) {
+  return {
+    captionsId,
+    reason: 'Session restarted due to session migration',
+    sessionId,
+    event: 'sessionStatus',
+    status: 'started',
     provider: 'aws-transcribe',
     languageCode: 'en-US',
     targetLanguageCode: 'en-US',

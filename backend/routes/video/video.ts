@@ -176,7 +176,7 @@ videoHandler.use$('startArchive', async ({ input, assertInput, next }) => {
 videoRouter.post(
   '/hooks/captions',
   httpHandler(async (req: Request, res: Response) => {
-    const { sessionId, captionsId, status, event } = assertResult(() => {
+    const { sessionId, captionsId, status, event, reason } = assertResult(() => {
       const parsedPayload = CaptionsHookPayloadSchema.safeParse(req.body);
 
       if (parsedPayload.success) return parsedPayload.data;
@@ -204,6 +204,20 @@ videoRouter.post(
         await sessionService.setCaptionsId({ sessionId, captionsId });
       } else if (event === 'sessionStatus' && captionsId === storedCaptionsId) {
         await sessionService.setCaptionsId({ sessionId, captionsId: null });
+      }
+
+      // Vonage restarts the captions session by itself on a server rotation, but it does not
+      // resume transcription for the streams recreated by the rotation. Disabling it here forces
+      // a genuine "stopped" webhook, which the restart trigger below turns into a clean re-enable.
+      const isSelfHealedAfterServerRotation =
+        event === 'sessionStatus' &&
+        status === 'started' &&
+        (reason ?? '').toLowerCase().includes('session migration');
+
+      if (isSelfHealedAfterServerRotation) {
+        await sessionService.setCaptionsRestartFlag({ sessionId, captionsId });
+        await videoClient.video.disableCaptions(captionsId);
+        return;
       }
 
       const isMatchingRestartTrigger =
