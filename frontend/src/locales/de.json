@@ -174,6 +174,7 @@
   "captions.disable": "Untertitel deaktivieren",
   "captions.enable": "Untertitel aktivieren",
   "captions.errors": "Untertitelfehler: {{captionsErrorResponse}}",
+  "captions.restartFailed": "Die Untertitel wurden deaktiviert. Aktiviere sie erneut, um fortzufahren.",
   "chat.ariaLabel": "Chat umschalten",
   "chat.close": "Chat schließen",
   "chat.copied": "Kopiert",

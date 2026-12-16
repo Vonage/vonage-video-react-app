@@ -231,7 +231,9 @@ describe('useMeetingRoom', () => {
 
     await waitFor(() => {
       expect(result.current.isUserCaptionsEnabled).toBe(false);
-      expect(result.current.captionsErrorResponse).toEqual('Unknown error occurred');
+      expect(result.current.captionsErrorResponse).toEqual(
+        'Captions were turned off. Turn them on again to continue.'
+      );
     });
   });
 
