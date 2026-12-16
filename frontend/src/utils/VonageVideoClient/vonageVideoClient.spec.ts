@@ -500,6 +500,52 @@ describe('VonageVideoClient', () => {
     });
   });
 
+  describe('own captions subscriber destroyed', () => {
+    const mockPublisher: Publisher = {
+      id: 'publisher-id',
+    } as unknown as Publisher;
+
+    it('resubscribes to the local stream when the hidden subscriber is destroyed while still publishing', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+      const newHiddenSubscriber = Object.assign(new EventEmitter(), {
+        id: 'new-hidden-subscriber',
+      }) as unknown as TestSubscriber;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockSubscribePromise.mockResolvedValueOnce(newHiddenSubscriber);
+
+      const ownCaptionsSubscriberChanges: (Subscriber | null)[] = [];
+      vonageVideoClient?.on('ownCaptionsSubscriberChanged', (subscriber) => {
+        ownCaptionsSubscriberChanges.push(subscriber);
+      });
+
+      mockSubscriber.emit('destroyed');
+      await wait(0);
+
+      expect(mockSubscribePromise).toHaveBeenCalledWith(mockStream, expect.anything(), {
+        audioVolume: 0,
+      });
+      expect(ownCaptionsSubscriberChanges).toEqual([null, newHiddenSubscriber]);
+    });
+
+    it('does not resubscribe when the hidden subscriber is destroyed after unpublishing', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      vonageVideoClient?.unpublish(streamPublisher);
+      mockSubscribePromise.mockClear();
+
+      mockSubscriber.emit('destroyed');
+      await wait(0);
+
+      expect(mockSubscribePromise).not.toHaveBeenCalled();
+    });
+  });
+
   it('unpublish should unpublish a stream from the session', async () => {
     const mockPublisher: Publisher = {
       id: 'publisher-id',
