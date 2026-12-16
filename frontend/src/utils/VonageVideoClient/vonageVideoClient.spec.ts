@@ -614,6 +614,24 @@ describe('VonageVideoClient', () => {
 
       expect(mockSubscribePromise).not.toHaveBeenCalled();
     });
+
+    it('ignores a restarted signal sent by a participant instead of the backend', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockSubscribePromise.mockClear();
+
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restarted' }),
+        from: { connectionId: 'some-other-participant' },
+      });
+      await wait(0);
+
+      expect(mockSubscribePromise).not.toHaveBeenCalled();
+    });
   });
 
   it('unpublish should unpublish a stream from the session', async () => {

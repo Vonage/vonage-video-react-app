@@ -624,7 +624,11 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
    * @param {SignalEvent} event - The captions signal event received from the session.
    * @private
    */
-  private handleCaptionsSignal = ({ data }: SignalEvent): void => {
+  private handleCaptionsSignal = ({ data, from }: SignalEvent): void => {
+    if (from) {
+      return;
+    }
+
     const { result: payload } = tryCatch(() => JSON.parse(data ?? '') as { event?: string });
 
     if (payload?.event !== 'restarted') {
