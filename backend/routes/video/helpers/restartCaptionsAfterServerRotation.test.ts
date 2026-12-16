@@ -45,13 +45,40 @@ describe('restartCaptionsAfterServerRotation', () => {
     consoleErrorSpy.mockRestore();
   });
 
-  it('logs and resolves without throwing when ensureCaptionsEnabled fails', async () => {
+  it('retries ensureCaptionsEnabled and succeeds without sending a failure signal', async () => {
+    const sessionService = {
+      getSessionKeyBySessionId: vi.fn().mockResolvedValue('session-key'),
+    } as unknown as SessionStorage;
+    const ensureCaptionsEnabled = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('transient failure'))
+      .mockResolvedValue({ captionsId: null });
+    const sendSignal = vi.fn().mockResolvedValue(undefined);
+    const videoClient = {
+      ensureCaptionsEnabled,
+      video: { sendSignal },
+    } as unknown as VideoClient;
+
+    await restartCaptionsAfterServerRotation({
+      sessionId: 'session-id',
+      sessionService,
+      videoClient,
+    });
+
+    expect(ensureCaptionsEnabled).toHaveBeenCalledTimes(2);
+    expect(sendSignal).not.toHaveBeenCalled();
+  });
+
+  it('logs and sends a failure signal once retries are exhausted', async () => {
     const sessionService = {
       getSessionKeyBySessionId: vi.fn().mockResolvedValue('session-key'),
     } as unknown as SessionStorage;
     const restartError = new Error('ensureCaptionsEnabled failed');
+    const ensureCaptionsEnabled = vi.fn().mockRejectedValue(restartError);
+    const sendSignal = vi.fn().mockResolvedValue(undefined);
     const videoClient = {
-      ensureCaptionsEnabled: vi.fn().mockRejectedValue(restartError),
+      ensureCaptionsEnabled,
+      video: { sendSignal },
     } as unknown as VideoClient;
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
@@ -59,9 +86,14 @@ describe('restartCaptionsAfterServerRotation', () => {
       restartCaptionsAfterServerRotation({ sessionId: 'session-id', sessionService, videoClient })
     ).resolves.toBeUndefined();
 
+    expect(ensureCaptionsEnabled).toHaveBeenCalledTimes(3);
     expect(consoleErrorSpy).toHaveBeenCalledWith(
       '[Error] Failed to restart captions after server rotation',
       expect.objectContaining({ sessionId: 'session-id', error: restartError })
+    );
+    expect(sendSignal).toHaveBeenCalledWith(
+      { type: 'captions', data: JSON.stringify({ event: 'restartFailed' }) },
+      'session-id'
     );
 
     consoleErrorSpy.mockRestore();
