@@ -1,0 +1,35 @@
+frontend/src/locales/fr.json
+  s_02042acd627533::t_06cea930a0c8d5 177
+frontend/src/locales/de.json
+  s_02042acd627533::t_a6f5e458ceb8d6 177
+frontend/src/locales/ja.json
+  s_02042acd627533::t_295fe58d175a1b 187
+frontend/src/hooks/tests/useMeetingRoom.spec.tsx
+  s_02042acd627533::t_73ccf550d10fd1 234-236
+frontend/src/hooks/useMeetingRoom.ts
+  s_02042acd627533::t_eaedf3312d6f68 181
+frontend/src/locales/en.json
+  s_02042acd627533::t_ef7009c467f28f 177
+frontend/src/locales/it.json
+  s_02042acd627533::t_f090d691b23a00 177
+frontend/src/locales/es.json
+  s_02042acd627533::t_e1c2b3b45a8be4 177
+frontend/src/locales/es-MX.json
+  s_02042acd627533::t_99a1a4d59db22a 177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d2e98e987a6a8a00eef104033d613f10bb2f817a",
+  "prompts": {},
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
