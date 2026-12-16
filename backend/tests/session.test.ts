@@ -545,9 +545,8 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
               .post('/v2/hooks/captions')
               .set('Content-Type', 'application/json')
               .send(
-                createCaptionsHookPayload({
-                  event: 'sessionStatus',
-                  status: 'stopped',
+                realSessionLevelStoppedPayload({
+                  sessionId: validSessionId,
                   captionsId: 'captions-id-active',
                 })
               );
@@ -678,12 +677,10 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
               .post('/v2/hooks/captions')
               .set('Content-Type', 'application/json')
               .send(
-                createCaptionsHookPayload({
-                  event: 'streamStatus',
-                  status: 'stopped',
+                realPerStreamStoppedPayload({
+                  sessionId: validSessionId,
                   captionsId: 'captions-id-active',
-                  reason: 'Stopped captioning stream.',
-                  stream: { streamId: 'stream-id-1', streamStatus: 'stopped' },
+                  streamId: 'stream-id-1',
                 })
               );
 
@@ -704,6 +701,65 @@ function getMockedVideoInstances(): MockedVideoInstance[] {
   return VideoMock.mock.results
     .filter((result) => result.type === 'return')
     .map((result) => result.value);
+}
+
+/**
+ * Payload shape captured from a real Vonage session-level "stopped" captions webhook during
+ * manual server rotation testing (ngrok), with only sessionId/captionsId parameterized.
+ */
+function realSessionLevelStoppedPayload({
+  sessionId,
+  captionsId,
+}: {
+  sessionId: string;
+  captionsId: string;
+}) {
+  return {
+    captionsId,
+    reason: 'Session migration in progress.',
+    sessionId,
+    event: 'sessionStatus',
+    status: 'stopped',
+    provider: 'aws-transcribe',
+    languageCode: 'en-US',
+    targetLanguageCode: 'en-US',
+    projectId: '21cac582-688a-406e-8ab6-91bcbe6a0491',
+    createdAt: 1797371306,
+    updatedAt: 1797371420,
+    group: 'captions',
+  };
+}
+
+/**
+ * Payload shape captured from a real Vonage per-stream "stopped" captions webhook during manual
+ * testing, sent when a single participant's stream stops while the captions job otherwise
+ * keeps running for the rest of the session.
+ */
+function realPerStreamStoppedPayload({
+  sessionId,
+  captionsId,
+  streamId,
+}: {
+  sessionId: string;
+  captionsId: string;
+  streamId: string;
+}) {
+  return {
+    captionsId,
+    reason: 'Stopped captioning stream.',
+    sessionId,
+    languageCode: 'en-US',
+    duration: 114,
+    createdAt: 1797371306,
+    provider: 'aws-transcribe',
+    stream: { streamId, streamStatus: 'stopped' },
+    event: 'streamStatus',
+    projectId: '21cac582-688a-406e-8ab6-91bcbe6a0491',
+    targetLanguageCode: 'en-US',
+    status: 'stopped',
+    updatedAt: 1797371420,
+    group: 'captions',
+  };
 }
 
 function createCaptionsHookPayload(overrides: Partial<Record<string, unknown>> = {}) {
