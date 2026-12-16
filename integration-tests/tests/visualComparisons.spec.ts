@@ -25,6 +25,8 @@ import { testIds as reportIssueButtonTestIds } from '../../frontend/src/componen
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as feedbackFormTestIds } from '../../frontend/src/components/MeetingRoom/ReportIssue/FeedbackForm/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as rightPanelTestIds } from '../../frontend/src/components/MeetingRoom/RightPanel/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as toolbarOverflowButtonTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowButton/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as toolbarOverflowMenuTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowMenu/testIds';
@@ -93,7 +95,7 @@ test('Waiting page UI test', async ({ page, isMobile }) => {
     .catch(() => {});
   await page.waitForTimeout(500); // Let page settle for screenshot
   await expect(page).toHaveScreenshot({
-    mask: [page.locator('.video__element'), page.locator('[data-testid="app-version"]')],
+    mask: [page.locator('.video__element'), page.getByTestId(footerLinksTestIds.version)],
     maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
     timeout: TIMEOUTS.DEFAULT,
   });
@@ -108,7 +110,7 @@ test('Unsupported browser page UI test', async ({ page, isMobile }) => {
   await page.goto(`${baseURL}unsupported-browser`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(500); // Let page settle for screenshot
   await expect(page).toHaveScreenshot({
-    mask: [page.locator('[data-testid="app-version"]')],
+    mask: [page.getByTestId(footerLinksTestIds.version)],
     maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
     timeout: TIMEOUTS.DEFAULT,
   });
@@ -204,7 +206,7 @@ test.describe('Waiting page schedule UI test', () => {
           colorScheme === 'dark'
         );
         await expect(page).toHaveScreenshot({
-          mask: [page.locator('.video__element'), page.locator('[data-testid="app-version"]')],
+          mask: [page.locator('.video__element'), page.getByTestId(footerLinksTestIds.version)],
           maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
           timeout: TIMEOUTS.DEFAULT,
         });
@@ -225,7 +227,7 @@ test.describe('Meeting room timer UI test', () => {
       minutesLeft: 6,
     });
     await expect(page.getByRole('timer')).toBeHidden();
-    await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions(page));
+    await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions({ page }));
   });
   for (const colorScheme of colorSchemes) {
     test(`about to finish ${colorScheme}`, async ({ page, request, isMobile, browserName }) => {
@@ -240,12 +242,12 @@ test.describe('Meeting room timer UI test', () => {
       await page.clock.setFixedTime(endsAt - 4 * minuteInMilliseconds);
       await expect(page.getByText('The meeting is about to finish')).toBeVisible();
       await expect(page.getByRole('timer')).toHaveText('4 min left');
-      await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions(page));
+      await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions({ page }));
       await page.getByRole('button', { name: 'Dismiss notification' }).click();
       await expect(page.getByText('The meeting is about to finish')).toBeHidden();
       await page.mouse.move(0, 0);
       await expect(page.getByRole('tooltip')).toBeHidden();
-      await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions(page));
+      await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions({ page }));
     });
   }
   test('ended', async ({ page, request, isMobile, browserName }) => {
@@ -269,7 +271,7 @@ test.describe('Meeting room timer UI test', () => {
     await expect(page.getByText('This meeting has ended')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Go back to meeting' })).toBeHidden();
     await expect(page.getByText('Download session content')).toBeVisible();
-    await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions(page));
+    await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions({ page }));
   });
 
   async function openScheduledMeetingRoom({
@@ -330,17 +332,22 @@ test.describe('Meeting room timer UI test', () => {
     await expect(page.getByRole('tooltip')).toBeHidden();
     return { endsAt };
   }
-  function getMeetingRoomScreenshotOptions(page: Page) {
-    return {
-      mask: [
-        page.locator('[data-testid="app-version"]'),
-        page.locator('[data-testid="time-room-name"]'),
-      ],
-      maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
-      timeout: TIMEOUTS.DEFAULT,
-    };
-  }
 });
+
+function getMeetingRoomScreenshotOptions({ page, roomName }: { page: Page; roomName?: string }) {
+  const roomNameMask = roomName ? [page.getByText(roomName, { exact: true })] : [];
+  return {
+    mask: [
+      page.locator('video'),
+      page.locator('.video__element'),
+      page.getByTestId(footerLinksTestIds.version),
+      page.locator('[data-testid="time-room-name"]'),
+      ...roomNameMask,
+    ],
+    maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
+    timeout: TIMEOUTS.DEFAULT,
+  };
+}
 
 const staticFileCache = new Map<
   string,
@@ -551,7 +558,7 @@ test.describe('Meeting screens UI test', () => {
     const { roomName } = await openMeetingWithTwoParticipants({ pageOne, context, browserName });
 
     await expect(pageOne).toHaveScreenshot(
-      getMeetingScreenshotOptions({ page: pageOne, roomName })
+      getMeetingRoomScreenshotOptions({ page: pageOne, roomName })
     );
   });
 
@@ -564,18 +571,20 @@ test.describe('Meeting screens UI test', () => {
     await expect(page.getByText('This session has no content to download')).toBeVisible();
     await hideTooltips(page);
 
-    await expect(page).toHaveScreenshot(getMeetingScreenshotOptions({ page }));
+    await expect(page).toHaveScreenshot(getMeetingRoomScreenshotOptions({ page }));
   });
 
   test('advanced settings dialog', async ({ page, browserName }) => {
     await openWaitingRoom({ page, browserName });
 
     await openWaitingRoomAdvancedSettings({ page, tab: 'video' });
-    await expect(page.getByTestId('advanced-settings-video-camera-resolution')).toBeVisible();
+    const mirroringSwitch = page.getByTestId('advanced-settings-video-self-view-mirroring');
+    await expect(mirroringSwitch).toBeChecked();
+    await expect(mirroringSwitch).toBeInViewport();
     await hideTooltips(page);
 
     const dialog = page.getByTestId('advanced-settings-dialog').getByRole('dialog');
-    await expect(dialog).toHaveScreenshot(getDialogScreenshotOptions(dialog));
+    await expect(dialog).toHaveScreenshot(getElementScreenshotOptions(dialog));
   });
 
   test('background effects dialog', async ({ page, browserName }) => {
@@ -597,17 +606,17 @@ test.describe('Meeting screens UI test', () => {
       .toBe(true);
     await hideTooltips(page);
 
-    await expect(dialog).toHaveScreenshot(getDialogScreenshotOptions(dialog));
+    await expect(dialog).toHaveScreenshot(getElementScreenshotOptions(dialog));
   });
 
   test('report issue dialog', async ({ page, browserName }) => {
-    const roomName = crypto.randomBytes(5).toString('hex');
-    await joinMeetingRoom({ page, browserName, username: 'User One', roomName });
+    await joinMeetingRoom({ page, browserName, username: 'User One', isMicrophoneOn: true });
 
     await openReportIssue(page);
     await hideTooltips(page);
 
-    await expect(page).toHaveScreenshot(getMeetingScreenshotOptions({ page, roomName }));
+    const reportIssuePanel = page.getByTestId(rightPanelTestIds.panel);
+    await expect(reportIssuePanel).toHaveScreenshot(getElementScreenshotOptions(reportIssuePanel));
   });
 
   async function openWaitingRoom({
@@ -628,18 +637,20 @@ test.describe('Meeting screens UI test', () => {
     browserName,
     username,
     roomName = crypto.randomBytes(5).toString('hex'),
+    isMicrophoneOn = false,
   }: {
     page: Page;
     browserName: string;
     username: string;
     roomName?: string;
+    isMicrophoneOn?: boolean;
   }): Promise<void> {
     await openMeetingRoomWithSettings({
       page,
       roomName,
       username,
       videoOff: true,
-      audioOff: true,
+      audioOff: !isMicrophoneOn,
       browserName,
     });
     await expect(page.locator('.publisher')).toBeVisible();
@@ -700,24 +711,9 @@ test.describe('Meeting screens UI test', () => {
     await expect(page.getByRole('tooltip')).toHaveCount(0);
   }
 
-  function getMeetingScreenshotOptions({ page, roomName }: { page: Page; roomName?: string }) {
-    const roomNameMask = roomName ? [page.getByText(roomName, { exact: true })] : [];
+  function getElementScreenshotOptions(element: Locator) {
     return {
-      mask: [
-        page.locator('video'),
-        page.locator('.video__element'),
-        page.locator('[data-testid="app-version"]'),
-        page.locator('[data-testid="time-room-name"]'),
-        ...roomNameMask,
-      ],
-      maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
-      timeout: TIMEOUTS.DEFAULT,
-    };
-  }
-
-  function getDialogScreenshotOptions(dialog: Locator) {
-    return {
-      mask: [dialog.locator('video')],
+      mask: [element.locator('video')],
       maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
       timeout: TIMEOUTS.DEFAULT,
     };
