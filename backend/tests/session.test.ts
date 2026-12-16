@@ -38,7 +38,7 @@ await mockVonageVideoSdk({
 
 const startServer = (await import('../server')).default;
 const sessionService = getSessionStorageService();
-type MockedVideoInstance = { startArchive: Mock; enableCaptions: Mock };
+type MockedVideoInstance = { startArchive: Mock; enableCaptions: Mock; disableCaptions: Mock };
 
 const { Video: VideoMock } = (await import('@vonage/video')) as unknown as {
   Video: Mock<unknown[], MockedVideoInstance>;
@@ -488,11 +488,12 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
             singletonVideoInstance.enableCaptions.mockClear();
           });
 
-          it('/hooks/session with reason=serverRotation sets captionsRestartFlag and preserves captionsId', async () => {
+          it('/hooks/session with reason=serverRotation sets captionsRestartFlag, preserves captionsId and does not disable captions', async () => {
             await sessionService.setCaptionsId({
               sessionId: validSessionId,
               captionsId: 'captions-id-active',
             });
+            singletonVideoInstance.disableCaptions.mockClear();
 
             const response = await request(server)
               .post('/v2/hooks/session')
@@ -511,6 +512,30 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
             expect(response.statusCode).toEqual(200);
             expect(captionsRestartFlag).toEqual('captions-id-active');
             expect(captionsIdAfterRotation).toEqual('captions-id-active');
+            expect(singletonVideoInstance.disableCaptions).not.toHaveBeenCalled();
+          });
+
+          it('/hooks/session with reason other than serverRotation disables captions and clears captionsId', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            singletonVideoInstance.disableCaptions.mockClear();
+
+            const response = await request(server)
+              .post('/v2/hooks/session')
+              .set('Content-Type', 'application/json')
+              .send(createSessionHookPayload({ event: 'sessionDestroyed', reason: 'other' }));
+
+            const captionsIdAfter = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(singletonVideoInstance.disableCaptions).toHaveBeenCalledWith(
+              'captions-id-active'
+            );
+            expect(captionsIdAfter).toBeNull();
           });
 
           it('/hooks/session with reason=serverRotation and no captionsId sets no flag', async () => {
