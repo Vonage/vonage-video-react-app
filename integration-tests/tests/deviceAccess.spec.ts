@@ -1,4 +1,8 @@
 // eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as previewAvatarTestIds } from '../../frontend/src/components/WaitingRoom/PreviewAvatar/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as videoContainerTestIds } from '../../frontend/src/components/WaitingRoom/VideoContainer/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as userNameInputTestIds } from '../../frontend/src/components/WaitingRoom/UserNameInput/testIds';
 import { expect, type Page } from '@playwright/test';
 import * as crypto from 'crypto';
@@ -101,7 +105,7 @@ test.describe('device access', () => {
         'src',
         '/images/access-dialog-pending.png'
       );
-      await expect(page.getByTestId('VideoContainerSkeleton')).toBeVisible();
+      await expect(page.getByTestId(videoContainerTestIds.skeleton)).toBeVisible();
     });
   });
 
@@ -122,8 +126,8 @@ test.describe('device access', () => {
         'src',
         '/images/access-dialog-rejected.png'
       );
-      await expect(page.getByTestId('VideoContainerSkeleton')).toBeVisible();
-      await expect(page.getByTestId('PersonIcon')).toBeVisible();
+      await expect(page.getByTestId(videoContainerTestIds.skeleton)).toBeVisible();
+      await expect(page.getByTestId(previewAvatarTestIds.avatar)).toBeVisible();
       await expect(page.getByTestId(userNameInputTestIds.joinButton)).toHaveCount(0);
     });
   });
