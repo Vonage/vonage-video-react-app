@@ -1,0 +1,14 @@
+integration-tests/tests/visualComparisons.spec.ts
+  h_9cf21c851a7c99 28-29,98,113,209,230,245,250,274,337-351,561,574,581-583,587,609,613,618-619,640,646,653,714,716
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0829b4bde7092768f6eae99a97c66e34714ea249",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
