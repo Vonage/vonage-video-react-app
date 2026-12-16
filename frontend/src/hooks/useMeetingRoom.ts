@@ -178,7 +178,7 @@ const useMeetingRoom = () => {
       if (payload?.event !== 'restartFailed') return;
 
       setIsUserCaptionsEnabled(false);
-      setCaptionsErrorResponse(t('errors.unknown'));
+      setCaptionsErrorResponse(t('captions.restartFailed'));
     };
 
     vonageVideoClient.on('signal:captions', handleCaptionsSignal);

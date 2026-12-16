@@ -184,6 +184,7 @@
   "captions.disable": "字幕を無効にする",
   "captions.enable": "字幕を有効にする",
   "captions.errors": "字幕エラー: {{captionsErrorResponse}}",
+  "captions.restartFailed": "字幕がオフになりました。続けるには再度オンにしてください。",
   "chat.ariaLabel": "チャットを切り替える",
   "chat.close": "チャットを閉じる",
   "chat.copied": "コピーしました",
