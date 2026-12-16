@@ -1,0 +1,22 @@
+README.md
+  h_c939f8fae0de97 21
+frontend/src/components/WaitingRoom/MenuMoreOptions/MenuMoreOptions.spec.tsx
+  h_c939f8fae0de97 141,152
+frontend/src/utils/hasMediaProcessorSupport/hasMediaProcessorSupport.spec.ts
+  h_c939f8fae0de97 10,12-13,15,26,30,34-40,42-46,50-52,55-60,63
+frontend/src/utils/hasMediaProcessorSupport/hasMediaProcessorSupport.ts
+  h_c939f8fae0de97 2,7-8,11-12,17,19
+integration-tests/tests/waitingRoom.spec.ts
+  h_c939f8fae0de97 32,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0117386a1baadb22e1aaeaf5073b435eb361c22d",
+  "prompts": {},
+  "humans": {
+    "h_c939f8fae0de97": {
+      "author": "Hossein Movahed <hr.movahed6@gmail.com>"
+    }
+  }
+}
