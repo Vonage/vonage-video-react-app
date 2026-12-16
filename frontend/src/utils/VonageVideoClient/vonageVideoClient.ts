@@ -426,6 +426,9 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
    */
   private handleSignal = (event: SignalEvent) => {
     const { type } = event;
+    if (type === 'signal:captions') {
+      this.handleCaptionsSignal(event);
+    }
     if (type === 'signal:chat' || type === 'signal:emoji' || type === 'signal:captions') {
       this.emit(type, event);
     }
@@ -595,18 +598,38 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
       return;
     }
 
-    subscriber.on('destroyed', this.handleOwnCaptionsSubscriberDestroyed);
+    subscriber.on('destroyed', () => this.handleOwnCaptionsSubscriberDestroyed(subscriber));
     this.hiddenSubscriber = subscriber;
     this.emit('ownCaptionsSubscriberChanged', this.hiddenSubscriber);
   };
 
   /**
-   * A server rotation destroys this subscriber with no other event signaling it.
+   * A server rotation destroys this subscriber with no other event signaling it. Resubscription
+   * is driven by the backend's "restarted" captions signal (see handleCaptionsSignal) instead of
+   * from here, so this only clears the stale reference and skips if it was already replaced.
    * @private
    */
-  private handleOwnCaptionsSubscriberDestroyed = (): void => {
+  private handleOwnCaptionsSubscriberDestroyed = (destroyedSubscriber: Subscriber): void => {
+    if (this.hiddenSubscriber !== destroyedSubscriber) {
+      return;
+    }
+
     this.hiddenSubscriber = null;
     this.emit('ownCaptionsSubscriberChanged', null);
+  };
+
+  /**
+   * Resubscribes to the local participant's own captions once the backend confirms it restarted
+   * captions after a server rotation, instead of waiting for the hidden subscriber to notice.
+   * @param {SignalEvent} event - The captions signal event received from the session.
+   * @private
+   */
+  private handleCaptionsSignal = ({ data }: SignalEvent): void => {
+    const { result: payload } = tryCatch(() => JSON.parse(data ?? '') as { event?: string });
+
+    if (payload?.event !== 'restarted') {
+      return;
+    }
 
     const stream = this.localPublisher?.stream;
 
