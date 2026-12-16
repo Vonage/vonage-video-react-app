@@ -202,7 +202,7 @@ videoRouter.post(
 
       if (status === 'started') {
         await sessionService.setCaptionsId({ sessionId, captionsId });
-      } else if (captionsId === storedCaptionsId) {
+      } else if (event === 'sessionStatus' && captionsId === storedCaptionsId) {
         await sessionService.setCaptionsId({ sessionId, captionsId: null });
       }
 

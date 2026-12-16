@@ -667,6 +667,33 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
             expect(response.statusCode).toEqual(200);
             expect(captionsIdAfter).toEqual('captions-id-stored');
           });
+
+          it('a per-stream stopped webhook carrying the job captionsId does NOT clear the stored captionsId', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                createCaptionsHookPayload({
+                  event: 'streamStatus',
+                  status: 'stopped',
+                  captionsId: 'captions-id-active',
+                  reason: 'Stopped captioning stream.',
+                  stream: { streamId: 'stream-id-1', streamStatus: 'stopped' },
+                })
+              );
+
+            const captionsIdAfter = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsIdAfter).toEqual('captions-id-active');
+          });
         });
       });
     });
