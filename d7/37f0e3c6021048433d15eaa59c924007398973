@@ -1,0 +1,14 @@
+integration-tests/tests/landing.spec.ts
+  h_9cf21c851a7c99 38-48,164,221-228,300
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d737f0e3c6021048433d15eaa59c924007398973",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
