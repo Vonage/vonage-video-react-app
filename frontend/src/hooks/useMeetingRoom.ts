@@ -14,6 +14,8 @@ import useSessionKeyParam from './useSessionKeyParam';
 import { screenShare$ } from '@Context';
 import frontendLogger from '../logger';
 import attempt from '@common/execution/attempt';
+import tryCatch from '@common/execution/tryCatch';
+import type { SignalEvent } from '@app-types/session';
 
 const useMeetingRoom = () => {
   const videoClient = runtime$.useVideoClient();
@@ -63,6 +65,7 @@ const useMeetingRoom = () => {
     recordingAlreadyNotified,
     archiveIdStartedBySelf,
     transcriptionArchiveId,
+    vonageVideoClient,
   } = useSessionContext();
 
   const { toggleShareScreen } = screenShare$.use.actions();
@@ -165,6 +168,25 @@ const useMeetingRoom = () => {
       window.location.reload();
     }
   }, [accessStatus]);
+
+  useEffect(() => {
+    if (!vonageVideoClient) return undefined;
+
+    const handleCaptionsSignal = ({ data }: SignalEvent) => {
+      const { result: payload } = tryCatch(() => JSON.parse(data ?? '') as { event?: string });
+
+      if (payload?.event !== 'restartFailed') return;
+
+      setIsUserCaptionsEnabled(false);
+      setCaptionsErrorResponse(t('errors.unknown'));
+    };
+
+    vonageVideoClient.on('signal:captions', handleCaptionsSignal);
+
+    return () => {
+      vonageVideoClient.off('signal:captions', handleCaptionsSignal);
+    };
+  }, [vonageVideoClient, t]);
 
   useRedirectOnPublisherError({
     publishingError,

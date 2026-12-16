@@ -1,11 +1,13 @@
-import { waitFor, renderHook as renderHookBase } from '@testing-library/react';
+import { act, waitFor, renderHook as renderHookBase } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import EventEmitter from 'events';
 import useMeetingRoom from '../useMeetingRoom';
 import { makeTestProvider, ProviderOptions, providers } from '@test/providers';
 import { MemoryRouter } from 'react-router-dom';
 import { DEVICE_ACCESS_STATUS } from '@utils/constants';
 import { env } from '../../env';
 import type { VideoClient } from '@core/services';
+import type VonageVideoClient from '@utils/VonageVideoClient';
 import frontendLogger from '../../logger';
 
 const mockSessionId = '1_MX4xMjM0NTY3OH4-VGh1IEZlYiAyNyAwODozMjozNCBQU1QgMjAyMH4wLjI0NDYxMjE';
@@ -202,6 +204,62 @@ describe('useMeetingRoom', () => {
         }),
       })
     );
+  });
+
+  it('turns off captions and shows an error when the backend reports a failed captions restart', async () => {
+    const fakeVonageVideoClient = new EventEmitter();
+
+    const { result } = renderHook(() => useMeetingRoom(), {
+      sessionContext: {
+        __interceptor: (ctx) => {
+          if (ctx) ctx.vonageVideoClient = fakeVonageVideoClient as unknown as VonageVideoClient;
+        },
+      },
+    });
+
+    act(() => {
+      result.current.captionsState.setIsUserCaptionsEnabled(true);
+    });
+
+    act(() => {
+      fakeVonageVideoClient.emit('signal:captions', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restartFailed' }),
+        from: null,
+      });
+    });
+
+    await waitFor(() => {
+      expect(result.current.isUserCaptionsEnabled).toBe(false);
+      expect(result.current.captionsErrorResponse).toEqual('Unknown error occurred');
+    });
+  });
+
+  it('ignores captions signals with an unrelated event', () => {
+    const fakeVonageVideoClient = new EventEmitter();
+
+    const { result } = renderHook(() => useMeetingRoom(), {
+      sessionContext: {
+        __interceptor: (ctx) => {
+          if (ctx) ctx.vonageVideoClient = fakeVonageVideoClient as unknown as VonageVideoClient;
+        },
+      },
+    });
+
+    act(() => {
+      result.current.captionsState.setIsUserCaptionsEnabled(true);
+    });
+
+    act(() => {
+      fakeVonageVideoClient.emit('signal:captions', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'started' }),
+        from: null,
+      });
+    });
+
+    expect(result.current.isUserCaptionsEnabled).toBe(true);
+    expect(result.current.captionsErrorResponse).toBe('');
   });
 
   it('does not navigate to goodbye when reconnecting is true', async () => {
