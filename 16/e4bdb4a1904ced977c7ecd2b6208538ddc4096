@@ -1,0 +1,26 @@
+backend/routes/video/video.ts
+  s_02042acd627533::t_927c2163386efa 205
+backend/tests/session.test.ts
+  s_02042acd627533::t_d42468796ae898 670-696
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "16e4bdb4a1904ced977c7ecd2b6208538ddc4096",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
