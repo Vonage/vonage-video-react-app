@@ -54,6 +54,37 @@ describe('CaptionsBox', () => {
     expect(getByTestId('captions-box')).toBeInTheDocument();
   });
 
+  it('renders only remote captions when there is no own captions subscriber', () => {
+    const remoteSubscriber = Object.assign(new EventEmitter(), {
+      getCaptionsTranslationLanguage: () => null,
+      setCaptionsTranslationLanguage: vi.fn().mockResolvedValue(undefined),
+      stream: { streamId: 'remote-1', name: 'Remote User' },
+    }) as unknown as Subscriber & EventEmitter;
+
+    sessionContext.ownCaptionsSubscriber = null;
+    sessionContext.subscriberWrappers = [
+      {
+        id: 'remote-1',
+        element: document.createElement('video'),
+        isScreenshare: false,
+        isPinned: false,
+        subscriber: remoteSubscriber,
+      },
+    ];
+
+    const { getByText } = render(<CaptionsBox />);
+
+    act(() => {
+      remoteSubscriber.emit('captionReceived', {
+        streamId: 'remote-1',
+        caption: 'Hello from remote',
+        isFinal: true,
+      });
+    });
+
+    expect(getByText('Hello from remote')).toBeInTheDocument();
+  });
+
   it('keys captions by the wrapper id when subscriber.id is missing', () => {
     const wrapperWithoutSubscriberId = createSubscriberWrapper('wrapper-stable-id');
     wrapperWithoutSubscriberId.subscriber = {
