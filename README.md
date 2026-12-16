@@ -18,7 +18,7 @@ Also available for [iOS](https://github.com/Vonage/vonage-video-ios-app) and [An
 | Vonage Video SDK | `@vonage/client-sdk-video` 2.36.1 |
 | ![Chrome icon](/docs/assets/chrome.svg) Chrome, ![Firefox icon](/docs/assets/ff.svg) Firefox, ![Edge icon](/docs/assets/edge.svg) Edge, ![Opera icon](/docs/assets/opera.svg) Opera, ![Safari icon](/docs/assets/safari.svg) Safari | Latest release |
 | Minimum device width | 360px |
-| Media Processors | Chromium-based browsers only (see [OT.hasMediaProcessorSupport](https://vonage.github.io/video-docs/video-js-reference/latest/OT.html#hasMediaProcessorSupport)) |
+| Media Processors | Chromium-based browsers; background blur and replacement also on desktop Firefox (see [OT.hasMediaProcessorSupport](https://vonage.github.io/video-docs/video-js-reference/latest/OT.html#hasMediaProcessorSupport)) |
 
 ## Running locally
 
