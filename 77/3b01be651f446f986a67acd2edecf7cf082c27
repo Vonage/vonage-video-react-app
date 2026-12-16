@@ -1,0 +1,30 @@
+frontend/src/Context/BackgroundPublisherProvider/useBackgroundPublisher/useBackgroundPublisher.spec.tsx
+  h_9cf21c851a7c99 123,147-149
+frontend/src/Context/BackgroundPublisherProvider/useBackgroundPublisher/useBackgroundPublisher.tsx
+  h_9cf21c851a7c99 222-226,241
+frontend/src/Context/PreviewPublisherProvider/usePreviewPublisher/usePreviewPublisher.tsx
+  h_9cf21c851a7c99 214
+frontend/src/components/WaitingRoom/PreviewAvatar/PreviewAvatar.spec.tsx
+  h_9cf21c851a7c99 4,33
+frontend/src/components/WaitingRoom/PreviewAvatar/PreviewAvatar.tsx
+  h_9cf21c851a7c99 6-8,44,56
+frontend/src/components/WaitingRoom/PreviewAvatar/testIds.ts
+  h_9cf21c851a7c99 1-3
+frontend/src/components/WaitingRoom/VideoContainer/VideoContainer.skeleton.tsx
+  h_9cf21c851a7c99 6-8,15
+frontend/src/components/WaitingRoom/VideoContainer/testIds.ts
+  h_9cf21c851a7c99 1-3
+integration-tests/tests/deviceAccess.spec.ts
+  h_9cf21c851a7c99 2-5,108,129-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "773b01be651f446f986a67acd2edecf7cf082c27",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
