@@ -312,7 +312,9 @@ videoRouter.post(
     })();
 
     await Promise.allSettled([
-      captionsId ? videoClient.video.disableCaptions(captionsId) : Promise.resolve(),
+      isServerRotation || !captionsId
+        ? Promise.resolve()
+        : videoClient.video.disableCaptions(captionsId),
       ...pendingArchiveStops,
     ]);
 
