@@ -237,6 +237,33 @@ describe('useMeetingRoom', () => {
     });
   });
 
+  it('ignores a captions signal sent by a participant instead of the backend', () => {
+    const fakeVonageVideoClient = new EventEmitter();
+
+    const { result } = renderHook(() => useMeetingRoom(), {
+      sessionContext: {
+        __interceptor: (ctx) => {
+          if (ctx) ctx.vonageVideoClient = fakeVonageVideoClient as unknown as VonageVideoClient;
+        },
+      },
+    });
+
+    act(() => {
+      result.current.captionsState.setIsUserCaptionsEnabled(true);
+    });
+
+    act(() => {
+      fakeVonageVideoClient.emit('signal:captions', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restartFailed' }),
+        from: { connectionId: 'some-other-participant' },
+      });
+    });
+
+    expect(result.current.isUserCaptionsEnabled).toBe(true);
+    expect(result.current.captionsErrorResponse).toBe('');
+  });
+
   it('ignores captions signals with an unrelated event', () => {
     const fakeVonageVideoClient = new EventEmitter();
 
