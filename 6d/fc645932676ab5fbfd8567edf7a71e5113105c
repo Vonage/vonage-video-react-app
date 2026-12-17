@@ -1,0 +1,34 @@
+frontend/src/components/WaitingRoom/VideoContainerButton/VideoContainerButton.tsx
+  h_9cf21c851a7c99 7-9,36
+integration-tests/tests/chat.spec.ts
+  h_9cf21c851a7c99 15
+frontend/src/components/MeetingRoom/EmojiGridButton/EmojiGridButton.tsx
+  h_9cf21c851a7c99 8-10
+frontend/src/components/MeetingRoom/ArchivingButton/ArchivingButton.tsx
+  h_9cf21c851a7c99 13-15
+integration-tests/fixtures/serveAppWithEnvironment.ts
+  h_9cf21c851a7c99 1-59
+frontend/src/components/MeetingRoom/ArchivingButton/testIds.ts
+  h_9cf21c851a7c99 1-3
+frontend/src/components/MeetingRoom/EmojiGridButton/testIds.ts
+  h_9cf21c851a7c99 1-3
+frontend/src/components/MeetingRoom/LayoutButton/LayoutButton.tsx
+  h_9cf21c851a7c99 8-10
+frontend/src/components/MeetingRoom/LayoutButton/testIds.ts
+  h_9cf21c851a7c99 1-4
+integration-tests/tests/featureFlags.spec.ts
+  h_9cf21c851a7c99 1-227
+frontend/src/components/WaitingRoom/VideoContainerButton/testIds.ts
+  h_9cf21c851a7c99 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6dfc645932676ab5fbfd8567edf7a71e5113105c",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
