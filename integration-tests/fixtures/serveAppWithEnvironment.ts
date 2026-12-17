@@ -28,7 +28,7 @@ const serveAppWithEnvironment = async ({
 }): Promise<{ countAppliedOverrides: () => number }> => {
   const appOrigin = new URL(baseURL).origin;
   const overrides = Object.entries(environment).map(([key, value]) => ({
-    pattern: new RegExp(`([{,]\\s*["']?${key}["']?\\s*:\\s*)(["'])[^"']*\\2`, 'g'),
+    pattern: new RegExp(String.raw`([{,]\s*["']?${key}["']?\s*:\s*)(["'])[^"']*\2`, 'g'),
     value,
   }));
   let appliedOverrideCount = 0;

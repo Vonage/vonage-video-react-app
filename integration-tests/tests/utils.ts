@@ -3,7 +3,7 @@ import { testIds as toolbarOverflowButtonTestIds } from '../../frontend/src/comp
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as toolbarOverflowMenuTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowMenu/testIds';
 import { type BrowserContext, type Locator, type Page, expect } from '@playwright/test';
-import * as crypto from 'crypto';
+import * as crypto from 'node:crypto';
 import { addLogger, baseURL } from '../fixtures/testWithLogging';
 
 export const waitUntilReady = async (page, browserName) => {
