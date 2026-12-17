@@ -1,0 +1,16 @@
+integration-tests/fixtures/serveAppWithEnvironment.ts
+  h_9cf21c851a7c99 31
+integration-tests/tests/utils.ts
+  h_9cf21c851a7c99 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a4e71842233fa8c17ded02e3bdaf82942687166b",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
