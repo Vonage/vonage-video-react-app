@@ -4,6 +4,8 @@
  * in specs/app-config.schema.json that declares an `x-envVar` becomes one export. The generated
  * file ends by sourcing env.defaults.sh, which holds every project default that is not generated.
  * Run: pnpm sync:env
+ * Check without writing: pnpm sync:env --check fails when env.sh differs from the generated output
+ * or when a schema x-envVar is missing from appEnvKeys.
  *
  * env.sh is a generated artifact; do not edit it by hand. Update app-config.json, the schema or
  * env.defaults.sh.
@@ -11,8 +13,11 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import appEnvKeys from '../frontend/appEnvKeys';
 
 const commandName = 'sync:env';
+const isCheckMode = process.argv.includes('--check');
 
 const configFilePath = path.resolve('app-config.json');
 const schemaFilePath = path.resolve('specs/app-config.schema.json');
@@ -153,15 +158,17 @@ function buildGroupBlock(group: EnvVariableGroup, config: Record<string, unknown
   return [`# ${group.sectionName}`, ...exportLines].join('\n');
 }
 
+function collectSchemaMappings(schema: SchemaNode): EnvVariableMapping[] {
+  return collectEnvVariableMappings({ node: schema, parentPath: [], isParentRequired: true });
+}
+
 function buildEnvFileContents(args: {
   config: Record<string, unknown>;
   schema: SchemaNode;
 }): string {
-  const mappings = collectEnvVariableMappings({
-    node: args.schema,
-    parentPath: [],
-    isParentRequired: true,
-  }).filter((mapping) => !environmentOnlyVariableNames.has(mapping.name));
+  const mappings = collectSchemaMappings(args.schema).filter(
+    (mapping) => !environmentOnlyVariableNames.has(mapping.name)
+  );
   const groups = groupBySection(mappings);
   const groupBlocks = groups
     .map((group) => buildGroupBlock(group, args.config))
@@ -172,12 +179,72 @@ function buildEnvFileContents(args: {
   return `${[header, ...groupBlocks, defaultsImportLine].join('\n\n')}\n`;
 }
 
+function findDriftError(expectedContents: string): string | null {
+  if (!fs.existsSync(outputFilePath)) {
+    return 'env.sh not found. Run `pnpm sync:env` and commit env.sh.';
+  }
+
+  const committedContents = fs.readFileSync(outputFilePath, 'utf-8');
+
+  if (committedContents === expectedContents) return null;
+
+  const committedLines = committedContents.replace(/\n$/, '').split('\n');
+  const expectedLines = expectedContents.replace(/\n$/, '').split('\n');
+  const lineCount = Math.max(committedLines.length, expectedLines.length);
+  const lineIndex = Array.from({ length: lineCount }, (_, index) => index).find(
+    (index) => committedLines[index] !== expectedLines[index]
+  );
+  const lineNumber = (lineIndex ?? 0) + 1;
+
+  return [
+    'env.sh does not match `pnpm sync:env` output. Run `pnpm sync:env` and commit env.sh.',
+    `  First difference at line ${lineNumber}:`,
+    `    env.sh:   ${committedLines[lineNumber - 1] ?? '(missing)'}`,
+    `    sync:env: ${expectedLines[lineNumber - 1] ?? '(missing)'}`,
+  ].join('\n');
+}
+
+function findMissingAppEnvKeysError(schema: SchemaNode): string | null {
+  const appEnvKeyNames = new Set<string>(appEnvKeys);
+  const missingNames = collectSchemaMappings(schema)
+    .map((mapping) => mapping.name)
+    .filter((name) => !appEnvKeyNames.has(name));
+
+  if (missingNames.length === 0) return null;
+
+  return `x-envVar missing from appEnvKeys in frontend/appEnvKeys.ts: ${missingNames.join(', ')}`;
+}
+
+function checkEnv(args: { contents: string; schema: SchemaNode }) {
+  const errors = [findDriftError(args.contents), findMissingAppEnvKeysError(args.schema)].filter(
+    (error): error is string => error !== null
+  );
+
+  if (errors.length > 0) {
+    for (const error of errors) console.error(`\x1b[31m✖ ${error}\x1b[0m`);
+    process.exit(1);
+  }
+
+  console.log(
+    `\x1b[32m✔ [${commandName}] env.sh is up to date and appEnvKeys covers every x-envVar\x1b[0m`
+  );
+}
+
 const generateEnv = () => {
-  console.log(`\x1b[36m🔄 [${commandName}] Generating env.sh from app-config.json\x1b[0m\n`);
+  console.log(
+    isCheckMode
+      ? `\x1b[36m🔍 [${commandName}] Checking env.sh and appEnvKeys\x1b[0m\n`
+      : `\x1b[36m🔄 [${commandName}] Generating env.sh from app-config.json\x1b[0m\n`
+  );
 
   const config = readJsonFile<Record<string, unknown>>(configFilePath);
   const schema = readJsonFile<SchemaNode>(schemaFilePath);
   const contents = buildEnvFileContents({ config, schema });
+
+  if (isCheckMode) {
+    checkEnv({ contents, schema });
+    return;
+  }
 
   fs.writeFileSync(outputFilePath, contents, 'utf-8');
 
