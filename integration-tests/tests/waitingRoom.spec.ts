@@ -264,6 +264,7 @@ test('should show the pre-call network test error with a retry button when the t
   page,
   browserName,
 }) => {
+  // MenuMoreOptions disables the pre-call network test option when isFirefox() is true.
   test.skip(browserName === 'firefox', 'The pre-call network test is not supported in Firefox');
 
   const sessionRequests = await mockNetworkTestSessionFailure(page);
@@ -293,6 +294,7 @@ test('should disable the pre-call network test in unsupported browsers', async (
   page,
   browserName,
 }) => {
+  // The unsupported-feature state of the network test option only exists on Firefox.
   test.skip(
     browserName !== 'firefox',
     'Only Firefox is reported as unsupported for the pre-call network test'

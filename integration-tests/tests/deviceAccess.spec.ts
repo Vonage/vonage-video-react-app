@@ -82,6 +82,7 @@ const test = baseTest.extend<{ devicePermission: DevicePermission }>({
 });
 
 test.describe('device access', () => {
+  // DeviceAccessAlert renders nothing when isWebKit() is true.
   test.skip(
     ({ browserName }) => browserName === 'webkit',
     'DeviceAccessAlert is not rendered on WebKit'
@@ -89,6 +90,7 @@ test.describe('device access', () => {
 
   test.describe('pending permission', () => {
     test.use({ devicePermission: 'prompt' });
+    // Firefox 128 rejects navigator.permissions.query({ name: 'camera' }), so there is no prompt state.
     test.skip(
       ({ browserName }) => browserName === 'firefox',
       'Firefox does not expose camera and microphone permission states'
