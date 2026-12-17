@@ -210,9 +210,7 @@ videoRouter.post(
         await sessionService.setCaptionsId({ sessionId, captionsId: null });
       }
 
-      // Vonage restarts the captions session by itself on a server rotation, but it does not
-      // resume transcription for the streams recreated by the rotation. Disabling it here forces
-      // a genuine "stopped" webhook, which the restart trigger below turns into a clean re-enable.
+      // Vonage self-heals this session but never resumes per-stream transcription.
       const isSelfHealedAfterServerRotation =
         event === 'sessionStatus' &&
         status === 'started' &&

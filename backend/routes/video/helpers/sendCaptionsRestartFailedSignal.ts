@@ -7,9 +7,7 @@ type SendCaptionsRestartFailedSignalArgs = {
 };
 
 /**
- * Notifies all participants that the backend could not restart captions after a server
- * rotation, so the frontend can correct the captions button state instead of showing captions
- * as on when they are not running.
+ * Lets the frontend correct the captions button state instead of showing captions as on.
  */
 async function sendCaptionsRestartFailedSignal({
   sessionId,
