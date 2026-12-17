@@ -1,7 +1,7 @@
-import { expect, type BrowserContext, type Page, type Route } from '@playwright/test';
+import { expect, type Page, type Route } from '@playwright/test';
 import { randomBytes } from 'crypto';
 import { test, baseURL } from '../fixtures/testWithLogging';
-import { openMeetingRoomWithSettings } from './utils';
+import { openMeetingRoomWithSettings, openMeetingWithTwoParticipants } from './utils';
 
 const ARCHIVE_PROCESSING_TIMEOUT_MS = 3 * 60 * 1000;
 const SEARCH_ARCHIVES_URL = /\/v2\/searchArchives/;
@@ -136,7 +136,12 @@ test.describe('Recording with multiple participants', () => {
   }) => {
     test.setTimeout(ARCHIVE_PROCESSING_TIMEOUT_MS + 120_000);
 
-    const { pageTwo } = await openMeetingWithTwoParticipants({ pageOne, context, browserName });
+    const { pageTwo } = await openMeetingWithTwoParticipants({
+      pageOne,
+      context,
+      browserName,
+      audioOff: true,
+    });
 
     await test.step('User One starts recording', async () => {
       await toggleRecording(pageOne);
@@ -168,7 +173,12 @@ test.describe('Recording with multiple participants', () => {
   }) => {
     test.setTimeout(ARCHIVE_PROCESSING_TIMEOUT_MS + 120_000);
 
-    const { pageTwo } = await openMeetingWithTwoParticipants({ pageOne, context, browserName });
+    const { pageTwo } = await openMeetingWithTwoParticipants({
+      pageOne,
+      context,
+      browserName,
+      audioOff: true,
+    });
 
     await test.step('User One starts recording', async () => {
       await toggleRecording(pageOne);
@@ -268,46 +278,6 @@ test.describe('Archive list states', () => {
     );
   });
 });
-
-async function openMeetingWithTwoParticipants({
-  pageOne,
-  context,
-  browserName,
-}: {
-  pageOne: Page;
-  context: BrowserContext;
-  browserName: string;
-}): Promise<{ pageTwo: Page }> {
-  const roomName = randomBytes(5).toString('hex');
-
-  await openMeetingRoomWithSettings({
-    page: pageOne,
-    username: 'User One',
-    roomName,
-    audioOff: true,
-    browserName,
-  });
-  await expect(pageOne.locator('.publisher')).toBeVisible();
-
-  const pageTwo = await context.newPage();
-  await openMeetingRoomWithSettings({
-    page: pageTwo,
-    username: 'User Two',
-    roomName,
-    audioOff: true,
-    browserName,
-  });
-  await expect(pageTwo.locator('.publisher')).toBeVisible();
-
-  await expect(pageOne.locator('.subscriber').getByText('User Two')).toBeVisible({
-    timeout: 20_000,
-  });
-  await expect(pageTwo.locator('.subscriber').getByText('User One')).toBeVisible({
-    timeout: 20_000,
-  });
-
-  return { pageTwo };
-}
 
 async function toggleRecording(page: Page): Promise<void> {
   const visibleArchivingButton = page.locator('[data-testid="archiving-button"]:visible');

@@ -6,14 +6,15 @@ import { testIds as chatInputTestIds } from '../../frontend/src/components/Meeti
 import { testIds as chatMessageTestIds } from '../../frontend/src/components/MeetingRoom/ChatMessage/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as rightPanelTestIds } from '../../frontend/src/components/MeetingRoom/RightPanel/testIds';
-// eslint-disable-next-line @nx/enforce-module-boundaries
-import { testIds as toolbarOverflowButtonTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowButton/testIds';
-// eslint-disable-next-line @nx/enforce-module-boundaries
-import { testIds as toolbarOverflowMenuTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowMenu/testIds';
-import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import * as crypto from 'crypto';
-import { test, addLogger } from '../fixtures/testWithLogging';
-import { openMeetingRoomWithSettings, waitUntilReady } from './utils';
+import { test } from '../fixtures/testWithLogging';
+import {
+  openMeetingRoomWithSettings,
+  openMeetingWithTwoParticipants,
+  revealToolbarButton,
+  waitUntilReady,
+} from './utils';
 
 const CHAT_INPUT_PLACEHOLDER = 'Send a message';
 
@@ -250,46 +251,6 @@ test.describe('empty chat message', () => {
     }
   });
 });
-
-async function openMeetingWithTwoParticipants({
-  pageOne,
-  context,
-  browserName,
-}: {
-  pageOne: Page;
-  context: BrowserContext;
-  browserName: string;
-}): Promise<{ pageTwo: Page }> {
-  const roomName = crypto.randomBytes(5).toString('hex');
-
-  await openMeetingRoomWithSettings({ page: pageOne, username: 'User One', roomName, browserName });
-  await expect(pageOne.locator('.publisher')).toBeVisible();
-
-  const pageTwo = addLogger(await context.newPage(), context);
-  await openMeetingRoomWithSettings({ page: pageTwo, username: 'User Two', roomName, browserName });
-  await expect(pageTwo.locator('.subscriber')).toBeVisible({ timeout: 20_000 });
-  await expect(pageOne.locator('.subscriber')).toBeVisible({ timeout: 20_000 });
-
-  return { pageTwo };
-}
-
-async function revealToolbarButton({
-  page,
-  toolbarButton,
-}: {
-  page: Page;
-  toolbarButton: Locator;
-}): Promise<void> {
-  const isButtonInToolbar = await toolbarButton.isVisible();
-  if (isButtonInToolbar) return;
-
-  await openToolbarOverflowMenu(page);
-}
-
-async function openToolbarOverflowMenu(page: Page): Promise<void> {
-  await page.getByTestId(toolbarOverflowButtonTestIds.button).click();
-  await expect(page.getByTestId(toolbarOverflowMenuTestIds.menu)).toBeVisible();
-}
 
 async function openChat(page: Page): Promise<void> {
   const chatButton = page.getByTestId(chatButtonTestIds.button);

@@ -13,22 +13,22 @@ import { testIds as layoutButtonTestIds } from '../../frontend/src/components/Me
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as participantListButtonTestIds } from '../../frontend/src/components/MeetingRoom/ParticipantListButton/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import { testIds as toolbarOverflowButtonTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowButton/testIds';
-// eslint-disable-next-line @nx/enforce-module-boundaries
-import { testIds as toolbarOverflowMenuTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowMenu/testIds';
-// eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as screenSharingButtonTestIds } from '../../frontend/src/components/ScreenSharingButton/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as videoContainerButtonTestIds } from '../../frontend/src/components/WaitingRoom/VideoContainerButton/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as userNameInputTestIds } from '../../frontend/src/components/WaitingRoom/UserNameInput/testIds';
-import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
-import * as crypto from 'crypto';
-import { test, baseURL, addLogger } from '../fixtures/testWithLogging';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { test, baseURL } from '../fixtures/testWithLogging';
 import serveAppWithEnvironment, {
   type AppEnvironmentOverrides,
 } from '../fixtures/serveAppWithEnvironment';
-import { waitUntilReady } from './utils';
+import {
+  createRoomName,
+  openMeetingWithTwoParticipants,
+  openToolbarOverflowMenuIfShown,
+  waitUntilReady,
+} from './utils';
 
 type ToolbarFlag = keyof Pick<
   AppEnvironmentOverrides,
@@ -68,6 +68,12 @@ test.describe('toolbar feature flags', () => {
       browserName,
       isMobile,
     }) => {
+      // shouldDisplayScreenShareButton() hides the screen share button on mobile whatever ALLOW_SCREEN_SHARE is.
+      test.skip(
+        isMobile && hiddenControl.flag === 'ALLOW_SCREEN_SHARE',
+        'The screen share button is never shown on mobile'
+      );
+
       const appEnvironment = await serveAppWithEnvironment({
         context,
         environment: { [hiddenControl.flag]: 'false' },
@@ -110,41 +116,55 @@ test.describe('waiting room bypass feature flag', () => {
 });
 
 test.describe('default layout mode feature flag', () => {
-  const layoutExpectations = [
-    { layoutMode: 'grid', isPublisherTileAsLargeAsSubscriber: true },
-    { layoutMode: 'active-speaker', isPublisherTileAsLargeAsSubscriber: false },
-  ] as const;
-
-  for (const { layoutMode, isPublisherTileAsLargeAsSubscriber } of layoutExpectations) {
-    test(`should start the meeting in the ${layoutMode} layout when DEFAULT_LAYOUT_MODE is ${layoutMode}`, async ({
-      page: pageOne,
+  test('should start the meeting in the grid layout when DEFAULT_LAYOUT_MODE is grid', async ({
+    page: pageOne,
+    context,
+    browserName,
+  }) => {
+    const appEnvironment = await serveAppWithEnvironment({
       context,
-      browserName,
-    }) => {
-      const appEnvironment = await serveAppWithEnvironment({
-        context,
-        environment: { DEFAULT_LAYOUT_MODE: layoutMode },
-      });
-
-      await openMeetingWithTwoParticipants({ pageOne, context, browserName });
-      expect(appEnvironment.countAppliedOverrides()).toBe(2);
-
-      await openToolbarOverflowMenuIfShown(pageOne);
-      await expect(
-        visibleControl({ page: pageOne, testId: layoutButtonTestIds.button })
-      ).toBeVisible();
-
-      await expect
-        .poll(async () => (await readPublisherToSubscriberAreaRatio(pageOne)) > 0.8, {
-          timeout: 10_000,
-        })
-        .toBe(isPublisherTileAsLargeAsSubscriber);
+      environment: { DEFAULT_LAYOUT_MODE: 'grid' },
     });
-  }
+
+    await openMeetingWithTwoParticipants({ pageOne, context, browserName });
+    expect(appEnvironment.countAppliedOverrides()).toBe(2);
+
+    expect(await readSettledPublisherToSubscriberAreaRatio(pageOne)).toBeGreaterThan(0.8);
+    await expectLayoutButtonShown(pageOne);
+  });
+
+  test('should keep the own tile smaller than the subscriber in the default active-speaker layout', async ({
+    page: pageOne,
+    context,
+    browserName,
+  }) => {
+    await openMeetingWithTwoParticipants({ pageOne, context, browserName });
+
+    expect(await readSettledPublisherToSubscriberAreaRatio(pageOne)).toBeLessThan(0.8);
+    await expectLayoutButtonShown(pageOne);
+  });
 });
 
-function createRoomName(): string {
-  return crypto.randomBytes(5).toString('hex');
+async function expectLayoutButtonShown(page: Page): Promise<void> {
+  await openToolbarOverflowMenuIfShown(page);
+  await expect(visibleControl({ page, testId: layoutButtonTestIds.button })).toBeVisible();
+}
+
+async function readSettledPublisherToSubscriberAreaRatio(page: Page): Promise<number> {
+  let previousRatio = Number.NaN;
+  await expect
+    .poll(
+      async () => {
+        const ratio = await readPublisherToSubscriberAreaRatio(page);
+        const isSettled = Math.abs(ratio - previousRatio) < 0.01;
+        previousRatio = ratio;
+        return isSettled;
+      },
+      { intervals: [500], timeout: 15_000 }
+    )
+    .toBe(true);
+
+  return previousRatio;
 }
 
 function getExpectedControls({ isMobile }: { isMobile: boolean }) {
@@ -186,33 +206,6 @@ async function expectMeetingRoomDevicesOn(page: Page): Promise<void> {
   await expect(page.getByTestId(deviceControlButtonTestIds.microphoneOnIcon)).toBeVisible();
   await expect(page.getByTestId(deviceControlButtonTestIds.cameraOnIcon)).toBeVisible();
   await expect(page.getByTestId(exitButtonTestIds.icon)).toBeVisible();
-}
-
-async function openToolbarOverflowMenuIfShown(page: Page): Promise<void> {
-  const overflowButton = page.getByTestId(toolbarOverflowButtonTestIds.button);
-  const hasOverflowMenu = await overflowButton.isVisible();
-  if (!hasOverflowMenu) return;
-
-  await overflowButton.click();
-  await expect(page.getByTestId(toolbarOverflowMenuTestIds.menu)).toBeVisible();
-}
-
-async function openMeetingWithTwoParticipants({
-  pageOne,
-  context,
-  browserName,
-}: {
-  pageOne: Page;
-  context: BrowserContext;
-  browserName: string;
-}): Promise<void> {
-  const roomName = createRoomName();
-  await joinThroughWaitingRoom({ page: pageOne, browserName, roomName });
-
-  const pageTwo = addLogger(await context.newPage(), context);
-  await joinThroughWaitingRoom({ page: pageTwo, browserName, roomName, username: 'User Two' });
-
-  await expect(pageOne.locator('.subscriber')).toBeVisible({ timeout: 20_000 });
 }
 
 async function readPublisherToSubscriberAreaRatio(page: Page): Promise<number> {

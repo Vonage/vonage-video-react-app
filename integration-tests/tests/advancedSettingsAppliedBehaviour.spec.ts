@@ -1,10 +1,10 @@
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as screenSharingButtonTestIds } from '../../frontend/src/components/ScreenSharingButton/testIds';
 import { expect, type Page } from '@playwright/test';
-import * as crypto from 'crypto';
 import { test as testWithLogging, baseURL, addLogger } from '../fixtures/testWithLogging';
 import {
   closeAdvancedSettings,
+  createRoomName,
   openMeetingRoomAdvancedSettings,
   openMeetingRoomWithSettings,
   openWaitingRoomAdvancedSettings,
@@ -193,10 +193,6 @@ test.describe('advanced settings storage', () => {
     );
   });
 });
-
-function createRoomName(): string {
-  return crypto.randomBytes(5).toString('hex');
-}
 
 async function openWaitingRoom({
   page,
