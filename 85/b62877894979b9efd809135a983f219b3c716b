@@ -1,0 +1,30 @@
+.agents/skills/feature-flag/SKILL.md
+  h_c939f8fae0de97 3,41,99-100
+.github/workflows/validate-config-schemas.yml
+  h_c939f8fae0de97 14-17,29-32,64-65
+AGENTS.md
+  h_c939f8fae0de97 68
+docs/CONFIGURATION.md
+  h_c939f8fae0de97 19,23-24,147
+frontend/appEnvKeys.ts
+  h_c939f8fae0de97 1-41
+frontend/vite.config.ts
+  h_c939f8fae0de97 11,130
+package.json
+  h_c939f8fae0de97 49
+scripts/generateEnv.ts
+  h_c939f8fae0de97 7-8,16-17,20,161-164,169-171,182-232,234-238,244-248
+specs/app-config.schema.json
+  h_c939f8fae0de97 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "85b62877894979b9efd809135a983f219b3c716b",
+  "prompts": {},
+  "humans": {
+    "h_c939f8fae0de97": {
+      "author": "Hossein Movahed <hr.movahed6@gmail.com>"
+    }
+  }
+}

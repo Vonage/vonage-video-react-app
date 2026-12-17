@@ -1,0 +1,23 @@
+backend/routes/video/helpers/disableCaptionsAfterSelfHeal.ts
+  s_02042acd627533::t_9e0c1bb4343136 12-13
+backend/routes/video/video.ts
+  s_02042acd627533::t_41897ce9a5b5a8 213
+backend/routes/video/helpers/sendCaptionsRestartFailedSignal.ts
+  s_02042acd627533::t_ec53cbceb86064 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54296d3221d74721167b8ba771fd566eac446591",
+  "prompts": {},
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

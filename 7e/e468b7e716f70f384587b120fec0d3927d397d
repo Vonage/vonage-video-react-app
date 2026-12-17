@@ -1,0 +1,30 @@
+frontend/src/utils/VonageVideoClient/vonageVideoClient.spec.ts
+  s_02042acd627533::t_e2be2c0d952b68 508-528,538-542,552-595,601,609-612
+frontend/src/utils/VonageVideoClient/vonageVideoClient.ts
+  s_02042acd627533::t_c1ca9cc47d79cc 601,607-609,612-616,619-632
+  s_02042acd627533::t_9542f4dddfe01f 429-431
+backend/routes/video/helpers/restartCaptionsAfterServerRotation.ts
+  s_02042acd627533::t_d6b6e9311be518 6
+  s_02042acd627533::t_60a76bb86a4375 33-36
+backend/routes/video/helpers/restartCaptionsAfterServerRotation.test.ts
+  s_02042acd627533::t_09c7e92904d21c 54,75-78
+  s_02042acd627533::t_cef50da70eb109 7,11,14,24-27
+backend/routes/video/helpers/sendCaptionsRestartedSignal.ts
+  s_02042acd627533::t_c1d81927d082bc 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82e86b91b736afcbd3466f14e6bc90240e729214",
+  "prompts": {},
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
