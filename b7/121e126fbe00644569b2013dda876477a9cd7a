@@ -1,0 +1,30 @@
+integration-tests/tests/advancedSettingsAppliedBehaviour.spec.ts
+  h_9cf21c851a7c99 7
+integration-tests/tests/chat.spec.ts
+  h_9cf21c851a7c99 9,11-17
+integration-tests/tests/featureFlags.spec.ts
+  h_9cf21c851a7c99 21-22,26-31,71-76,119-124,126-127,129-130,132-134,136-145,148-167
+integration-tests/tests/joiningAndRouting.spec.ts
+  h_9cf21c851a7c99 10
+integration-tests/tests/multiparty.spec.ts
+  h_9cf21c851a7c99 4-9
+integration-tests/tests/recording.spec.ts
+  h_9cf21c851a7c99 1,4,139-144,176-181
+integration-tests/tests/screenShare.spec.ts
+  h_9cf21c851a7c99 5,7,20,22,39,41,76,78
+integration-tests/tests/utils.ts
+  h_9cf21c851a7c99 1-7,120-187
+integration-tests/tests/videoFeatures.spec.ts
+  h_9cf21c851a7c99 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7121e126fbe00644569b2013dda876477a9cd7a",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}
