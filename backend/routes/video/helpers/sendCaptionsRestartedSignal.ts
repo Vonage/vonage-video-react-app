@@ -7,9 +7,7 @@ type SendCaptionsRestartedSignalArgs = {
 };
 
 /**
- * Notifies all participants that the backend successfully restarted captions after a server
- * rotation, so each client can resubscribe to its own captions without waiting for the browser
- * to notice its hidden subscriber died.
+ * Lets each client resubscribe to its own captions without waiting for the browser to notice.
  */
 async function sendCaptionsRestartedSignal({
   sessionId,

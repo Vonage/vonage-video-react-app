@@ -604,9 +604,7 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
   };
 
   /**
-   * A server rotation destroys this subscriber with no other event signaling it. Resubscription
-   * is driven by the backend's "restarted" captions signal (see handleCaptionsSignal) instead of
-   * from here, so this only clears the stale reference and skips if it was already replaced.
+   * A server rotation destroys this subscriber with no other event signaling it.
    * @private
    */
   private handleOwnCaptionsSubscriberDestroyed = (destroyedSubscriber: Subscriber): void => {
@@ -619,8 +617,6 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
   };
 
   /**
-   * Resubscribes to the local participant's own captions once the backend confirms it restarted
-   * captions after a server rotation, instead of waiting for the hidden subscriber to notice.
    * @param {SignalEvent} event - The captions signal event received from the session.
    * @private
    */
