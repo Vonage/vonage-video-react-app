@@ -15,7 +15,7 @@ Also available for [iOS](https://github.com/Vonage/vonage-video-ios-app) and [An
 | Node.js | 22.13 or newer, or 24 or newer (`.nvmrc` pins 22.23) |
 | Package manager | [pnpm](https://pnpm.io) 12 or newer, see [Getting Started](./docs/GETTING_STARTED.md#1-install-the-tools) |
 | Version manager (optional) | [nvm](https://github.com/creationix/nvm) |
-| Vonage Video SDK | `@vonage/client-sdk-video` 2.36.0 |
+| Vonage Video SDK | `@vonage/client-sdk-video` 2.36.1 |
 | ![Chrome icon](/docs/assets/chrome.svg) Chrome, ![Firefox icon](/docs/assets/ff.svg) Firefox, ![Edge icon](/docs/assets/edge.svg) Edge, ![Opera icon](/docs/assets/opera.svg) Opera, ![Safari icon](/docs/assets/safari.svg) Safari | Latest release |
 | Minimum device width | 360px |
 | Media Processors | Chromium-based browsers only (see [OT.hasMediaProcessorSupport](https://vonage.github.io/video-docs/video-js-reference/latest/OT.html#hasMediaProcessorSupport)) |
