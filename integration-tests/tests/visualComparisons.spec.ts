@@ -588,6 +588,7 @@ test.describe('Meeting screens UI test', () => {
   });
 
   test('background effects dialog', async ({ page, browserName }) => {
+    // hasMediaProcessorSupport() returns false on Firefox and WebKit, so the background effects button is not rendered.
     test.skip(browserName !== 'chromium', 'Background effects are only offered on Chromium');
     await openWaitingRoom({ page, browserName });
 
