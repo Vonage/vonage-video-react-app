@@ -4,12 +4,14 @@ import type { SessionStorage } from '../../../storage/sessionStorage';
 import type { VideoClient } from '../video';
 
 describe('restartCaptionsAfterServerRotation', () => {
-  it('restarts captions using the sessionKey stored for the session', async () => {
+  it('restarts captions using the sessionKey stored for the session and signals the restart', async () => {
     const sessionService = {
       getSessionKeyBySessionId: vi.fn().mockResolvedValue('session-key'),
     } as unknown as SessionStorage;
+    const sendSignal = vi.fn().mockResolvedValue(undefined);
     const videoClient = {
       ensureCaptionsEnabled: vi.fn().mockResolvedValue({ captionsId: null }),
+      video: { sendSignal },
     } as unknown as VideoClient;
 
     await restartCaptionsAfterServerRotation({
@@ -19,6 +21,10 @@ describe('restartCaptionsAfterServerRotation', () => {
     });
 
     expect(videoClient.ensureCaptionsEnabled).toHaveBeenCalledWith({ sessionKey: 'session-key' });
+    expect(sendSignal).toHaveBeenCalledWith(
+      { type: 'captions', data: JSON.stringify({ event: 'restarted' }) },
+      'session-id'
+    );
   });
 
   it('logs and does not call ensureCaptionsEnabled when there is no stored sessionKey', async () => {
@@ -45,7 +51,7 @@ describe('restartCaptionsAfterServerRotation', () => {
     consoleErrorSpy.mockRestore();
   });
 
-  it('retries ensureCaptionsEnabled and succeeds without sending a failure signal', async () => {
+  it('retries ensureCaptionsEnabled and signals the restart once it succeeds', async () => {
     const sessionService = {
       getSessionKeyBySessionId: vi.fn().mockResolvedValue('session-key'),
     } as unknown as SessionStorage;
@@ -66,7 +72,10 @@ describe('restartCaptionsAfterServerRotation', () => {
     });
 
     expect(ensureCaptionsEnabled).toHaveBeenCalledTimes(2);
-    expect(sendSignal).not.toHaveBeenCalled();
+    expect(sendSignal).toHaveBeenCalledWith(
+      { type: 'captions', data: JSON.stringify({ event: 'restarted' }) },
+      'session-id'
+    );
   });
 
   it('logs and sends a failure signal once retries are exhausted', async () => {
