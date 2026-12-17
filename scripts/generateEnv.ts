@@ -201,7 +201,7 @@ function findDriftError(expectedContents: string): string | null {
     return `env.sh differs from \`pnpm sync:env\` output only in line endings (CRLF). ${rerunHint}`;
   }
 
-  if (committedLfContents.replace(/\n+$/, '') === expectedContents.replace(/\n+$/, '')) {
+  if (stripTrailingNewlines(committedLfContents) === stripTrailingNewlines(expectedContents)) {
     return `env.sh differs from \`pnpm sync:env\` output only in the newlines at the end of the file${lineEndingsNote}. ${rerunHint}`;
   }
 
@@ -219,6 +219,14 @@ function findDriftError(expectedContents: string): string | null {
     `    env.sh:   ${formatDriftLine(committedLines[lineNumber - 1])}`,
     `    sync:env: ${formatDriftLine(expectedLines[lineNumber - 1])}`,
   ].join('\n');
+}
+
+function stripTrailingNewlines(contents: string): string {
+  let end = contents.length;
+
+  while (end > 0 && contents[end - 1] === '\n') end -= 1;
+
+  return contents.slice(0, end);
 }
 
 function formatDriftLine(line: string | undefined): string {
