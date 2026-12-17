@@ -10,7 +10,11 @@ import ArchiveHookPayloadSchema from './schemas/ArchiveHookPayload.schema';
 import { VideoSessionDetails } from '@common/types';
 import { RECORDING_ARCHIVE_NAME, TRANSCRIPTION_ARCHIVE_NAME } from '@common/constants';
 import { assertResult } from '@api-lib/executions';
-import { restartArchivingAfterServerRotation, restartCaptionsAfterServerRotation } from './helpers';
+import {
+  restartArchivingAfterServerRotation,
+  restartCaptionsAfterServerRotation,
+  disableCaptionsAfterSelfHeal,
+} from './helpers';
 import getSessionStorageService from '../../sessionStorageService';
 import { CaptionsStatus } from './types';
 import type { VideoRouteContext } from './types/VideoRouteContext';
@@ -216,7 +220,7 @@ videoRouter.post(
 
       if (isSelfHealedAfterServerRotation) {
         await sessionService.setCaptionsRestartFlag({ sessionId, captionsId });
-        await videoClient.video.disableCaptions(captionsId);
+        await disableCaptionsAfterSelfHeal({ sessionId, captionsId, videoClient });
         return;
       }
 
