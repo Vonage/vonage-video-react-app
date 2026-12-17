@@ -188,7 +188,24 @@ function findDriftError(expectedContents: string): string | null {
 
   if (committedContents === expectedContents) return null;
 
-  const committedLines = committedContents.replace(/\n$/, '').split('\n');
+  const rerunHint = 'Run `pnpm sync:env` and commit env.sh.';
+  if (committedContents.startsWith('\uFEFF')) {
+    return `env.sh starts with a byte order mark (BOM). ${rerunHint}`;
+  }
+
+  const committedLfContents = committedContents.replaceAll('\r\n', '\n');
+  const lineEndingsNote =
+    committedLfContents === committedContents ? '' : ' and in line endings (CRLF)';
+
+  if (committedLfContents === expectedContents) {
+    return `env.sh differs from \`pnpm sync:env\` output only in line endings (CRLF). ${rerunHint}`;
+  }
+
+  if (committedLfContents.replace(/\n+$/, '') === expectedContents.replace(/\n+$/, '')) {
+    return `env.sh differs from \`pnpm sync:env\` output only in the newlines at the end of the file${lineEndingsNote}. ${rerunHint}`;
+  }
+
+  const committedLines = committedLfContents.replace(/\n$/, '').split('\n');
   const expectedLines = expectedContents.replace(/\n$/, '').split('\n');
   const lineCount = Math.max(committedLines.length, expectedLines.length);
   const lineIndex = Array.from({ length: lineCount }, (_, index) => index).find(
@@ -197,11 +214,17 @@ function findDriftError(expectedContents: string): string | null {
   const lineNumber = (lineIndex ?? 0) + 1;
 
   return [
-    'env.sh does not match `pnpm sync:env` output. Run `pnpm sync:env` and commit env.sh.',
+    `env.sh does not match \`pnpm sync:env\` output. ${rerunHint}`,
     `  First difference at line ${lineNumber}:`,
-    `    env.sh:   ${committedLines[lineNumber - 1] ?? '(missing)'}`,
-    `    sync:env: ${expectedLines[lineNumber - 1] ?? '(missing)'}`,
+    `    env.sh:   ${formatDriftLine(committedLines[lineNumber - 1])}`,
+    `    sync:env: ${formatDriftLine(expectedLines[lineNumber - 1])}`,
   ].join('\n');
+}
+
+function formatDriftLine(line: string | undefined): string {
+  if (line === undefined) return '(missing)';
+  if (line === '') return '(empty line)';
+  return JSON.stringify(line);
 }
 
 function findMissingAppEnvKeysError(schema: SchemaNode): string | null {
