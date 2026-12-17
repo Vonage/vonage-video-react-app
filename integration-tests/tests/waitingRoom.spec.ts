@@ -29,7 +29,7 @@ test('The buttons in the meeting room should match those in the waiting room wit
   ).toBeVisible();
   await expect(page.getByTestId('PersonIcon')).toHaveCount(0);
 
-  // Background effects are hidden on Firefox and Safari (WebKit)
+  // Background effects are hidden on WebKit, and on Playwright's Firefox 128 because it lacks VideoFrame
   const isBackgroundEffectsSupported = browserName === 'chromium';
 
   if (isBackgroundEffectsSupported) {
@@ -69,7 +69,7 @@ test('The buttons in the meeting room should match those in the waiting room wit
   ).toBeVisible();
   await expect(page.getByTestId('PersonIcon')).toBeVisible();
 
-  // Background effects are hidden on Firefox and Safari (WebKit)
+  // Background effects are hidden on WebKit, and on Playwright's Firefox 128 because it lacks VideoFrame
   const isBackgroundEffectsSupported = browserName === 'chromium';
 
   if (isBackgroundEffectsSupported) {
