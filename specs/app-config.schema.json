@@ -63,6 +63,11 @@
           "type": "boolean",
           "description": "When true, exposes the video statistics overlay (bitrate, resolution, packet loss) during a call.",
           "x-envVar": "SHOW_VIDEO_STATS"
+        },
+        "allowLogging": {
+          "type": "boolean",
+          "description": "When true, enables runtime logging output (iOS only).",
+          "x-envVar": "ALLOW_LOGGING"
         }
       }
     },
