@@ -1,6 +1,6 @@
 import type { CaptionOptions } from '@vonage/video';
+import { CAPTIONS_MAX_DURATION_SECONDS } from '@common/constants';
 
-const DEFAULT_CAPTIONS_MAX_DURATION_SECONDS = 14_400;
 const CAPTIONS_TOKEN_EXPIRY_MARGIN_SECONDS = 60;
 
 /**
@@ -8,7 +8,7 @@ const CAPTIONS_TOKEN_EXPIRY_MARGIN_SECONDS = 60;
  * so it's sized to captionOptions.maxDuration instead of the generic 30s default.
  */
 function computeCaptionsTokenExpireTime(captionOptions: CaptionOptions | undefined): number {
-  const maxDurationSeconds = captionOptions?.maxDuration ?? DEFAULT_CAPTIONS_MAX_DURATION_SECONDS;
+  const maxDurationSeconds = captionOptions?.maxDuration ?? CAPTIONS_MAX_DURATION_SECONDS;
 
   return Math.floor(Date.now() / 1000) + maxDurationSeconds + CAPTIONS_TOKEN_EXPIRY_MARGIN_SECONDS;
 }
