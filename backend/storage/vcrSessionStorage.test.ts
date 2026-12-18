@@ -45,3 +45,17 @@ it('gives a pod that claims second the first pod key, and lets setSession replac
 
   expect(await firstPod.getSessionKeyByRoomName({ roomName: 'daily' })).toEqual('replacement-key');
 });
+
+it('stores the captions restart flag with a 60 second expiry, and deletes it when cleared', async () => {
+  const storage = new VcrSessionStorage();
+  redisLikeInstanceState.expire.mockClear();
+
+  await storage.setCaptionsRestartFlag({ sessionId: 'session-1', captionsId: 'captions-1' });
+
+  expect(await storage.getCaptionsRestartFlag({ sessionId: 'session-1' })).toEqual('captions-1');
+  expect(redisLikeInstanceState.expire).toHaveBeenCalledWith('session-1:captionsRestartFlag', 60);
+
+  await storage.setCaptionsRestartFlag({ sessionId: 'session-1', captionsId: null });
+
+  expect(await storage.getCaptionsRestartFlag({ sessionId: 'session-1' })).toBeNull();
+});

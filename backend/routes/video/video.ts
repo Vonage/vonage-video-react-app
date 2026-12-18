@@ -10,7 +10,11 @@ import ArchiveHookPayloadSchema from './schemas/ArchiveHookPayload.schema';
 import { VideoSessionDetails } from '@common/types';
 import { RECORDING_ARCHIVE_NAME, TRANSCRIPTION_ARCHIVE_NAME } from '@common/constants';
 import { assertResult } from '@api-lib/executions';
-import { restartArchivingAfterServerRotation } from './helpers';
+import {
+  restartArchivingAfterServerRotation,
+  restartCaptionsAfterServerRotation,
+  disableCaptionsAfterSelfHeal,
+} from './helpers';
 import getSessionStorageService from '../../sessionStorageService';
 import { CaptionsStatus } from './types';
 import type { VideoRouteContext } from './types/VideoRouteContext';
@@ -176,7 +180,7 @@ videoHandler.use$('startArchive', async ({ input, assertInput, next }) => {
 videoRouter.post(
   '/hooks/captions',
   httpHandler(async (req: Request, res: Response) => {
-    const { sessionId, captionsId, status } = assertResult(() => {
+    const { sessionId, captionsId, status, event, reason } = assertResult(() => {
       const parsedPayload = CaptionsHookPayloadSchema.safeParse(req.body);
 
       if (parsedPayload.success) return parsedPayload.data;
@@ -196,14 +200,36 @@ videoRouter.post(
 
     if (!shouldProcessCaptionsEvent) return res.status(200).send();
 
-    await assertResult(
-      () =>
-        sessionService.setCaptionsId({
-          sessionId,
-          captionsId: status === 'started' ? captionsId : null,
-        }),
-      makeInternalErrorHandler('Failed to process captions event')
-    );
+    await assertResult(async () => {
+      const storedCaptionsId = await sessionService.getCaptionsId({ sessionId });
+      const captionsRestartFlag = await sessionService.getCaptionsRestartFlag({ sessionId });
+
+      if (status === 'started') {
+        await sessionService.setCaptionsId({ sessionId, captionsId });
+      } else if (event === 'sessionStatus' && captionsId === storedCaptionsId) {
+        await sessionService.setCaptionsId({ sessionId, captionsId: null });
+      }
+
+      // Vonage self-heals this session but never resumes per-stream transcription.
+      const isSelfHealedAfterServerRotation =
+        event === 'sessionStatus' &&
+        status === 'started' &&
+        (reason ?? '').toLowerCase().includes('session migration');
+
+      if (isSelfHealedAfterServerRotation) {
+        await sessionService.setCaptionsRestartFlag({ sessionId, captionsId });
+        await disableCaptionsAfterSelfHeal({ sessionId, captionsId, videoClient });
+        return;
+      }
+
+      const isMatchingRestartTrigger =
+        event === 'sessionStatus' && status === 'stopped' && captionsId === captionsRestartFlag;
+
+      if (!isMatchingRestartTrigger) return;
+
+      await sessionService.setCaptionsRestartFlag({ sessionId, captionsId: null });
+      await restartCaptionsAfterServerRotation({ sessionId, sessionService, videoClient });
+    }, makeInternalErrorHandler('Failed to process captions event'));
 
     return res.status(200).send();
   })
@@ -274,19 +300,21 @@ videoRouter.post(
     if (!shouldProcessSessionEvent) return res.status(200).send();
 
     const isServerRotation = reason === 'serverRotation';
+    const captionsId = await sessionService.getCaptionsId({ sessionId });
+    const archiveIds = await sessionService.getArchiveIds({ sessionId });
 
     if (isServerRotation) {
       // Mark this session as pending migration restart so the next archive stopped
       // event knows to restart archiving automatically.
-      const currentArchiveIds = await sessionService.getArchiveIds({ sessionId });
       await sessionService.setServerRotationPending({
         sessionId,
-        pending: currentArchiveIds.length,
+        pending: archiveIds.length,
       });
-    }
 
-    const captionsId = await sessionService.getCaptionsId({ sessionId });
-    const archiveIds = await sessionService.getArchiveIds({ sessionId });
+      if (captionsId) {
+        await sessionService.setCaptionsRestartFlag({ sessionId, captionsId });
+      }
+    }
 
     // On a server rotation the archives must be left alone: Vonage stops them itself and we
     // want them to restart. For any other reason all pending archives are stopped.
@@ -297,7 +325,9 @@ videoRouter.post(
     })();
 
     await Promise.allSettled([
-      captionsId ? videoClient.video.disableCaptions(captionsId) : Promise.resolve(),
+      isServerRotation || !captionsId
+        ? Promise.resolve()
+        : videoClient.video.disableCaptions(captionsId),
       ...pendingArchiveStops,
     ]);
 

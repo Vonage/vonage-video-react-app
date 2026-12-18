@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import InMemorySessionStorage from '../inMemorySessionStorage';
 import type { SessionStorage } from '../sessionStorage';
 
@@ -103,6 +103,53 @@ describe('InMemorySessionStorage', () => {
       await expect(
         storage.setServerRotationPending({ sessionId, pending: 1 })
       ).resolves.toBeUndefined();
+    });
+  });
+
+  describe('setCaptionsRestartFlag / getCaptionsRestartFlag', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('should set and retrieve the flag', async () => {
+      await storage.setSession({ roomName: room, sessionKey, sessionId });
+      await storage.setCaptionsRestartFlag({ sessionId, captionsId: 'captions-abc' });
+      expect(await storage.getCaptionsRestartFlag({ sessionId })).toBe('captions-abc');
+    });
+
+    it('should clear the flag when set to null', async () => {
+      await storage.setSession({ roomName: room, sessionKey, sessionId });
+      await storage.setCaptionsRestartFlag({ sessionId, captionsId: 'captions-abc' });
+      await storage.setCaptionsRestartFlag({ sessionId, captionsId: null });
+      expect(await storage.getCaptionsRestartFlag({ sessionId })).toBeNull();
+    });
+
+    it('should expire the flag after 60 seconds', async () => {
+      vi.useFakeTimers();
+      await storage.setSession({ roomName: room, sessionKey, sessionId });
+      await storage.setCaptionsRestartFlag({ sessionId, captionsId: 'captions-abc' });
+
+      vi.advanceTimersByTime(59_999);
+      expect(await storage.getCaptionsRestartFlag({ sessionId })).toBe('captions-abc');
+
+      vi.advanceTimersByTime(2);
+      expect(await storage.getCaptionsRestartFlag({ sessionId })).toBeNull();
+    });
+
+    it('should silently no-op for an unknown sessionId', async () => {
+      await expect(
+        storage.setCaptionsRestartFlag({ sessionId, captionsId: 'captions-abc' })
+      ).resolves.toBeUndefined();
+      expect(await storage.getCaptionsRestartFlag({ sessionId })).toBeNull();
+    });
+
+    it('keeps the flag isolated between sessions', async () => {
+      await storage.setSession({ sessionKey: 'key-a', sessionId: 'session-a' });
+      await storage.setSession({ sessionKey: 'key-b', sessionId: 'session-b' });
+      await storage.setCaptionsRestartFlag({ sessionId: 'session-a', captionsId: 'captions-a' });
+
+      expect(await storage.getCaptionsRestartFlag({ sessionId: 'session-a' })).toBe('captions-a');
+      expect(await storage.getCaptionsRestartFlag({ sessionId: 'session-b' })).toBeNull();
     });
   });
 

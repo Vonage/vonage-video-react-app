@@ -1,12 +1,15 @@
 /* eslint-disable @typescript-eslint/require-await */
 import { SessionStorage } from '../sessionStorage';
 
+const CAPTIONS_RESTART_FLAG_TTL_MS = 60_000;
+
 interface SessionData {
   sessionKey: string;
   captionsId: string | null;
   archiveIds: string[];
   serverRotationPending: number;
   transcriptionWithSummary: boolean;
+  captionsRestartFlag: { captionsId: string; expiresAtMs: number } | null;
 }
 
 class InMemorySessionStorage implements SessionStorage {
@@ -39,6 +42,7 @@ class InMemorySessionStorage implements SessionStorage {
           archiveIds: [],
           serverRotationPending: 0,
           transcriptionWithSummary: true,
+          captionsRestartFlag: null,
         };
     if (roomName) {
       this.sessionKeyByRoomName[roomName] = sessionKey;
@@ -111,6 +115,33 @@ class InMemorySessionStorage implements SessionStorage {
 
   async getServerRotationPending({ sessionId }: { sessionId: string }): Promise<number> {
     return this.getSessionBySessionId(sessionId)?.serverRotationPending ?? 0;
+  }
+
+  async setCaptionsRestartFlag({
+    sessionId,
+    captionsId,
+  }: {
+    sessionId: string;
+    captionsId: string | null;
+  }): Promise<void> {
+    const session = this.getSessionBySessionId(sessionId);
+    if (!session) return;
+    session.captionsRestartFlag =
+      captionsId === null
+        ? null
+        : { captionsId, expiresAtMs: Date.now() + CAPTIONS_RESTART_FLAG_TTL_MS };
+  }
+
+  async getCaptionsRestartFlag({ sessionId }: { sessionId: string }): Promise<string | null> {
+    const session = this.getSessionBySessionId(sessionId);
+    if (!session?.captionsRestartFlag) return null;
+
+    if (Date.now() > session.captionsRestartFlag.expiresAtMs) {
+      session.captionsRestartFlag = null;
+      return null;
+    }
+
+    return session.captionsRestartFlag.captionsId;
   }
 
   async setTranscriptionWithSummary({
