@@ -54,7 +54,7 @@ Treat these as NOT ACTIVE:
 
 - `started`: captions resources allocated; mark as booting/active
 - `transcribing`: captions are actively flowing
-- `stopped`: normal end; clear captions active state
+- `stopped`: normal end; clear captions active state. After a server rotation it can instead trigger a restart, see [Session Migration](../../../docs/SESSION_MIGRATION.md)
 - `failed`: error end; clear active state and optionally trigger retry UX/alerts
 
 ## 3) Archive Hook (`/hooks/archive`)

@@ -95,7 +95,7 @@ Vonage Video SDK capabilities this app demonstrates, grouped the same way as the
 |---|---|
 | [Features](./docs/FEATURES.md) | Why to build on VERA |
 | [Localization](./docs/LOCALIZATION.md) | Shipped languages, adding strings and adding a language |
-| [Session Migration](./docs/SESSION_MIGRATION.md) | Server rotation support and archive recovery |
+| [Session Migration](./docs/SESSION_MIGRATION.md) | Server rotation support, archive and captions recovery |
 | [Code Style](./docs/CODE_STYLE.md) | Linting, formatting, file names and doc generation |
 | [Known Issues](./docs/KNOWN_ISSUES.md) | Known issues and workarounds |
 | [Dependencies](./docs/DEPENDENCIES.md) | Third-party dependency information |
