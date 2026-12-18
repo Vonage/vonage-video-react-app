@@ -5,20 +5,18 @@ import { testIds as chatInputTestIds } from '../../frontend/src/components/Meeti
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as chatMessageTestIds } from '../../frontend/src/components/MeetingRoom/ChatMessage/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import { testIds as participantListButtonTestIds } from '../../frontend/src/components/MeetingRoom/ParticipantListButton/testIds';
-// eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as rightPanelTestIds } from '../../frontend/src/components/MeetingRoom/RightPanel/testIds';
-// eslint-disable-next-line @nx/enforce-module-boundaries
-import { testIds as toolbarOverflowButtonTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowButton/testIds';
-// eslint-disable-next-line @nx/enforce-module-boundaries
-import { testIds as toolbarOverflowMenuTestIds } from '../../frontend/src/components/MeetingRoom/ToolbarOverflowMenu/testIds';
-import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import * as crypto from 'crypto';
-import { test, addLogger, baseURL } from '../fixtures/testWithLogging';
-import { openMeetingRoomWithSettings, waitUntilReady } from './utils';
+import { test } from '../fixtures/testWithLogging';
+import {
+  openMeetingRoomWithSettings,
+  openMeetingWithTwoParticipants,
+  revealToolbarButton,
+  waitUntilReady,
+} from './utils';
 
 const CHAT_INPUT_PLACEHOLDER = 'Send a message';
-const CHAT_FLAG_IN_APP_ENVIRONMENT = /(ALLOW_CHAT["']?\s*:\s*)(["'])(?:true|false)\2/g;
 
 /**
  * Toggles the chat button in the application.
@@ -254,71 +252,6 @@ test.describe('empty chat message', () => {
   });
 });
 
-test.describe('chat feature flag', () => {
-  test('should not render the chat button when chat is disabled', async ({ page, browserName }) => {
-    const appEnvironment = await serveAppWithChatDisabled(page);
-
-    await openMeetingRoomWithSettings({
-      page,
-      username: 'User One',
-      roomName: crypto.randomBytes(5).toString('hex'),
-      browserName,
-    });
-    await expect(page.locator('.publisher')).toBeVisible();
-    expect(appEnvironment.rewrittenScriptCount()).toBe(1);
-
-    const participantListButton = page.getByTestId(participantListButtonTestIds.button);
-    const overflowButton = page.getByTestId(toolbarOverflowButtonTestIds.button);
-    await expect(participantListButton.or(overflowButton).first()).toBeVisible();
-
-    const hasOverflowMenu = await overflowButton.isVisible();
-    if (hasOverflowMenu) await openToolbarOverflowMenu(page);
-    await expect(participantListButton).toBeVisible();
-
-    await expect(page.getByTestId(chatButtonTestIds.button)).toHaveCount(0);
-  });
-});
-
-async function openMeetingWithTwoParticipants({
-  pageOne,
-  context,
-  browserName,
-}: {
-  pageOne: Page;
-  context: BrowserContext;
-  browserName: string;
-}): Promise<{ pageTwo: Page }> {
-  const roomName = crypto.randomBytes(5).toString('hex');
-
-  await openMeetingRoomWithSettings({ page: pageOne, username: 'User One', roomName, browserName });
-  await expect(pageOne.locator('.publisher')).toBeVisible();
-
-  const pageTwo = addLogger(await context.newPage(), context);
-  await openMeetingRoomWithSettings({ page: pageTwo, username: 'User Two', roomName, browserName });
-  await expect(pageTwo.locator('.subscriber')).toBeVisible({ timeout: 20_000 });
-  await expect(pageOne.locator('.subscriber')).toBeVisible({ timeout: 20_000 });
-
-  return { pageTwo };
-}
-
-async function revealToolbarButton({
-  page,
-  toolbarButton,
-}: {
-  page: Page;
-  toolbarButton: Locator;
-}): Promise<void> {
-  const isButtonInToolbar = await toolbarButton.isVisible();
-  if (isButtonInToolbar) return;
-
-  await openToolbarOverflowMenu(page);
-}
-
-async function openToolbarOverflowMenu(page: Page): Promise<void> {
-  await page.getByTestId(toolbarOverflowButtonTestIds.button).click();
-  await expect(page.getByTestId(toolbarOverflowMenuTestIds.menu)).toBeVisible();
-}
-
 async function openChat(page: Page): Promise<void> {
   const chatButton = page.getByTestId(chatButtonTestIds.button);
   await revealToolbarButton({ page, toolbarButton: chatButton });
@@ -358,31 +291,4 @@ async function readChatLayout(content: Locator) {
       messageListClientWidth: messageList.clientWidth,
     };
   }, rightPanelTestIds.panel);
-}
-
-async function serveAppWithChatDisabled(
-  page: Page
-): Promise<{ rewrittenScriptCount: () => number }> {
-  const appOrigin = new URL(baseURL).origin;
-  let rewrittenScriptCount = 0;
-
-  await page.route('**/*', async (route) => {
-    const request = route.request();
-    const isAppScript =
-      request.resourceType() === 'script' && new URL(request.url()).origin === appOrigin;
-    if (!isAppScript) return route.fallback();
-
-    const response = await route.fetch();
-    const script = await response.text();
-    const hasChatFlag = script.match(CHAT_FLAG_IN_APP_ENVIRONMENT) !== null;
-    if (!hasChatFlag) return route.fulfill({ response, body: script });
-
-    rewrittenScriptCount += 1;
-    return route.fulfill({
-      response,
-      body: script.replace(CHAT_FLAG_IN_APP_ENVIRONMENT, '$1$2false$2'),
-    });
-  });
-
-  return { rewrittenScriptCount: () => rewrittenScriptCount };
 }

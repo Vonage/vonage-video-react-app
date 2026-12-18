@@ -4,6 +4,9 @@ import type { SxProps } from '@mui/material';
 import { ForwardedRef, forwardRef, ReactElement } from 'react';
 import classNames from 'classnames';
 import { twMerge } from 'tailwind-merge';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type VideoContainerButtonProps = IconButtonProps & {
   onClick: () => void;
@@ -30,7 +33,7 @@ const VideoContainerButton = forwardRef(function VideoContainerButton(
     <IconButton
       {...rest}
       className={classNames(twMerge('w-full h-full', className))}
-      data-testid="video-container-button"
+      data-testid={testIds.button}
       ref={ref}
     >
       {Icon}

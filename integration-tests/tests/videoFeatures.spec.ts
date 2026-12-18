@@ -1,8 +1,8 @@
 import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
-import * as crypto from 'crypto';
 import { test, baseURL } from '../fixtures/testWithLogging';
 import {
   closeAdvancedSettings,
+  createRoomName,
   openMeetingRoomAdvancedSettings,
   openMeetingRoomWithSettings,
   openWaitingRoomAdvancedSettings,
@@ -286,10 +286,6 @@ test.describe('hidden participants tile', () => {
     await expect(hiddenParticipantsTile).toBeVisible();
   });
 });
-
-function createRoomName(): string {
-  return crypto.randomBytes(5).toString('hex');
-}
 
 async function joinRoomWithHiddenParticipants({
   pageOne,

@@ -7,7 +7,7 @@ import { testIds as newRoomButtonTestIds } from '../../frontend/src/components/N
 import { expect, type Page } from '@playwright/test';
 import * as crypto from 'crypto';
 import { test, baseURL } from '../fixtures/testWithLogging';
-import { openMeetingRoomWithSettings, waitUntilReady } from './utils';
+import { createRoomName, openMeetingRoomWithSettings, waitUntilReady } from './utils';
 
 test.describe('join via direct room URL', () => {
   for (const entryPath of ['room', 'waiting-room'] as const) {
@@ -276,10 +276,6 @@ test.describe('reconnecting state', () => {
     await contextTwo.close();
   });
 });
-
-function createRoomName(): string {
-  return crypto.randomBytes(5).toString('hex');
-}
 
 async function joinMeetingRoom({
   page,

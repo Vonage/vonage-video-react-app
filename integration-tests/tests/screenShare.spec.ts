@@ -2,10 +2,9 @@
 import { testIds as screenSharingButtonTestIds } from '../../frontend/src/components/ScreenSharingButton/testIds';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { testIds as participantListButtonTestIds } from '../../frontend/src/components/MeetingRoom/ParticipantListButton/testIds';
-import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
-import * as crypto from 'crypto';
+import { expect, type Locator } from '@playwright/test';
 import { test } from '../fixtures/testWithLogging';
-import { openMeetingRoomWithSettings } from './utils';
+import { openMeetingWithTwoParticipants } from './utils';
 
 const SHARING_MESSAGE = 'You are sharing your screen.';
 
@@ -18,8 +17,9 @@ test.describe('screen share', () => {
   test('should start and stop a screen share for both participants', async ({
     page: pageOne,
     context,
+    browserName,
   }) => {
-    const { pageTwo } = await openMeetingWithTwoParticipants({ pageOne, context });
+    const { pageTwo } = await openMeetingWithTwoParticipants({ pageOne, context, browserName });
 
     await pageOne.getByTestId(screenSharingButtonTestIds.button).click();
 
@@ -36,8 +36,9 @@ test.describe('screen share', () => {
   test('should let a second sharer cancel or replace the current screen share', async ({
     page: pageOne,
     context,
+    browserName,
   }) => {
-    const { pageTwo } = await openMeetingWithTwoParticipants({ pageOne, context });
+    const { pageTwo } = await openMeetingWithTwoParticipants({ pageOne, context, browserName });
 
     await pageOne.getByTestId(screenSharingButtonTestIds.button).click();
     await expect(pageOne.getByTestId('screen-publisher-container')).toContainText(SHARING_MESSAGE);
@@ -72,8 +73,9 @@ test.describe('screen share', () => {
   test('should keep the screen share as the large tile when a camera tile is pinned', async ({
     page: pageOne,
     context,
+    browserName,
   }) => {
-    const { pageTwo } = await openMeetingWithTwoParticipants({ pageOne, context });
+    const { pageTwo } = await openMeetingWithTwoParticipants({ pageOne, context, browserName });
 
     await pageOne.getByTestId(screenSharingButtonTestIds.button).click();
 
@@ -113,32 +115,6 @@ test.describe('screen share', () => {
       .toBeGreaterThan(2);
   });
 });
-
-async function openMeetingWithTwoParticipants({
-  pageOne,
-  context,
-}: {
-  pageOne: Page;
-  context: BrowserContext;
-}): Promise<{ pageTwo: Page }> {
-  const roomName = crypto.randomBytes(5).toString('hex');
-
-  await openMeetingRoomWithSettings({ page: pageOne, username: 'User One', roomName });
-  await expect(pageOne.locator('.publisher')).toBeVisible();
-
-  const pageTwo = await context.newPage();
-  await openMeetingRoomWithSettings({ page: pageTwo, username: 'User Two', roomName });
-  await expect(pageTwo.locator('.publisher')).toBeVisible();
-
-  await expect(pageOne.locator('.subscriber').getByText('User Two')).toBeVisible({
-    timeout: 20_000,
-  });
-  await expect(pageTwo.locator('.subscriber').getByText('User One')).toBeVisible({
-    timeout: 20_000,
-  });
-
-  return { pageTwo };
-}
 
 async function getArea(locator: Locator): Promise<number> {
   const box = await locator.boundingBox();
