@@ -1,6 +1,6 @@
 ---
 name: feature-flag
-description: Add, rename or remove a setting / feature flag in the Vonage Video React reference app (VERA web), from start to end — app-config.json, the shared schema in specs/, scripts/generateEnv.ts, env.sh, env.defaults.sh, appEnvKeys in frontend/vite.config.ts, frontend/src/env.ts, the component that uses it, its test, frontend/.env.example and docs. Use when someone wants a new on/off switch ("make X configurable", "add a flag to hide Y"), a new default value, or edits generateEnv.ts, env.ts or the app-config schema. To change a setting that already exists, use the configure guide.
+description: Add, rename or remove a setting / feature flag in the Vonage Video React reference app (VERA web), from start to end — app-config.json, the shared schema in specs/, scripts/generateEnv.ts, env.sh, env.defaults.sh, appEnvKeys in frontend/appEnvKeys.ts, frontend/src/env.ts, the component that uses it, its test, frontend/.env.example and docs. Use when someone wants a new on/off switch ("make X configurable", "add a flag to hide Y"), a new default value, or edits generateEnv.ts, env.ts or the app-config schema. To change a setting that already exists, use the configure guide.
 ---
 
 # Adding a setting to VERA Web
@@ -38,7 +38,7 @@ pnpm sync:env
 git diff env.sh      # should show only your new line
 ```
 
-## 4. `frontend/vite.config.ts`
+## 4. `frontend/appEnvKeys.ts`
 
 Add `'ALLOW_RAISE_HAND'` to `appEnvKeys`. Only names in this list reach the browser.
 
@@ -96,7 +96,8 @@ Do the same steps backwards, then search for the old name in `app-config.json`, 
 
 - [ ] `app-config.json` + schema entry with `x-envVar`
 - [ ] `pnpm sync:env` (or a line in `env.defaults.sh`), one-line diff
-- [ ] `appEnvKeys` in `frontend/vite.config.ts`
+- [ ] `appEnvKeys` in `frontend/appEnvKeys.ts`
+- [ ] `pnpm sync:env --check` passes
 - [ ] schema **and** class field in `env.ts`
 - [ ] parent decides visibility; one test with `env.partialUpdate`
 - [ ] `.env.example` + `docs/CONFIGURATION.md`
