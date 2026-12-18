@@ -120,7 +120,7 @@ describe('useBackgroundPublisher', () => {
       expect(sharedVideoTrack.stop).toHaveBeenCalled();
     });
 
-    it('should report initPublisher errors and leave no publisher behind', () => {
+    it('should report initPublisher errors and leave no publisher behind', async () => {
       const reportErrorSpy = vi.spyOn(frontendLogger, 'reportError').mockImplementation(() => {});
       const error = new Error(
         "It hit me pretty hard, how there's no kind of sad in this world that will stop it turning."
@@ -144,6 +144,9 @@ describe('useBackgroundPublisher', () => {
         })
       );
       expect(result.current.publisher).toBeNull();
+      await waitFor(() => {
+        expect(result.current.accessStatus).toBe(DEVICE_ACCESS_STATUS.REJECTED);
+      });
 
       act(() => {
         result.current.initBackgroundLocalPublisher();

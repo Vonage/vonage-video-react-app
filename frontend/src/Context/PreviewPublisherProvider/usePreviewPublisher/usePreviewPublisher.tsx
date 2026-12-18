@@ -211,6 +211,11 @@ const usePreviewPublisher = (
         eventSource: 'usePreviewPublisher.initLocalPublisher.initPublisher',
       });
 
+      // The SDK runs this callback before dispatching accessDenied, and destroy() below removes that listener.
+      if (error.name === 'OT_USER_MEDIA_ACCESS_DENIED') {
+        void handlePublisherAccessDenied({ message: error.message }, setAccessStatus);
+      }
+
       if (publisherRef.current !== publisher) return;
       publisherRef.current = null;
       attempt(() => publisher?.destroy());

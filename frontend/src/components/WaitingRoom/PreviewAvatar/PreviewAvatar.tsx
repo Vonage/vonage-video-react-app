@@ -3,6 +3,9 @@ import Avatar from '@mui/material/Avatar';
 import useWindowWidth from '../../../hooks/useWindowWidth';
 import AvatarInitials from '../../AvatarInitials';
 import useIsSmallViewport from '../../../hooks/useIsSmallViewport';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type PreviewAvatarProps = {
   username: string;
@@ -38,7 +41,7 @@ const PreviewAvatar = ({
 
   return initials ? (
     <AvatarInitials
-      data-testid="PersonIcon"
+      data-testid={testIds.avatar}
       initials={initials}
       sx={{
         position: 'absolute',
@@ -50,7 +53,7 @@ const PreviewAvatar = ({
     />
   ) : (
     <Avatar
-      data-testid="PersonIcon"
+      data-testid={testIds.avatar}
       className="bg-vera-success"
       sx={{
         position: 'absolute',
