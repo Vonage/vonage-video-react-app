@@ -24,7 +24,7 @@ const BaseVideoRouterConfigSchema = z.object({
 export const VideoRouterConfigSchema = BaseVideoRouterConfigSchema.extend({
   auth: AuthParamsSchema.or(z.instanceof(Auth)),
   videoParams: ConfigParamsSchema.optional(),
-  sessionSigning: SessionSigningSchema.optional(),
+  sessionSigning: SessionSigningSchema,
 } satisfies IVideoClientConfigSchema) satisfies z.ZodType<VideoRouterConfig<Any, Any>>;
 
 export type VideoRouterConfig<TContext extends object, TMeta extends object> = Prettify<

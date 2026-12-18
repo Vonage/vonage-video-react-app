@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import FilePicker from './FilePicker';
+import FilePicker, { testIds } from './FilePicker';
 import { isMobile } from '@web/platform';
 import '@testing-library/jest-dom';
 import { setupWindowNavigatorMock } from '@web-test/fixtures';
@@ -54,6 +54,21 @@ describe('FilePicker component', () => {
     // Check that the parent component has been notified of changes
     const imageSrc = image.getAttribute('src');
     expect(mockFileSelect).toHaveBeenCalledWith(imageSrc);
+  });
+
+  it('clears the preview and the selected file when the screenshot is deleted', async () => {
+    const onFileSelect = vi.fn();
+    render(<FilePicker onFileSelect={onFileSelect} />);
+
+    const input = screen.getByLabelText(/add screenshot/i);
+    const file = new File(['dummy content'], 'example.png', { type: 'image/png' });
+    fireEvent.change(input, { target: { files: [file] } });
+    await screen.findByTestId(testIds.screenshotPreview);
+
+    fireEvent.click(screen.getByTestId(testIds.deleteScreenshot));
+
+    expect(screen.queryByTestId(testIds.screenshotPreview)).not.toBeInTheDocument();
+    expect(onFileSelect).toHaveBeenLastCalledWith('');
   });
 
   it('shows an error if the file is too large', async () => {

@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/distRoom
+**/coverage
+**/.env
+**/*.env
+.git
+.nx
+.codegraphcontext
+tests-out
+vcr-dev.yml

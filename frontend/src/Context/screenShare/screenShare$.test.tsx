@@ -412,6 +412,42 @@ describe('screenShare$', () => {
     );
   });
 
+  it('does not leak or stack the screenshareStreamCreated listener', async () => {
+    const vonageVideoClient = new EventEmitter();
+    const listenerCount = () => vonageVideoClient.listenerCount('screenshareStreamCreated');
+
+    const { result, unmount } = render({
+      sessionContext: {
+        __interceptor: (context) => {
+          if (context) {
+            context.vonageVideoClient = vonageVideoClient as unknown as VonageVideoClient;
+            context.publish = mockPublish;
+            context.unpublish = mockUnpublish;
+          }
+        },
+      },
+    });
+
+    await act(async () => {
+      await result.current[1].toggleShareScreen();
+    });
+    expect(listenerCount()).toBe(1);
+
+    // user stops sharing from the browser's native "Stop sharing" control
+    act(() => {
+      handlers['mediaStopped']();
+    });
+    expect(listenerCount()).toBe(0);
+
+    await act(async () => {
+      await result.current[1].toggleShareScreen();
+    });
+    expect(listenerCount()).toBe(1);
+
+    unmount();
+    expect(listenerCount()).toBe(0);
+  });
+
   it('passes browser displaySurface constraint when screenShareSurface is browser', async () => {
     advancedSettings$.actions.setScreenShareSurface(AdvancedSettingsScreenShareSurface.browser);
 

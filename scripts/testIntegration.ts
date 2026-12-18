@@ -1,6 +1,7 @@
 #!/usr/bin/env npx tsx
 
 import { execSync } from 'child_process';
+import withDebuggerAutoAttach from './debugger/withDebuggerAutoAttach';
 
 const args = process.argv.slice(2);
 
@@ -13,6 +14,7 @@ const VALID_MODES = [
   'update',
   'updateScreenshots',
   'playwright',
+  'sync',
 ] as const;
 
 type ValidMode = (typeof VALID_MODES)[number];
@@ -33,13 +35,16 @@ const isFilePath = (str: string): boolean => {
 /**
  * Helper to execute shell commands with visible output.
  * Clears NODE_OPTIONS by default to prevent debugger from attaching to child processes.
- * Pass preserveNodeOptions=true to keep debugger for debug/inspect modes.
+ * Pass preserveNodeOptions=true for debug/inspect modes to keep the debugger and make it attach to
+ * every child process.
  */
 const runCommand = (command: string, { preserveNodeOptions = false } = {}) => {
   console.log(`\n🚀 Running: ${command}\n`);
   execSync(command, {
     stdio: 'inherit',
-    env: preserveNodeOptions ? process.env : { ...process.env, NODE_OPTIONS: '' },
+    env: preserveNodeOptions
+      ? withDebuggerAutoAttach(process.env)
+      : { ...process.env, NODE_OPTIONS: '' },
   });
 };
 
@@ -68,6 +73,19 @@ const runApiTests = (testFilePath?: string) => {
 };
 
 /**
+ * Runs the pnpm sync:upstream E2E tests (Vitest-based tests in test-sync/) against local git
+ * repositories.
+ */
+const runSyncTests = () => {
+  console.log('\n🔁 Running sync:upstream E2E tests...\n');
+  execSync('vitest run', {
+    stdio: 'inherit',
+    cwd: 'integration-tests/test-sync',
+    env: { ...process.env, NODE_OPTIONS: '' },
+  });
+};
+
+/**
  * Runs all Playwright integration tests across all browsers.
  * Uses Playwright's default configuration (Chrome, Firefox, Mobile Chrome).
  * Uses nx target for caching benefits.
@@ -90,10 +108,11 @@ const runAuthTests = () => {
 };
 
 /**
- * Runs all integration tests: API tests (Vitest) + Playwright tests.
+ * Runs all integration tests: API tests (Vitest), sync:upstream tests (Vitest) + Playwright tests.
  */
 const runAllTests = () => {
   runApiTests();
+  runSyncTests();
   runAllPlaywrightTests();
 };
 
@@ -184,6 +203,7 @@ const updateScreenshots = (testNameOrPath?: string) => {
  * - api                   - Run only API integration tests (Vitest)
  * - playwright            - Run only Playwright tests (skip API tests)
  * - auth                  - Run the auth E2E suite against apps/local-oidc
+ * - sync                  - Run the pnpm sync:upstream E2E suite against local git repositories
  * - debug [test-name]     - Debug mode (Playwright Inspector + Chrome DevTools, timeout disabled)
  * - inspect [test-name]   - Inspect mode (Chrome DevTools, headed mode)
  * - canon [test-name]     - Generate canonical screenshots (baseline for visual regression)
@@ -191,16 +211,17 @@ const updateScreenshots = (testNameOrPath?: string) => {
  * - <test-name>           - Run specific test in headed Chrome
  *
  * @example
- * yarn test:integration
- * yarn test:integration api
- * yarn test:integration playwright
- * yarn test:integration callQuality
- * yarn test:integration debug
- * yarn test:integration debug callQuality
- * yarn test:integration inspect visualComparisons
- * yarn test:integration canon
- * yarn test:integration update
- * yarn test:integration update tests/visualComparisons.spec.ts
+ * pnpm test:integration
+ * pnpm test:integration api
+ * pnpm test:integration playwright
+ * pnpm test:integration sync
+ * pnpm test:integration callQuality
+ * pnpm test:integration debug
+ * pnpm test:integration debug callQuality
+ * pnpm test:integration inspect visualComparisons
+ * pnpm test:integration canon
+ * pnpm test:integration update
+ * pnpm test:integration update tests/visualComparisons.spec.ts
  */
 const main = () => {
   const [firstArg, secondArg] = args;
@@ -232,10 +253,10 @@ const main = () => {
       console.error('  • update     - Update test screenshots');
       console.error('  • <test-name>- Run specific test in headed Chrome\n');
       console.error('Examples:');
-      console.error('  yarn test:integration');
-      console.error('  yarn test:integration callQuality');
-      console.error('  yarn test:integration debug');
-      console.error('  yarn test:integration update\n');
+      console.error('  pnpm test:integration');
+      console.error('  pnpm test:integration callQuality');
+      console.error('  pnpm test:integration debug');
+      console.error('  pnpm test:integration update\n');
       process.exit(1);
     }
   }
@@ -247,6 +268,11 @@ const main = () => {
 
   if (firstArg === 'auth') {
     runAuthTests();
+    return;
+  }
+
+  if (firstArg === 'sync') {
+    runSyncTests();
     return;
   }
 

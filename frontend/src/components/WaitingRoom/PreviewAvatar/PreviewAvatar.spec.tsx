@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { ReactNode } from 'react';
-import PreviewAvatar from './PreviewAvatar';
+import PreviewAvatar, { testIds } from './PreviewAvatar';
 
 const TestComponent = ({ children }: { children: ReactNode }) => {
   return <div data-testid="TestComponent">{children}</div>;
@@ -30,7 +30,7 @@ describe('PreviewAvatar', () => {
       <PreviewAvatar initials="" username="" isVideoEnabled={false} isVideoLoading={false} />
     );
 
-    const avatar = container.querySelector('[data-testid="PersonIcon"]');
+    const avatar = container.querySelector(`[data-testid="${testIds.avatar}"]`);
     expect(avatar).toBeVisible();
   });
 

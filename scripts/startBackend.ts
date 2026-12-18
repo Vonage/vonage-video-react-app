@@ -45,9 +45,9 @@ const runBundled = () => {
  * - bundled: Start using development webpack bundle
  *
  * Usage:
- * - yarn start:backend         (development mode with hot reload)
- * - yarn start:backend debug   (debug mode)
- * - yarn start:backend bundled (bundled development mode)
+ * - pnpm start:backend         (development mode with hot reload)
+ * - pnpm start:backend debug   (debug mode)
+ * - pnpm start:backend bundled (bundled development mode)
  */
 const main = () => {
   const [firstArg] = args;

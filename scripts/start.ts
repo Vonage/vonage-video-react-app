@@ -75,8 +75,8 @@ function startRoom(): void {
  * - room: Build VeraRoom and serve example.html
  *
  * Usage:
- * - yarn start        (build frontend and start backend)
- * - yarn start room   (build and serve VeraRoom example)
+ * - pnpm start        (build frontend and start backend)
+ * - pnpm start room   (build and serve VeraRoom example)
  */
 function main(): void {
   const [target] = args;

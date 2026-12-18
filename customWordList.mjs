@@ -34,6 +34,9 @@ const customWordList = [
   'webcredentials',
   'PKCE',
   'enterpictureinpicture',
+  'prebuilds',
+  'NOSYSTEM',
+  'valueonly',
 ];
 
 export default customWordList;

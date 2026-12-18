@@ -5,10 +5,9 @@ import ToolbarButton from '../ToolbarButton';
 import Tooltip from '@mui/material/Tooltip';
 import VividIcon from '@ui/components/VividIcon';
 
-export const testIds = {
-  button: 'layout-button',
-  icon: 'ViewSidebarIcon',
-} as const;
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type LayoutButtonProps = {
   isScreenSharePresent: boolean;

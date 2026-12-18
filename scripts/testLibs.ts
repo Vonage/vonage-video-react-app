@@ -19,7 +19,7 @@ const isFilePath = (str: string): boolean => {
  */
 function runAllTests(lib: LibraryName) {
   console.log(`\n🤖 Running all ${lib} tests...\n`);
-  execSync(`yarn nx test ${lib}`, {
+  execSync(`pnpm nx test ${lib}`, {
     stdio: 'inherit',
   });
 }
@@ -30,7 +30,7 @@ function runAllTests(lib: LibraryName) {
  */
 function runSpecificTest(lib: LibraryName, testPattern: string) {
   console.log(`\n🤖 Running specific ${lib} test: ${testPattern}\n`);
-  execSync(`yarn nx test ${lib} --reporter=verbose --run ${testPattern}`, {
+  execSync(`pnpm nx test ${lib} --reporter=verbose --run ${testPattern}`, {
     stdio: 'inherit',
   });
 }
@@ -43,7 +43,7 @@ function runWatch(lib: LibraryName, testPattern?: string) {
   const target = testPattern ? `file: ${testPattern}` : 'all tests';
   console.log(`\n👀 Watch mode activated for ${lib} ${target}\n`);
   const pattern = testPattern ? ` ${testPattern}` : '';
-  execSync(`yarn nx test ${lib} --watch${pattern}`, {
+  execSync(`pnpm nx test ${lib} --watch${pattern}`, {
     stdio: 'inherit',
   });
 }
@@ -57,7 +57,7 @@ function runCoverage(lib: LibraryName, testPattern?: string) {
   const target = testPattern ? `file: ${testPattern}` : 'all tests';
   console.log(`\n📊 Coverage mode activated for ${lib} ${target}\n`);
   const pattern = testPattern ? ` --run ${testPattern}` : '';
-  execSync(`yarn nx test ${lib} --coverage${pattern}`, {
+  execSync(`pnpm nx test ${lib} --coverage${pattern}`, {
     stdio: 'inherit',
   });
 }
@@ -77,15 +77,15 @@ function runCoverage(lib: LibraryName, testPattern?: string) {
  * - <lib> <file-path>        - Run specific test file
  *
  * @example
- * yarn test:core
- * yarn test:common
- * yarn test:api
- * yarn test:ui
- * yarn test:core src/stores/devices/devicesStore.test.ts
- * yarn test:common watch
- * yarn test:ui watch src/components/Button/Button.test.tsx
- * yarn test:core coverage
- * yarn test:common coverage src/hooks/useStableRef.test.ts
+ * pnpm test:core
+ * pnpm test:common
+ * pnpm test:api
+ * pnpm test:ui
+ * pnpm test:core src/stores/devices/devicesStore.test.ts
+ * pnpm test:common watch
+ * pnpm test:ui watch src/components/Button/Button.test.tsx
+ * pnpm test:core coverage
+ * pnpm test:common coverage src/hooks/useStableRef.test.ts
  */
 function main() {
   const args = process.argv.slice(2);
@@ -99,9 +99,9 @@ function main() {
     console.error('  • ui     - UI library (@ui)');
     console.error('  • common - Common library (@common)\n');
     console.error('Examples:');
-    console.error('  yarn test:core');
-    console.error('  yarn test:common watch');
-    console.error('  yarn test:ui coverage\n');
+    console.error('  pnpm test:core');
+    console.error('  pnpm test:common watch');
+    console.error('  pnpm test:ui coverage\n');
     process.exit(1);
   }
 
@@ -123,10 +123,10 @@ function main() {
     console.error('  • coverage   - Run with coverage reports');
     console.error('  • <file-path>- Run specific test file\n');
     console.error('Examples:');
-    console.error(`  yarn test:${lib}`);
-    console.error(`  yarn test:${lib} watch`);
-    console.error(`  yarn test:${lib} coverage`);
-    console.error(`  yarn test:${lib} src/path/to/test.ts\n`);
+    console.error(`  pnpm test:${lib}`);
+    console.error(`  pnpm test:${lib} watch`);
+    console.error(`  pnpm test:${lib} coverage`);
+    console.error(`  pnpm test:${lib} src/path/to/test.ts\n`);
     process.exit(1);
   }
 

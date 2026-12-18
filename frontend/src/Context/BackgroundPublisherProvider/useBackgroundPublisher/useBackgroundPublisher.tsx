@@ -219,6 +219,11 @@ const useBackgroundPublisher = (
 
         destroySharedVideoTrack();
 
+        // The SDK runs this callback before dispatching accessDenied, and destroy() below removes that listener.
+        if (error.name === 'OT_USER_MEDIA_ACCESS_DENIED') {
+          void handlePublisherAccessDenied({ message: error.message }, setAccessStatus);
+        }
+
         if (backgroundPublisherRef.current !== publisher) return;
         backgroundPublisherRef.current = null;
         attempt(() => publisher?.destroy());
@@ -233,7 +238,7 @@ const useBackgroundPublisher = (
       backgroundPublisherRef.current = publisher;
       addPublisherListeners(publisher);
     },
-    [addPublisherListeners, isVideoEnabled]
+    [addPublisherListeners, isVideoEnabled, setAccessStatus]
   );
 
   /**

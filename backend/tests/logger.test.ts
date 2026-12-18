@@ -3,14 +3,14 @@ import closeServer from './helpers/closeServer';
 import axios from 'axios';
 import request from 'supertest';
 import { Server } from 'node:http';
-import mockOpentokConfig from '../helpers/__mocks__/config';
+import mockVonageConfig from '../helpers/__mocks__/config';
 
-vi.doMock('../helpers/config', mockOpentokConfig);
+vi.doMock('../helpers/config', mockVonageConfig);
 
 vi.mock('axios');
 
 // This needs to be set before the server is imported
-process.env.VIDEO_SERVICE_PROVIDER = 'opentok';
+process.env.VIDEO_SERVICE_PROVIDER = 'vonage';
 delete process.env.AUTH_ENABLED;
 const startServer = (await import('../server')).default as (port?: number) => Promise<Server>;
 

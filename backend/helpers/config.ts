@@ -7,7 +7,7 @@ import CorsConfigSchema, {
 } from '../middleware/corsMiddleware/schemas/CorsConfig.schema';
 import { fileURLToPath } from 'node:url';
 import assertCorsMatchesAuth from './assertCorsMatchesAuth';
-import assertSessionKeySecretMatchesAuth from './assertSessionKeySecretMatchesAuth';
+import assertSessionKeySecret from './assertSessionKeySecret';
 
 /**
  * The runtimeDirectory works different on CJS and ESM
@@ -25,7 +25,7 @@ dotenv.config({ path: path.join(runtimeDir, '.env'), override: true });
 const loadConfig = (): Config => {
   const provider = process.env.VIDEO_SERVICE_PROVIDER ?? '';
   const sessionKeySecret = process.env.SESSION_KEY_SECRET ?? '';
-  const legacySessionKeysEnabled = process.env.LEGACY_SESSION_KEYS_ENABLED !== 'false';
+  const legacySessionKeysEnabled = process.env.LEGACY_SESSION_KEYS_ENABLED === 'true';
 
   const loggerVerbose = process.env.LOGGER_VERBOSE === 'true';
 
@@ -33,7 +33,7 @@ const loadConfig = (): Config => {
   const corsConfig = loadCorsConfig();
 
   assertCorsMatchesAuth({ authConfig, corsConfig });
-  assertSessionKeySecretMatchesAuth({ authConfig, sessionKeySecret });
+  assertSessionKeySecret(sessionKeySecret);
 
   const feedbackConfig: FeedbackConfig = {
     url: process.env.JIRA_URL,

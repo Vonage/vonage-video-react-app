@@ -10,9 +10,9 @@ import classNames from 'classnames';
 import { RECORDING_START_DELAY } from '@utils/constants';
 import { RECORDING_ARCHIVE_NAME } from '@common/constants';
 
-export const testIds = {
-  button: 'archiving-button',
-} as const;
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type ArchivingButtonProps = {
   isOverflowButton?: boolean;

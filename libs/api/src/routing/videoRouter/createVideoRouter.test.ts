@@ -7,8 +7,11 @@ import createVideoHandler from '../videoHandler/createVideoHandler';
 import { TokenRole } from '@api-lib/types';
 
 const mockApiKey = 'test-api-key';
+const mockSigningSecret = 'test-signing-secret';
 const mockSessionId = '1_MX4xMjM0NTY3OH4-VGh1IEZlYiAyNyAwODozMjozNCBQU1QgMjAyMH4wLjI0NDYxMjE';
-const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockApiKey, { algorithm: 'HS256' });
+const mockSessionKey = jwt.sign({ sessionId: mockSessionId }, mockSigningSecret, {
+  algorithm: 'HS256',
+});
 
 const h = vi.hoisted(() => ({
   createSessionSpy: vi.fn(),
@@ -17,6 +20,7 @@ const h = vi.hoisted(() => ({
   searchArchivesSpy: vi.fn(),
   enableCaptionsSpy: vi.fn(),
   disableCaptionsSpy: vi.fn(),
+  getArchiveSpy: vi.fn(() => Promise.resolve({ sessionId: mockSessionId } as never)),
   generateClientTokenSpy: vi.fn(() => 'mock-token-12345'),
 }));
 
@@ -33,6 +37,7 @@ vi.mock('@vonage/video', async () => {
         searchArchives: h.searchArchivesSpy,
         enableCaptions: h.enableCaptionsSpy,
         disableCaptions: h.disableCaptionsSpy,
+        getArchive: h.getArchiveSpy,
         generateClientToken: h.generateClientTokenSpy,
       });
     },
@@ -129,6 +134,48 @@ describe('createVideoHandler', () => {
       const response = await request(app).post('/video/createSession').send({});
 
       expect(response.status).toBeGreaterThanOrEqual(400);
+    });
+
+    it('allows ongoing meetings by default and enforces the server setting without accepting client overrides', async () => {
+      expect.assertions(5);
+      const now = new Date('2030-01-15T10:05:00Z').getTime();
+      vi.spyOn(Date, 'now').mockReturnValue(now);
+      h.createSessionSpy.mockResolvedValue({ sessionId: mockSessionId });
+      const schedule = { startsAt: now - 5 * 60_000, durationMinutes: 60 };
+      const defaultApp = createTestApp();
+
+      const ongoingMeeting = await request(defaultApp)
+        .post('/video/createSession')
+        .send({ schedule });
+      expect(ongoingMeeting.status).toBe(200);
+
+      const endedMeeting = await request(defaultApp)
+        .post('/video/createSession')
+        .send({ schedule: { ...schedule, startsAt: now - 60 * 60_000 } });
+      expect(endedMeeting.status).toBe(400);
+
+      const strictApp = express();
+      strictApp.use(
+        '/video',
+        createVideoHandler({
+          auth: { authType: 'apiKey', apiKey: mockApiKey, apiSecret: 'test-api-secret' },
+          sessionSigning: { secret: mockSigningSecret },
+          handlersConfig: {
+            createSession: { addDefaults: () => ({ isPastStartAllowed: false }) },
+          },
+        })
+      );
+
+      const disallowedMeeting = await request(strictApp)
+        .post('/video/createSession')
+        .send({ schedule, isPastStartAllowed: true });
+      expect(disallowedMeeting.status).toBe(400);
+
+      const futureMeeting = await request(strictApp)
+        .post('/video/createSession')
+        .send({ schedule: { ...schedule, startsAt: now + 5 * 60_000 } });
+      expect(futureMeeting.status).toBe(200);
+      expect(h.createSessionSpy).toHaveBeenCalledTimes(2);
     });
   });
 
@@ -745,6 +792,7 @@ function createTestApp(
       apiKey: mockApiKey,
       apiSecret: 'test-api-secret',
     },
+    sessionSigning: { secret: mockSigningSecret },
   });
 
   if (setupHandler) {

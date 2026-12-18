@@ -30,7 +30,12 @@ const FormattedMessageBody = ({ message }: FormattedMessageBodyProps): ReactElem
       const messageTextToDisplay = messageGroup[1];
 
       return (
-        <Link key={`${index}-${messageTextToDisplay}`} href={messageUrl} target="_blank">
+        <Link
+          key={`${index}-${messageTextToDisplay}`}
+          href={messageUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {messageTextToDisplay}
         </Link>
       );
@@ -39,7 +44,7 @@ const FormattedMessageBody = ({ message }: FormattedMessageBodyProps): ReactElem
     return (
       <span key={`${index}-${messageGroup[0]}-${messageGroup[1]}`}>
         <span>{messageGroup[0]}</span>
-        <Link href={messageGroup[1]} target="_blank">
+        <Link href={messageGroup[1]} target="_blank" rel="noopener noreferrer">
           {messageGroup[2]}
         </Link>
       </span>

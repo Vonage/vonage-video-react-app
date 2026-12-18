@@ -4,11 +4,8 @@ import ToolbarButton from '../ToolbarButton';
 import UnreadMessagesBadge from '../UnreadMessagesBadge';
 import Tooltip from '@mui/material/Tooltip';
 import VividIcon from '@ui/components/VividIcon';
-
-export const testIds = {
-  button: 'chat-button',
-  icon: 'ChatIcon',
-} as const;
+import { testIds } from './testIds';
+export { testIds } from './testIds';
 
 export type ChatButtonProps = {
   handleClick: () => void;

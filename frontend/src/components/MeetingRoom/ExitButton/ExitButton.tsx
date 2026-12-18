@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import ToolbarButton from '../ToolbarButton';
 import useSessionContext from '@hooks/useSessionContext';
 import VividIcon from '@ui/components/VividIcon';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type ExitButtonProps = {
   handleLeave: () => void;
@@ -33,7 +36,7 @@ const ExitButton = ({ handleLeave }: ExitButtonProps): ReactElement => {
           <VividIcon
             name="end-call-solid"
             customSize={-4}
-            data-testid="CallEndIcon"
+            data-testid={testIds.icon}
             style={{ color: 'var(--vera-on-secondary-light)' }}
           />
         }

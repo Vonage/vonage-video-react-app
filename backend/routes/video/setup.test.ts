@@ -21,7 +21,25 @@ const CURRENT_SIGNING_SECRET = process.env.SESSION_KEY_SECRET!;
 
 const LEGACY_SIGNING_SECRET = 'vonageAppId';
 
-await mockVonageVideoSdk();
+const ANOTHER_SESSION_ID = '1_another-session';
+const ARCHIVE_OF_ANOTHER_SESSION = 'archive-of-another-session';
+
+const mockStopArchive = vi.fn((archiveId: string) =>
+  Promise.resolve({ id: archiveId, status: 'stopped' })
+);
+
+await mockVonageVideoSdk({
+  videoOverrides: {
+    stopArchive: mockStopArchive,
+    getArchive: (archiveId: string) =>
+      Promise.resolve({
+        id: archiveId,
+        status: 'started',
+        sessionId:
+          archiveId === ARCHIVE_OF_ANOTHER_SESSION ? ANOTHER_SESSION_ID : DEFAULT_VALID_SESSION_ID,
+      }),
+  },
+});
 
 const videoRouter = (await import('.')).default;
 
@@ -97,6 +115,34 @@ describe('video route access policy', () => {
     }
 
     expect(statuses).toEqual([200, 200, 200, 200, 200, 200]);
+  });
+
+  describe('with a sessionKey of one room and an ID of another', () => {
+    async function createRoom(roomName: string): Promise<{ app: Express; sessionKey: string }> {
+      process.env = { ...originalEnv, AUTH_ENABLED: 'false' };
+      const app = buildApp();
+      const created = await request(app).post('/v2/createSession').send({ roomName });
+
+      return { app, sessionKey: (created.body.result.data as { sessionKey: string }).sessionKey };
+    }
+
+    it('stops an archive of the caller session, but not one of another session', async () => {
+      const { app, sessionKey } = await createRoom('archive-owner-room');
+
+      const foreign = await request(app)
+        .post('/v2/stopArchive')
+        .send({ sessionKey, archiveId: ARCHIVE_OF_ANOTHER_SESSION });
+
+      expect(foreign.statusCode).toEqual(404);
+      expect(mockStopArchive).not.toHaveBeenCalled();
+
+      const own = await request(app)
+        .post('/v2/stopArchive')
+        .send({ sessionKey, archiveId: 'archive-of-this-session' });
+
+      expect(own.statusCode).toEqual(200);
+      expect(mockStopArchive).toHaveBeenCalledWith('archive-of-this-session');
+    });
   });
 
   describe('with auth enabled', () => {
@@ -238,6 +284,10 @@ describe('video route access policy', () => {
         schedule: { startsAt: '2030-01-01T10:00:00.000Z' },
       };
       const legacySessionKey = jwt.sign(legacyClaims, LEGACY_SIGNING_SECRET);
+
+      beforeEach(() => {
+        process.env.LEGACY_SESSION_KEYS_ENABLED = 'true';
+      });
 
       it('re-signs it for a signed-in user, keeps every claim and replaces the stored entry', async () => {
         const res = await joinSessionAsSignedInUser({

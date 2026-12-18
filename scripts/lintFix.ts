@@ -11,14 +11,14 @@ import { execSync } from 'child_process';
  * - Runs Prettier in check mode to verify formatting
  *
  * Optionally, you can scope the checks to a single project:
- * - `yarn lint:fix frontend`
- * - `yarn lint:fix backend`
+ * - `pnpm lint:fix frontend`
+ * - `pnpm lint:fix backend`
  *
  * @example
- * yarn lint:fix
- * yarn lint:fix frontend
- * yarn lint:fix backend
- * yarn lint:fix core
+ * pnpm lint:fix
+ * pnpm lint:fix frontend
+ * pnpm lint:fix backend
+ * pnpm lint:fix core
  */
 
 const PROJECT_ROOTS: Record<string, string> = {
@@ -38,17 +38,17 @@ function runCommand(command: string) {
 
 function printHelp() {
   console.log('Usage:');
-  console.log('  yarn lint:fix');
-  console.log('  yarn lint:fix <project>');
+  console.log('  pnpm lint:fix');
+  console.log('  pnpm lint:fix <project>');
   console.log('');
   console.log('Projects:');
   console.log(`  ${Object.keys(PROJECT_ROOTS).join(', ')}`);
   console.log('');
   console.log('Examples:');
-  console.log('  yarn lint:fix');
-  console.log('  yarn lint:fix frontend');
-  console.log('  yarn lint:fix backend');
-  console.log('  yarn lint:fix core');
+  console.log('  pnpm lint:fix');
+  console.log('  pnpm lint:fix frontend');
+  console.log('  pnpm lint:fix backend');
+  console.log('  pnpm lint:fix core');
 }
 
 function main() {

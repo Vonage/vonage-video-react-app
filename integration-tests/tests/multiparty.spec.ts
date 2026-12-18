@@ -1,7 +1,12 @@
 import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import * as crypto from 'crypto';
 import { test, baseURL } from '../fixtures/testWithLogging';
-import { openMeetingRoomWithSettings, waitUntilReady, SCREENSHOT } from './utils';
+import {
+  openMeetingRoomWithSettings,
+  openMeetingWithTwoParticipants,
+  waitUntilReady,
+  SCREENSHOT,
+} from './utils';
 
 type OpenMeetingWithThreeParticipantsArgs = {
   pageOne: Page;
@@ -355,34 +360,6 @@ test.describe('participant list and right panel', () => {
       .toBeGreaterThan(publisherWidthWithSubscriber);
   });
 });
-
-async function openMeetingWithTwoParticipants({
-  pageOne,
-  context,
-  browserName,
-}: {
-  pageOne: Page;
-  context: BrowserContext;
-  browserName: string;
-}): Promise<{ pageTwo: Page }> {
-  const roomName = crypto.randomBytes(5).toString('hex');
-
-  await openMeetingRoomWithSettings({ page: pageOne, username: 'User One', roomName, browserName });
-  await pageOne.waitForSelector('.publisher', { state: 'visible' });
-
-  const pageTwo = await context.newPage();
-  await openMeetingRoomWithSettings({ page: pageTwo, username: 'User Two', roomName, browserName });
-  await pageTwo.waitForSelector('.publisher', { state: 'visible' });
-
-  await expect(pageOne.locator('.subscriber').getByText('User Two')).toBeVisible({
-    timeout: 20000,
-  });
-  await expect(pageTwo.locator('.subscriber').getByText('User One')).toBeVisible({
-    timeout: 20000,
-  });
-
-  return { pageTwo };
-}
 
 async function openRightPanelTab({
   page,

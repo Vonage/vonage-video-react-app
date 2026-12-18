@@ -7,19 +7,21 @@ type PromiseMap = {
  * @param {Function} fn - function to be blocked, first argument must be a string key
  * @returns {Function} wrapped function
  */
-const blockCallsForArgs = <T>(fn: (key: string, ...args: unknown[]) => T) => {
+const blockCallsForArgs = <Fn extends (key: string, ...args: never[]) => unknown>(fn: Fn) => {
   const callsInProgress: PromiseMap = {};
-  return async (key: string, ...args: unknown[]): Promise<ReturnType<typeof fn>> => {
+  return async (...[key, ...args]: Parameters<Fn>): Promise<Awaited<ReturnType<Fn>>> => {
     if (callsInProgress[key]) {
       await callsInProgress[key].promise;
     } else {
       const promiseWithResolvers = Promise.withResolvers<null>();
       callsInProgress[key] = promiseWithResolvers;
     }
-    const res = await fn(key, ...args);
-    callsInProgress[key]?.resolve(null);
-    delete callsInProgress[key];
-    return res;
+    try {
+      return (await fn(key, ...args)) as Awaited<ReturnType<Fn>>;
+    } finally {
+      callsInProgress[key]?.resolve(null);
+      delete callsInProgress[key];
+    }
   };
 };
 

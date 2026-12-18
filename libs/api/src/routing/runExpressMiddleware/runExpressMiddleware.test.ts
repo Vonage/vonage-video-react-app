@@ -11,6 +11,7 @@ type TestContext = { req: Request; res: Response };
 function buildApp(middleware: RequestHandler) {
   const videoHandler = createVideoHandler<TestContext>({
     auth: { authType: 'apiKey', apiKey: 'test-api-key', apiSecret: 'test-api-secret' },
+    sessionSigning: { secret: 'test-signing-secret' },
     createContext: ({ req, res }) => ({ req, res }),
   });
 

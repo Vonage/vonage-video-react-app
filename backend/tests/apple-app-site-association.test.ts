@@ -3,7 +3,7 @@ import closeServer from './helpers/closeServer';
 import request from 'supertest';
 import { Server } from 'http';
 
-process.env.VIDEO_SERVICE_PROVIDER = 'opentok';
+process.env.VIDEO_SERVICE_PROVIDER = 'vonage';
 const startServer = (await import('../server')).default;
 
 describe('GET /.well-known/apple-app-site-association', () => {

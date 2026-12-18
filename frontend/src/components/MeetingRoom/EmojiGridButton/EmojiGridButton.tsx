@@ -5,9 +5,9 @@ import ToolbarButton from '../ToolbarButton';
 import EmojiGrid from '../EmojiGrid/EmojiGrid';
 import VividIcon from '@ui/components/VividIcon';
 
-export const testIds = {
-  button: 'emoji-grid-button',
-} as const;
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 export type EmojiGridProps = {
   isEmojiGridOpen: boolean;

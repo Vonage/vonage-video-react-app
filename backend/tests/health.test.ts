@@ -5,7 +5,7 @@ import { Server } from 'http';
 
 // This needs to be set before the server is imported
 // and the import of the startServer cannot happen inside describe
-process.env.VIDEO_SERVICE_PROVIDER = 'opentok';
+process.env.VIDEO_SERVICE_PROVIDER = 'vonage';
 const startServer = (await import('../server')).default;
 
 describe('GET /_/health', () => {

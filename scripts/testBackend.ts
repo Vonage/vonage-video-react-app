@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execSync } from 'child_process';
+import withDebuggerAutoAttach from './debugger/withDebuggerAutoAttach';
 
 const VALID_MODES = ['watch', '--watch', 'debug', 'coverage'] as const;
 
@@ -17,7 +18,7 @@ const isFilePath = (str: string): boolean => {
  */
 function runAllTests() {
   console.log('\n🤖 Running all backend tests...\n');
-  execSync('yarn nx test backend', {
+  execSync('pnpm nx test backend', {
     stdio: 'inherit',
   });
 }
@@ -61,7 +62,7 @@ function runDebug(testFilePath?: string) {
   const testPattern = testFilePath ? ` ${testFilePath}` : '';
   execSync(
     `bash -c 'source ../env.sh && vitest run --inspect-brk --no-file-parallelism --disableConsoleIntercept=true --silent=false --reporter=verbose${testPattern}'`,
-    { stdio: 'inherit', cwd: 'backend' }
+    { stdio: 'inherit', cwd: 'backend', env: withDebuggerAutoAttach(process.env) }
   );
 }
 
@@ -77,7 +78,7 @@ function runCoverage(testFilePath?: string, html = false) {
   const hasCustomArguments = Boolean(testFilePath) || html;
 
   if (!hasCustomArguments) {
-    execSync('yarn nx test backend --configuration=coverage', {
+    execSync('pnpm nx test backend --configuration=coverage', {
       stdio: 'inherit',
     });
     return;
@@ -107,15 +108,15 @@ function runCoverage(testFilePath?: string, html = false) {
  * - <file-path>              - Run specific test file
  *
  * @example
- * yarn test:backend
- * yarn test:backend routes/session.test.ts
- * yarn test:backend watch
- * yarn test:backend watch helpers/config.test.ts
- * yarn test:backend debug services/feedbackService.test.ts
- * yarn test:backend coverage
- * yarn test:backend coverage videoService
- * yarn test:backend coverage html
- * yarn test:backend coverage html routes/session.test.ts
+ * pnpm test:backend
+ * pnpm test:backend routes/session.test.ts
+ * pnpm test:backend watch
+ * pnpm test:backend watch helpers/config.test.ts
+ * pnpm test:backend debug services/feedbackService.test.ts
+ * pnpm test:backend coverage
+ * pnpm test:backend coverage videoService
+ * pnpm test:backend coverage html
+ * pnpm test:backend coverage html routes/session.test.ts
  */
 function main() {
   const args = process.argv.slice(2);
@@ -141,10 +142,10 @@ function main() {
     console.error('  • coverage   - Run with coverage reports');
     console.error('  • <file-path>- Run specific test file\n');
     console.error('Examples:');
-    console.error('  yarn test:backend');
-    console.error('  yarn test:backend watch');
-    console.error('  yarn test:backend debug routes/session.test.ts');
-    console.error('  yarn test:backend routes/health.test.ts\n');
+    console.error('  pnpm test:backend');
+    console.error('  pnpm test:backend watch');
+    console.error('  pnpm test:backend debug routes/session.test.ts');
+    console.error('  pnpm test:backend routes/health.test.ts\n');
     process.exit(1);
   }
 

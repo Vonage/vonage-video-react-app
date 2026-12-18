@@ -23,7 +23,7 @@ const AuthConfigSchema = z.discriminatedUnion('authEnabled', [
     oidcPostLogoutRedirectUri: z.url(),
     oidcScopes: z.string().min(1),
     authCookieSecret: z.string().refine((value) => Buffer.from(value, 'base64').length === 32, {
-      message: 'must be 32 bytes encoded as base64 (generate one with `yarn generate:secret`)',
+      message: 'must be 32 bytes encoded as base64 (generate one with `pnpm generate:secret`)',
     }),
     authSessionCookieName: z.string().min(1),
     authIdTokenCookieName: z.string().min(1),

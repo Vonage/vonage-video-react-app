@@ -3,13 +3,16 @@ import classNames from 'classnames';
 import PreviewAvatar from '../PreviewAvatar';
 import VignetteEffect from '../VignetteEffect';
 import { twMerge } from 'tailwind-merge';
+import { testIds } from './testIds';
+
+export { testIds } from './testIds';
 
 type VideoContainerSkeletonProps = ComponentProps<'div'>;
 
 const VideoContainerSkeleton: FC<VideoContainerSkeletonProps> = ({ className, ...props }) => {
   return (
     <div
-      data-testid="VideoContainerSkeleton"
+      data-testid={testIds.skeleton}
       className={twMerge(
         classNames(
           'relative flex flex-col items-center justify-center',

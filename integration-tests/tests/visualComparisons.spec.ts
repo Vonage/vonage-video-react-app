@@ -1,4 +1,24 @@
-import { expect, type APIRequestContext, type Page } from '@playwright/test';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as scheduleFieldsTestIds } from '../../frontend/src/components/CreateRoomWizard/components/DetailsStep/components/scheduleFieldsTestIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as detailsStepTestIds } from '../../frontend/src/components/CreateRoomWizard/components/DetailsStep/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as meetingNameFieldTestIds } from '../../frontend/src/components/CreateRoomWizard/components/DetailsStep/components/meetingNameFieldTestIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as createMeetingButtonTestIds } from '../../frontend/src/components/CreateRoomWizard/components/CreateMeetingButton/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as roomNameInputTestIds } from '../../frontend/src/components/RoomNameInput/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as newRoomButtonTestIds } from '../../frontend/src/components/NewRoomButton/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as joinWaitRoomButtonTestIds } from '../../frontend/src/components/JoinWaitRoomButton/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as wizardDialogTestIds } from '../../frontend/src/components/CreateRoomWizard/components/CreateRoomWizardDialog/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as linkCopyTestIds } from '../../frontend/src/components/CreateRoomWizard/components/ShareStep/components/LinkCopyField/testIds';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { testIds as footerLinksTestIds } from '../../frontend/src/components/FooterLinks/testIds';
+import { devices, expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 import { test, baseURL } from '../fixtures/testWithLogging';
 import {
   TIMEOUTS,
@@ -15,9 +35,25 @@ test('Landing page UI test', async ({ page, isMobile }) => {
 
   await page.clock.setFixedTime(new Date('2024-02-02T10:00:00'));
   await page.goto(baseURL, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(500); // Let page settle for screenshot
   await expect(page).toHaveScreenshot({
-    mask: [page.locator('[data-testid="app-version"]')],
+    mask: [page.getByTestId(footerLinksTestIds.version)],
+    maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
+    timeout: TIMEOUTS.DEFAULT,
+  });
+});
+
+test('Landing page dark UI test', async ({ page, isMobile }) => {
+  if (!isMobile) {
+    await page.setViewportSize({ width: VIEWPORT.WIDTH, height: VIEWPORT.HEIGHT });
+  }
+
+  await page.clock.setFixedTime(new Date('2024-02-02T10:00:00'));
+  await page.goto(baseURL, { waitUntil: 'networkidle' });
+  // Playwright 1.46 Firefox drops colorScheme emulation when it navigates to the app origin.
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('dark'));
+  await expect(page).toHaveScreenshot({
+    mask: [page.getByTestId(footerLinksTestIds.version)],
     maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
     timeout: TIMEOUTS.DEFAULT,
   });
@@ -234,7 +270,7 @@ test.describe('Meeting room timer UI test', () => {
       await page.setViewportSize({ width: VIEWPORT.WIDTH, height: VIEWPORT.HEIGHT });
     }
     await serveStaticFilesFromCache(page);
-    const startsAt = Math.floor(Date.now() / 1000) * 1000 - 10 * minuteInMilliseconds;
+    const startsAt = Math.floor(Date.now() / 1000) * 1000;
     const durationMinutes = 60;
     const endsAt = startsAt + durationMinutes * minuteInMilliseconds;
     const clientNow = endsAt - minutesLeft * minuteInMilliseconds;
@@ -312,3 +348,172 @@ async function serveStaticFilesFromCache(page: Page) {
     await route.fulfill(staticFile);
   });
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`Landing page invalid room id ${colorScheme} UI test`, async ({ page, isMobile }) => {
+    if (!isMobile) {
+      await page.setViewportSize({ width: VIEWPORT.WIDTH, height: VIEWPORT.HEIGHT });
+    }
+
+    await page.clock.setFixedTime(new Date('2024-02-02T10:00:00'));
+    await page.goto(baseURL, { waitUntil: 'networkidle' });
+    await page.emulateMedia({ colorScheme });
+    await page.waitForFunction(
+      (isDark) => document.documentElement.classList.contains('dark') === isDark,
+      colorScheme === 'dark'
+    );
+    await page.getByTestId(roomNameInputTestIds.input).fill('not a room!');
+    await page.getByTestId(joinWaitRoomButtonTestIds.button).click();
+    await expect(page.getByTestId(roomNameInputTestIds.error)).toBeVisible();
+    await expect(page).toHaveScreenshot({
+      mask: [page.getByTestId(footerLinksTestIds.version)],
+      maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
+      timeout: TIMEOUTS.DEFAULT,
+    });
+  });
+
+  test(`Create meeting dialog UI test (${colorScheme})`, async ({ page, isMobile }) => {
+    if (!isMobile) {
+      await page.setViewportSize({ width: VIEWPORT.WIDTH, height: VIEWPORT.HEIGHT });
+    }
+
+    await openCreateMeetingDialog({ page, colorScheme });
+
+    await expect(page).toHaveScreenshot({
+      mask: [page.getByTestId(footerLinksTestIds.version)],
+      maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
+      timeout: TIMEOUTS.DEFAULT,
+    });
+  });
+
+  test(`Create meeting dialog link copied UI test (${colorScheme})`, async ({ page, isMobile }) => {
+    if (!isMobile) {
+      await page.setViewportSize({ width: VIEWPORT.WIDTH, height: VIEWPORT.HEIGHT });
+    }
+
+    const dialog = await openCreateMeetingDialog({ page, colorScheme });
+    await dialog.getByTestId(linkCopyTestIds.copyButton).click();
+    await expect(dialog.getByTestId(linkCopyTestIds.copyButton)).toHaveAccessibleName(
+      'Link copied'
+    );
+    await expect(page.getByTestId(linkCopyTestIds.tooltip)).toBeVisible();
+
+    await expect(page).toHaveScreenshot({
+      mask: [page.getByTestId(footerLinksTestIds.version)],
+      maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
+      timeout: TIMEOUTS.DEFAULT,
+    });
+  });
+
+  test(`Create meeting dialog phone layout UI test (${colorScheme})`, async ({ page }) => {
+    const phoneViewport = devices['Pixel 5'].viewport;
+    await page.setViewportSize(phoneViewport);
+
+    await openCreateMeetingDialog({ page, colorScheme });
+
+    await expect(page).toHaveScreenshot({
+      mask: [page.getByTestId(footerLinksTestIds.version)],
+      maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
+      timeout: TIMEOUTS.DEFAULT,
+    });
+  });
+}
+
+async function openCreateMeetingDialog({
+  page,
+  colorScheme,
+}: {
+  page: Page;
+  colorScheme: 'light' | 'dark';
+}): Promise<Locator> {
+  await page.clock.setFixedTime(new Date('2024-02-02T10:00:00'));
+  await page.goto(baseURL, { waitUntil: 'networkidle' });
+  // Playwright 1.46 Firefox drops colorScheme emulation when it navigates to the app origin.
+  await page.emulateMedia({ colorScheme });
+  await page.waitForFunction(
+    (isDark) => document.documentElement.classList.contains('dark') === isDark,
+    colorScheme === 'dark'
+  );
+
+  await page.getByTestId(newRoomButtonTestIds.button).click();
+
+  const dialog = page.getByTestId(wizardDialogTestIds.dialog);
+  await dialog.getByTestId(createMeetingButtonTestIds.button).click();
+  await expect(dialog.getByTestId(linkCopyTestIds.link)).toBeVisible();
+
+  await page.addStyleTag({
+    content: `[data-testid="${linkCopyTestIds.link}"] { visibility: hidden; }`,
+  });
+
+  return dialog;
+}
+
+test.describe('Create meeting dialog UI test', () => {
+  test.use({ timezoneId: 'UTC', locale: 'en-US' });
+
+  const dialogStates: { state: string; prepare: (wizard: Locator) => Promise<void> }[] = [
+    { state: 'details unscheduled', prepare: async () => {} },
+    {
+      state: 'details scheduled',
+      prepare: async (wizard) => {
+        await wizard.getByTestId(meetingNameFieldTestIds.input).fill('weekly-sync');
+        await wizard.getByTestId(detailsStepTestIds.scheduleSwitch).check();
+      },
+    },
+    {
+      state: 'details start in the past',
+      prepare: async (wizard) => {
+        await wizard.getByTestId(detailsStepTestIds.scheduleSwitch).check();
+        await wizard.getByTestId(scheduleFieldsTestIds.startTime).fill('09:00');
+        await wizard.getByTestId(scheduleFieldsTestIds.startTime).blur();
+      },
+    },
+    {
+      state: 'share scheduled',
+      prepare: async (wizard) => {
+        await wizard.getByTestId(meetingNameFieldTestIds.input).fill('weekly-sync');
+        await wizard.getByTestId(detailsStepTestIds.scheduleSwitch).check();
+        await wizard.getByTestId(scheduleFieldsTestIds.duration(120)).click();
+        await wizard.getByTestId(createMeetingButtonTestIds.button).click();
+        await wizard.getByTestId(linkCopyTestIds.copyButton).waitFor();
+      },
+    },
+  ];
+
+  const colorSchemes = ['light', 'dark'] as const;
+
+  for (const colorScheme of colorSchemes) {
+    test.describe(colorScheme, () => {
+      test.use({ colorScheme });
+
+      for (const { state, prepare } of dialogStates) {
+        test(state, async ({ page, isMobile }) => {
+          if (!isMobile) {
+            await page.setViewportSize({ width: VIEWPORT.WIDTH, height: VIEWPORT.HEIGHT });
+          }
+
+          await page.clock.setFixedTime(new Date('2057-02-02T10:20:00Z'));
+          await page.goto(baseURL, { waitUntil: 'networkidle' });
+          // Playwright 1.46 Firefox drops colorScheme emulation when it navigates to the app origin.
+          await page.emulateMedia({ colorScheme });
+          await page.waitForFunction(
+            (isDark) => document.documentElement.classList.contains('dark') === isDark,
+            colorScheme === 'dark'
+          );
+          await page.getByTestId(newRoomButtonTestIds.button).click();
+          const wizard = page.getByTestId(wizardDialogTestIds.dialog);
+          await prepare(wizard);
+          await page.addStyleTag({
+            content: `[data-testid="${linkCopyTestIds.link}"] { visibility: hidden; }`,
+          });
+
+          await expect(page).toHaveScreenshot({
+            mask: [page.getByTestId(footerLinksTestIds.version)],
+            maxDiffPixelRatio: SCREENSHOT.MAX_DIFF_PIXEL_RATIO,
+            timeout: TIMEOUTS.DEFAULT,
+          });
+        });
+      }
+    });
+  }
+});
