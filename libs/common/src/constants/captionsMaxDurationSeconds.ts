@@ -1,0 +1,1 @@
+export const CAPTIONS_MAX_DURATION_SECONDS = 14_400;

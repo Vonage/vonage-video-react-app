@@ -13,6 +13,10 @@ import type { ClientTokenOptions } from '@vonage/video';
  *
  * By default EphemeralToken use MODERATOR role and a 30s expiration time, but these can be overridden via the payload,
  * with the expiration capped at the scheduled end for scheduled keys
+ *
+ * The 30s default fits a single immediate call; pass clientTokenOptions.expireTime for any
+ * connection kept open longer (see enableCaptions). Review this before wrapping Audio Connector
+ * or Experience Composer, which also authenticate with a clientToken.
  */
 function createEphemeralToken(this: IVideoClient, payload: CreateEphemeralTokenPayload): string {
   try {

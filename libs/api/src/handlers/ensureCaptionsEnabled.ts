@@ -7,6 +7,7 @@ import type { EnableCaptionsPayload } from '@api-lib/schemas';
 import type { IVideoClient } from '@api-lib/types';
 import { isErrorLike } from '@common/assertions';
 import { tryCatch } from '@common/execution';
+import computeCaptionsTokenExpireTime from './helpers/computeCaptionsTokenExpireTime';
 
 type EnableCaptionResponse = {
   captionsId: string | null;
@@ -23,7 +24,10 @@ async function ensureCaptionsEnabled(
     const { sessionKey, captionOptions } = payload;
     const { sessionId } = this.decodeSessionKey({ sessionKey });
 
-    const clientToken = this.createEphemeralToken({ sessionKey });
+    const clientToken = this.createEphemeralToken({
+      sessionKey,
+      clientTokenOptions: { expireTime: computeCaptionsTokenExpireTime(captionOptions) },
+    });
 
     const { error, result } = await tryCatch(() =>
       this.video.enableCaptions(sessionId, clientToken, captionOptions)

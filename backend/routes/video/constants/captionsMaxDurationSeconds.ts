@@ -1,3 +1,1 @@
-const CAPTIONS_MAX_DURATION_SECONDS = 14_400;
-
-export default CAPTIONS_MAX_DURATION_SECONDS;
+export { CAPTIONS_MAX_DURATION_SECONDS as default } from '@common/constants';
