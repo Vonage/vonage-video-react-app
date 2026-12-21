@@ -21,12 +21,110 @@ frontend/src/components/MeetingRoom/CaptionsButton/CaptionsBox/CaptionsBox.spec.
   s_02042acd627533::t_ed555324427374 58-63,65-73,75-83,85
 frontend/src/components/MeetingRoom/CaptionsButton/CaptionsBox/UserCaption/hooks/useCaptionsTranslation.ts
   s_02042acd627533::t_62496d11541b09 5,16-28
+backend/routes/video/video.ts
+  s_02042acd627533::t_c4683a476d5f40 203-208,210-212,215,227-232
+  s_02042acd627533::t_e06d4e11b03318 303-304,311,314-317
+  s_02042acd627533::t_927c2163386efa 209
+  s_02042acd627533::t_cf586da1183435 328-330
+  s_02042acd627533::t_4ebad9107f79b4 183
+  s_02042acd627533::t_698edccb8ec068 214-220,222-224
+  s_02042acd627533::t_60264e1f34bc75 226
+  s_02042acd627533::t_27529a18654aaa 13-17
+  s_02042acd627533::t_c0d60809560235 221
+  s_02042acd627533::t_41897ce9a5b5a8 213
+backend/storage/inMemorySessionStorage/inMemorySessionStorage.ts
+  s_02042acd627533::t_f2378e3efd1d9f 130-132
+  s_02042acd627533::t_f9f62432ca7695 137,139-140,144
+  s_02042acd627533::t_20e60036c022c4 45
+  s_02042acd627533::t_863d4ce55f51eb 4-5,12
+  s_02042acd627533::t_9b1502f2c82905 120-129,133-136,138,141-143,145-146
+backend/storage/sessionStorage.ts
+  s_02042acd627533::t_c2d7e2caeb7e21 16-18
+backend/routes/video/helpers/restartCaptionsAfterServerRotation.ts
+  s_02042acd627533::t_04ed6ec18e762f 1,3-4,6-24,31,40-42
+  s_02042acd627533::t_81dc99caee7883 5
+  s_02042acd627533::t_c7ff7b252720b3 25-30,32-39
+  s_02042acd627533::t_4f932d7ff85bf9 2
+backend/storage/vcrSessionStorage.ts
+  s_02042acd627533::t_92a362df2fffad 14
+  s_02042acd627533::t_9eff30cdb7cf82 157-178
+backend/tests/session.test.ts
+  s_02042acd627533::t_066d73a80635cb 476-483,488-490,492-495,497-514,539-572,575-589,628-731,782
+  s_02042acd627533::t_106c533e79ea8b 484-487
+  s_02042acd627533::t_d42468796ae898 732-742,770,772-781
+  s_02042acd627533::t_ca0797f4b18335 573-574
+  s_02042acd627533::t_0db212f8d16c2a 814
+  s_02042acd627533::t_8ee8511f512c0f 794-813,815-820,848-879
+  s_02042acd627533::t_1853a37cebc547 743-744,746
+  s_02042acd627533::t_4ac18e7dc5933d 41
+  s_02042acd627533::t_20efbd7d7c3d74 491,496,515-538
+  s_02042acd627533::t_fd98883f2b1a45 822-838
+  s_02042acd627533::t_5a07b887e72402 590-627
+  s_02042acd627533::t_9adddd551ee702 819-821
+  s_02042acd627533::t_7bf54e0c906642 757-781
+  s_02042acd627533::t_1cc816b8dfd5f7 880-910
+backend/routes/video/schemas/CaptionsHookPayload.schema.ts
+  s_02042acd627533::t_1ce81d684aaa5d 11
+backend/routes/video/helpers/index.ts
+  s_02042acd627533::t_d78107b69a45d8 2
+  s_02042acd627533::t_d19f8095248506 3
+backend/storage/inMemorySessionStorage/inMemorySessionStorage.test.ts
+  s_02042acd627533::t_a1440c282a2901 1
+  s_02042acd627533::t_1ec2c39272543b 109-155
+backend/routes/video/helpers/restartCaptionsAfterServerRotation.test.ts
+  s_02042acd627533::t_d61ed80e8f628f 1-47,73-76,79,82-88,90-93,98-101
+  s_02042acd627533::t_03b3c182d200cb 48-72,77-78,80-81,89,94-96
+  s_02042acd627533::t_f7097235799feb 97
+backend/storage/vcrSessionStorage.test.ts
+  s_02042acd627533::t_52525f2054244a 48-61
+frontend/src/hooks/tests/useMeetingRoom.spec.tsx
+  s_02042acd627533::t_c6c963b53c64e4 290
+  s_02042acd627533::t_d004e3ea7eeeff 1,3,10
+  s_02042acd627533::t_71ba577df70bc8 209-233,276,288-289,291-316
+  s_02042acd627533::t_73ccf550d10fd1 234-236
+  s_02042acd627533::t_6384797d961e14 263-289
+  s_02042acd627533::t_826e8d51d82a14 240-262
+frontend/src/hooks/useMeetingRoom.ts
+  s_02042acd627533::t_3ea5bd122955ac 172-174,178-179,181,184-190,192
+  s_02042acd627533::t_0185e23d04c1ad 17-18
+  s_02042acd627533::t_3ed9453115e92d 68
+  s_02042acd627533::t_e48297fefc4158 182
+  s_02042acd627533::t_eaedf3312d6f68 183
+  s_02042acd627533::t_196cf643efa088 175-177
+  s_02042acd627533::t_1778f599495b3d 180,191
+backend/routes/video/helpers/sendCaptionsRestartFailedSignal.ts
+  s_02042acd627533::t_37d974af8e54b1 1-9,11-28
+  s_02042acd627533::t_ec53cbceb86064 10
+frontend/src/locales/fr.json
+  s_02042acd627533::t_06cea930a0c8d5 177
+frontend/src/locales/de.json
+  s_02042acd627533::t_a6f5e458ceb8d6 177
+frontend/src/locales/ja.json
+  s_02042acd627533::t_295fe58d175a1b 187
+frontend/src/locales/en.json
+  s_02042acd627533::t_ef7009c467f28f 177
+frontend/src/locales/it.json
+  s_02042acd627533::t_f090d691b23a00 177
+frontend/src/locales/es.json
+  s_02042acd627533::t_e1c2b3b45a8be4 177
+frontend/src/locales/es-MX.json
+  s_02042acd627533::t_99a1a4d59db22a 177
+backend/routes/video/helpers/disableCaptionsAfterSelfHeal.ts
+  s_02042acd627533::t_73b25903c88c15 1-11,14-36
+  s_02042acd627533::t_9e0c1bb4343136 12-13
+backend/routes/video/helpers/disableCaptionsAfterSelfHeal.test.ts
+  s_02042acd627533::t_cbad71696ebb11 1-63
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.8",
   "base_commit_sha": "407cd1cb70ea67a682fb0d41ad07ab82bab97db4",
   "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
   "sessions": {
     "s_02042acd627533": {
       "agent_id": {
