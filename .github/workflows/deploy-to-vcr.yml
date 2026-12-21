@@ -48,6 +48,9 @@ jobs:
             exit 1
           fi
 
+          # The frontend build reads AUTH_ENABLED for the logout button
+          export AUTH_ENABLED=true
+
           ./vcrBuild.sh
 
       - name: Install VCR CLI
