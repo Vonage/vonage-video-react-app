@@ -1,0 +1,20 @@
+backend/tests/session.test.ts
+  s_02042acd627533::t_7bf54e0c906642 757-781
+  s_02042acd627533::t_1cc816b8dfd5f7 880-910
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "29b5df82371a2ef33ca479107ff4b85603a9850d",
+  "prompts": {},
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

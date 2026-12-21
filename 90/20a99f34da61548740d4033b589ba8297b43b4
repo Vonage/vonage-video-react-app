@@ -1,0 +1,21 @@
+frontend/src/hooks/useMeetingRoom.ts
+  s_02042acd627533::t_196cf643efa088 175-177
+frontend/src/hooks/tests/useMeetingRoom.spec.tsx
+  s_02042acd627533::t_6384797d961e14 240-266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3250517ce295741b2df80a1361556793bc65b8ff",
+  "prompts": {},
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
