@@ -1,0 +1,21 @@
+frontend/src/utils/VonageVideoClient/vonageVideoClient.ts
+  s_7e3f239027fe59::t_74c18e92a19307 587-591
+frontend/src/utils/VonageVideoClient/vonageVideoClient.spec.ts
+  s_7e3f239027fe59::t_1838a30f774d57 601-617
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5c253d696d1c5ce6cbb44df5b96a5e34f48ffde",
+  "prompts": {},
+  "sessions": {
+    "s_7e3f239027fe59": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d27a486d-d855-43e9-b79d-814c99ea8a0d",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
