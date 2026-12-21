@@ -1,5 +1,7 @@
 import { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+import VividIcon from '@ui/components/VividIcon';
+import type { ChatPrivacy } from '../../../types/chat';
 import { getFormattedTime } from '../../../utils/dateTime';
 import FormattedMessageBody from '../FormattedMessageBody';
 import ListItem from '@mui/material/ListItem';
@@ -16,6 +18,8 @@ export type ChatMessageProps = {
   message: string;
   name: string;
   timestamp: number;
+  privacy?: ChatPrivacy;
+  onReply?: () => void;
 };
 /**
  * ChatMessage component
@@ -28,6 +32,8 @@ export type ChatMessageProps = {
  *  @property {string} message - chat message contents
  *  @property {string} name - sender name
  *  @property {number} timestamp - message timestamp
+ *  @property {ChatPrivacy} [privacy] - set when only the sender and one recipient can see the message
+ *  @property {() => void} [onReply] - reply to a received private message
  * @returns {ReactElement} the ChatMessage Component
  */
 const ChatMessage = ({
@@ -36,8 +42,10 @@ const ChatMessage = ({
   message,
   name,
   timestamp,
+  privacy,
+  onReply,
 }: ChatMessageProps): ReactElement => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <ListItem alignItems="flex-start" data-testid={testIds.message}>
@@ -74,6 +82,26 @@ const ChatMessage = ({
             >
               {getFormattedTime(i18n.language, timestamp)}
             </Typography>
+            {privacy && (
+              <span className="flex items-center gap-2 font-vera-plain text-vera-caption text-vera-primary">
+                <VividIcon name="lock-line" customSize={-6} />
+                <span data-testid={testIds.privacy}>
+                  {privacy.kind === 'sent'
+                    ? t('chat.private.sentTo', { name: privacy.recipientName })
+                    : t('chat.private.received')}
+                </span>
+                {privacy.kind === 'received' && (
+                  <button
+                    type="button"
+                    onClick={onReply}
+                    data-testid={testIds.replyButton}
+                    className="cursor-pointer underline"
+                  >
+                    {t('chat.private.reply')}
+                  </button>
+                )}
+              </span>
+            )}
           </>
         }
         secondary={

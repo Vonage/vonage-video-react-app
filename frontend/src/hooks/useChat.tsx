@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useUserContext from './useUserContext';
-import type { ChatMessageType, ChatMessageId } from '../types/chat';
+import type { ChatMessageType, ChatMessageId, ChatRecipient } from '../types/chat';
 import { SignalType } from '../types/session';
 import { notifications$ } from '@core/stores';
 import { env } from '../env';
@@ -12,8 +12,8 @@ export type UseChatProps = {
 
 export type UseChat = {
   messages: ChatMessageType[];
-  onChatMessage: (data: string) => void;
-  sendChatMessage: (text: string) => Promise<void>;
+  onChatMessage: (data: string, senderConnectionId?: string) => void;
+  sendChatMessage: (text: string, recipient?: ChatRecipient) => Promise<void>;
 };
 
 function createChatMessageId(): ChatMessageId {
@@ -32,8 +32,8 @@ function createChatMessageId(): ChatMessageId {
  *  @property {((data: SignalType) => Promise<void>) | undefined} signal - function to send signal to all participants
  * @returns {UseChat} return object
  *   @property {ChatMessageType[]} messages - array of chat messages
- *   @property {(data: string) => void} onChatMessage - new message handler
- *   @property {(text: string) => Promise<void>} sendChatMessage - function to send message
+ *   @property {(data: string, senderConnectionId?: string) => void} onChatMessage - new message handler
+ *   @property {(text: string, recipient?: ChatRecipient) => Promise<void>} sendChatMessage - function to send message to everyone, or only to the recipient
  */
 const useChat = ({ signal }: UseChatProps): UseChat => {
   const { t } = useTranslation();
@@ -45,7 +45,7 @@ const useChat = ({ signal }: UseChatProps): UseChat => {
   } = useUserContext();
 
   const sendChatMessage = useCallback(
-    async (text: string) => {
+    async (text: string, recipient?: ChatRecipient) => {
       if (!signal) {
         return;
       }
@@ -56,7 +56,9 @@ const useChat = ({ signal }: UseChatProps): UseChat => {
           data: JSON.stringify({
             participantName: localParticipantName,
             text,
+            ...(recipient && { isPrivate: true }),
           }),
+          ...(recipient && { to: recipient.connection }),
           retryAfterReconnect: true,
         });
       } catch (error) {
@@ -67,22 +69,36 @@ const useChat = ({ signal }: UseChatProps): UseChat => {
         });
         throw error;
       }
+
+      if (!recipient) return;
+
+      // The Video API does not echo a signal sent to one connection back to its sender.
+      const sentMessage: ChatMessageType = {
+        id: createChatMessageId(),
+        timestamp: Date.now(),
+        participantName: localParticipantName,
+        message: text,
+        privacy: { kind: 'sent', recipientName: recipient.name },
+      };
+      setMessages((prev) => [...prev, sentMessage]);
     },
     [signal, localParticipantName, t]
   );
 
   const onChatMessage = useCallback(
-    (data: string) => {
+    (data: string, senderConnectionId?: string) => {
       if (data) {
         const id = createChatMessageId();
 
         try {
-          const { text, participantName } = JSON.parse(data);
+          const { text, participantName, isPrivate } = JSON.parse(data);
           const message: ChatMessageType = {
             id,
             timestamp: Date.now(),
             participantName: participantName || t('user.unknown'),
             message: text,
+            ...(isPrivate === true &&
+              senderConnectionId && { privacy: { kind: 'received', senderConnectionId } }),
           };
           setMessages((prev) => [...prev, message]);
         } catch (err) {

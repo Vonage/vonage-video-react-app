@@ -42,6 +42,7 @@ export type SignalEvent = {
 export type SignalType = {
   type: 'emoji' | 'chat' | 'captions';
   data: string;
+  to?: Connection;
   retryAfterReconnect?: boolean;
 };
 

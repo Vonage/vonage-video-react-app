@@ -28,7 +28,7 @@ import {
   LayoutMode,
   LAYOUT_MODES,
 } from '@app-types/session';
-import { ChatMessageType } from '@app-types/chat';
+import { ChatMessageType, ChatRecipient } from '@app-types/chat';
 import { isMobile } from '@web/platform';
 import {
   sortByDisplayPriority,
@@ -59,7 +59,7 @@ export type SessionContextType = {
   sessionDetails: VideoSessionDetails | null;
   unreadCount: number;
   messages: ChatMessageType[];
-  sendChatMessage: (text: string) => Promise<void>;
+  sendChatMessage: (text: string, recipient?: ChatRecipient) => Promise<void>;
   reconnecting: null | boolean;
   subscriberWrappers: SubscriberWrapper[];
   activeSpeakerId: string | undefined;
@@ -272,13 +272,13 @@ const SessionProvider = ({
     toggleReportIssue,
   } = useRightPanel();
 
-  const handleChatSignal = ({ data }: SignalEvent) => {
+  const handleChatSignal = ({ data, from }: SignalEvent) => {
     if (!env.ALLOW_CHAT) {
       throw new Error('Chat signal received while chat is disabled');
     }
 
     if (data) {
-      onChatMessage(data);
+      onChatMessage(data, from?.connectionId);
       incrementUnreadCount();
     }
   };
