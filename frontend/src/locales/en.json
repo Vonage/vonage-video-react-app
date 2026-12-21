@@ -437,5 +437,7 @@
   "errorPage.title": "Something went wrong",
   "errorPage.description": "The application could not start. Please reload the page or contact support if the problem persists.",
   "notification.dismiss": "Dismiss notification",
+  "banner.themeSwitchToDark": "Switch to dark theme",
+  "banner.themeSwitchToLight": "Switch to light theme",
   "banner.logout": "Log out"
 }

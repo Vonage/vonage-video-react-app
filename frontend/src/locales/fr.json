@@ -437,5 +437,7 @@
   "errorPage.title": "Une erreur s'est produite",
   "errorPage.description": "L'application n'a pas pu démarrer. Veuillez recharger la page ou contacter le support si le problème persiste.",
   "notification.dismiss": "Ignorer la notification",
+  "banner.themeSwitchToDark": "Passer au thème sombre",
+  "banner.themeSwitchToLight": "Passer au thème clair",
   "banner.logout": "Se déconnecter"
 }

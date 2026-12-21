@@ -4,6 +4,7 @@ import { Header } from '@ui';
 import BannerLogo from '../BannerLogo';
 import BannerLanguage from '../BannerLanguage';
 import BannerLogout from '../BannerLogout';
+import ThemeToggle from '../ThemeToggle';
 import { env } from '../../env';
 import isSignedIn from '../../utils/isSignedIn';
 
@@ -33,6 +34,7 @@ const Banner = (): ReactElement => {
             <Divider orientation="vertical" flexItem variant="middle" />
           </>
         )}
+        <ThemeToggle />
         <BannerLanguage
           // necessary to align the down arrow of the selector with the layout padding on mobile
           className="max-sm:-mr-2"

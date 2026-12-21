@@ -1,12 +1,11 @@
 import isDarkMode from '../../helpers/isDarkMode';
-import useStableRef from '@web/hooks/useStableRef';
+import themeMode$, { selectThemeMode } from '../../themeMode/themeMode$';
+import type { ThemeMode } from '../../themeMode/ThemeMode';
 import useMountEffect from '@web/hooks/useMountEffect';
 
 const VERA_DARK_MODE_CLASSES = ['vera-dark-mode', 'dark'];
 
 const useSynchronizeThemeAndMedia = () => {
-  const modeRef = useStableRef<'light' | 'dark'>(isDarkMode() ? 'dark' : 'light');
-
   useMountEffect(() => {
     const isMatchMediaSupported = !!globalThis.matchMedia;
 
@@ -14,8 +13,10 @@ const useSynchronizeThemeAndMedia = () => {
       return;
     }
 
-    const setDocumentMode = (mode: 'light' | 'dark') => {
+    const setDocumentMode = (mode: ThemeMode) => {
       const { documentElement } = globalThis.document;
+
+      documentElement.style.colorScheme = mode;
 
       if (mode === 'dark') {
         documentElement.classList.add(...VERA_DARK_MODE_CLASSES);
@@ -25,28 +26,28 @@ const useSynchronizeThemeAndMedia = () => {
       documentElement.classList.remove(...VERA_DARK_MODE_CLASSES);
     };
 
-    const toggleTheme = () => {
-      const newMode = isDarkMode() ? 'dark' : 'light';
-      const didChange = modeRef.current !== newMode;
-
-      if (!didChange) return;
-
-      modeRef.current = newMode;
-      setDocumentMode(newMode);
+    const synchronizeSystemMode = () => {
+      themeMode$.actions.setSystemMode(isDarkMode() ? 'dark' : 'light');
     };
 
     const subscribeToMediaChanges = () => {
       const abort = new AbortController();
       const media = globalThis.matchMedia('(prefers-color-scheme: dark)');
 
-      media.addEventListener('change', toggleTheme, abort);
+      media.addEventListener('change', synchronizeSystemMode, abort);
 
       return () => abort.abort();
     };
 
-    setDocumentMode(modeRef.current);
+    synchronizeSystemMode();
 
-    return subscribeToMediaChanges();
+    const unsubscribeFromThemeMode = themeMode$.subscribe(selectThemeMode, setDocumentMode);
+    const unsubscribeFromMediaChanges = subscribeToMediaChanges();
+
+    return () => {
+      unsubscribeFromThemeMode();
+      unsubscribeFromMediaChanges();
+    };
   });
 };
 
