@@ -1,0 +1,24 @@
+frontend/src/components/MeetingRoom/CaptionsButton/hooks/useCaptionsRestartFailedNotice.ts
+  s_7e3f239027fe59::t_c935473adde452 1-42
+frontend/src/hooks/useMeetingRoom.ts
+  s_7e3f239027fe59::t_e512b028e4fc7c 171-176
+  s_7e3f239027fe59::t_268fd3a1853017 17
+frontend/src/components/MeetingRoom/CaptionsButton/hooks/useCaptionsRestartFailedNotice.spec.ts
+  s_7e3f239027fe59::t_2cdd3be22c5cb6 1-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aefc54685a2c3657fcf682b7f3f3ca044b0bd8af",
+  "prompts": {},
+  "sessions": {
+    "s_7e3f239027fe59": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_d27a486d-d855-43e9-b79d-814c99ea8a0d",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
