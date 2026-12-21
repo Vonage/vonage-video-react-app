@@ -11,6 +11,8 @@ permissions:
 
 env:
   DOMAIN: ${{secrets.DOMAIN}}
+  OIDC_ISSUER_URL: ${{ secrets.PROD_OIDC_ISSUER_URL }}
+  OIDC_CLIENT_ID: ${{ secrets.PROD_OIDC_CLIENT_ID }}
 
 jobs:
   build-and-test:
@@ -47,6 +49,33 @@ jobs:
             echo "::error::Unfilled placeholders left in vcr-gha.yml; refusing to deploy."
             exit 1
           fi
+
+          if ! [[ "$OIDC_ISSUER_URL" =~ ^https://[A-Za-z0-9.-]+$ ]]; then
+            echo "::error::PROD_OIDC_ISSUER_URL must be set to the Okta org root (https://<host>, no path); refusing to deploy."
+            exit 1
+          fi
+          if ! [[ "$OIDC_CLIENT_ID" =~ ^[A-Za-z0-9]+$ ]]; then
+            echo "::error::PROD_OIDC_CLIENT_ID must be set to the Okta client ID; refusing to deploy."
+            exit 1
+          fi
+
+          sed -i "/name: OIDC_CLIENT_ID/{n;s/value: .*/value: '${OIDC_CLIENT_ID}'/;}" "${{ github.workspace }}/vcr-gha.yml"
+          if ! grep -A1 'name: OIDC_CLIENT_ID' "${{ github.workspace }}/vcr-gha.yml" | grep -qF "value: '${OIDC_CLIENT_ID}'"; then
+            echo "::error::Could not set OIDC_CLIENT_ID to the PROD client; refusing to deploy."
+            exit 1
+          fi
+
+          sed -i "s#https://launchpadtest.vonage.com/#${OIDC_ISSUER_URL}/#g" "${{ github.workspace }}/vcr-gha.yml"
+          if grep -qF 'launchpadtest.vonage.com' "${{ github.workspace }}/vcr-gha.yml"; then
+            echo "::error::DEV Okta endpoints left in vcr-gha.yml; refusing to deploy."
+            exit 1
+          fi
+          for ENDPOINT_PATH in authorize token introspect revoke logout; do
+            if ! grep -qF "value: '${OIDC_ISSUER_URL}/oauth2/v1/${ENDPOINT_PATH}'" "${{ github.workspace }}/vcr-gha.yml"; then
+              echo "::error::Missing PROD Okta ${ENDPOINT_PATH} endpoint; refusing to deploy."
+              exit 1
+            fi
+          done
 
           # The frontend build reads AUTH_ENABLED for the logout button
           export AUTH_ENABLED=true
