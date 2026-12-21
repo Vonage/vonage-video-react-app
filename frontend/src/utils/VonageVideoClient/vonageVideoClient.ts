@@ -584,6 +584,11 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
    * @private
    */
   private subscribeOwnCaptions = async (stream: Stream): Promise<void> => {
+    if (this.hiddenSubscriber) {
+      this.clientSession.unsubscribe(this.hiddenSubscriber);
+      this.hiddenSubscriber = null;
+    }
+
     const { result: subscriber, error } = await tryCatch(() =>
       this.clientSession.subscribe.promise(stream, document.createElement('div'), {
         audioVolume: 0,

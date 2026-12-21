@@ -598,6 +598,23 @@ describe('VonageVideoClient', () => {
       });
     });
 
+    it('unsubscribes the existing hidden subscriber before resubscribing, when it has not been destroyed yet', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockUnsubscribe.mockClear();
+
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restarted' }),
+      });
+      await wait(0);
+
+      expect(mockUnsubscribe).toHaveBeenCalledWith(mockSubscriber);
+    });
+
     it('does not resubscribe for a captions signal with an unrelated event', async () => {
       const mockStream = { streamId: 'own-stream' } as unknown as Stream;
       const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
