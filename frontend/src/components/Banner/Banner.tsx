@@ -4,6 +4,8 @@ import { Header } from '@ui';
 import BannerLogo from '../BannerLogo';
 import BannerLanguage from '../BannerLanguage';
 import BannerLogout from '../BannerLogout';
+import InstallWebAppButton from '../InstallWebAppButton';
+import { installPrompt$ } from '../../stores/installPrompt';
 import { env } from '../../env';
 import isSignedIn from '../../utils/isSignedIn';
 
@@ -15,6 +17,8 @@ import isSignedIn from '../../utils/isSignedIn';
  * @returns {ReactElement} - the banner component.
  */
 const Banner = (): ReactElement => {
+  const canInstall = installPrompt$.use.select((event) => event !== null);
+
   return (
     <Header
       appBarProps={{
@@ -33,6 +37,7 @@ const Banner = (): ReactElement => {
             <Divider orientation="vertical" flexItem variant="middle" />
           </>
         )}
+        {canInstall && <InstallWebAppButton />}
         <BannerLanguage
           // necessary to align the down arrow of the selector with the layout padding on mobile
           className="max-sm:-mr-2"

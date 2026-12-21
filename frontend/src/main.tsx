@@ -9,6 +9,7 @@ import { registerIcon } from '@vonage/vivid';
 import App, { loggerProvider } from './App.jsx';
 import './i18n.js';
 import Logger from './logger';
+import { listenForInstallPrompt } from './stores/installPrompt';
 
 // Register Vivid icons for use throughout the application
 registerIcon();
@@ -22,6 +23,8 @@ const rootElement = document.getElementById('root')!;
 const { onUncaughtError, onRecoverableError, onCaughtError } = Logger;
 
 Logger.setup(() => loggerProvider);
+
+listenForInstallPrompt();
 
 ReactDOM.createRoot(rootElement, {
   onUncaughtError,
