@@ -538,6 +538,29 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
             expect(captionsIdAfter).toBeNull();
           });
 
+          it('/hooks/session with reason other than serverRotation clears a leftover captionsRestartFlag', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/session')
+              .set('Content-Type', 'application/json')
+              .send(createSessionHookPayload({ event: 'sessionDestroyed', reason: 'other' }));
+
+            const captionsRestartFlagAfter = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsRestartFlagAfter).toBeNull();
+          });
+
           it('/hooks/session with reason=serverRotation and no captionsId sets no flag', async () => {
             await sessionService.setCaptionsId({ sessionId: validSessionId, captionsId: null });
 

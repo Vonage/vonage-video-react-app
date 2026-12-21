@@ -333,6 +333,7 @@ videoRouter.post(
 
     if (!isServerRotation) {
       await sessionService.setCaptionsId({ sessionId, captionsId: null });
+      await sessionService.setCaptionsRestartFlag({ sessionId, captionsId: null });
       await sessionService.setArchiveIds({ sessionId, archiveIds: [] });
     }
 
