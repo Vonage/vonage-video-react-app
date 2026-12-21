@@ -1,0 +1,20 @@
+.github/workflows/deploy-to-vcr.yml
+  s_76ef4a88058118::t_168aa3f98db0c9 14-15
+  s_76ef4a88058118::t_8e966ee22d728c 53-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "dae28d05f924da1ae621ce313b16847d25ce8c9f",
+  "prompts": {},
+  "sessions": {
+    "s_76ef4a88058118": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_cf74b293-2db7-49a4-8dc0-c589937cfa50",
+        "model": "auto"
+      },
+      "human_author": "Ivan <210490533+VZaphod@users.noreply.github.com>"
+    }
+  }
+}
