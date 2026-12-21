@@ -3,6 +3,7 @@ import idempotentCallbackWithRetry from '@common/execution/idempotentCallbackWit
 import type { SessionStorage } from '../../../storage/sessionStorage';
 import type { VideoClient } from '../video';
 import sendCaptionsRestartFailedSignal from './sendCaptionsRestartFailedSignal';
+import sendCaptionsRestartedSignal from './sendCaptionsRestartedSignal';
 
 type RestartCaptionsAfterServerRotationArgs = {
   sessionId: string;
@@ -29,7 +30,10 @@ async function restartCaptionsAfterServerRotation({
     })
   );
 
-  if (!error) return;
+  if (!error) {
+    await sendCaptionsRestartedSignal({ sessionId, videoClient });
+    return;
+  }
 
   console.error('[Error] Failed to restart captions after server rotation', {
     sessionId,
