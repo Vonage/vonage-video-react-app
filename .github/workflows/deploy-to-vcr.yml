@@ -41,17 +41,19 @@ jobs:
 
       - name: Building artefact
         run: |
-          sed -i "s/<DOMAIN>/${DOMAIN}/g" "${{ github.workspace }}/vcr-gha.yml"
+          MANIFEST="${{ github.workspace }}/vcr-gha.yml"
+
+          sed -i "s/<DOMAIN>/${DOMAIN}/g" "$MANIFEST"
 
           APP_HOST="$(bash .github/scripts/readAppHost.sh)"
-          sed -i "s/<APP_HOST>/${APP_HOST}/g" "${{ github.workspace }}/vcr-gha.yml"
-          if grep -v '^[[:space:]]*#' "${{ github.workspace }}/vcr-gha.yml" | grep -qE '<[A-Z_]+>'; then
+          sed -i "s/<APP_HOST>/${APP_HOST}/g" "$MANIFEST"
+          if grep -v '^[[:space:]]*#' "$MANIFEST" | grep -qE '<[A-Z_]+>'; then
             echo "::error::Unfilled placeholders left in vcr-gha.yml; refusing to deploy."
             exit 1
           fi
 
-          sed -i "/name: OIDC_CLIENT_ID/{n;s/value: .*/value: '${OIDC_CLIENT_ID}'/;}" "${{ github.workspace }}/vcr-gha.yml"
-          sed -i "s#https://launchpadtest.vonage.com/#${OIDC_ISSUER_URL}/#g" "${{ github.workspace }}/vcr-gha.yml"
+          sed -i "/name: OIDC_CLIENT_ID/{n;s/value: .*/value: '${OIDC_CLIENT_ID}'/;}" "$MANIFEST"
+          sed -i "s#https://launchpadtest.vonage.com/#${OIDC_ISSUER_URL}/#g" "$MANIFEST"
 
           # The frontend build reads AUTH_ENABLED for the logout button
           export AUTH_ENABLED=true
