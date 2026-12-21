@@ -14,8 +14,7 @@ import useSessionKeyParam from './useSessionKeyParam';
 import { screenShare$ } from '@Context';
 import frontendLogger from '../logger';
 import attempt from '@common/execution/attempt';
-import tryCatch from '@common/execution/tryCatch';
-import type { SignalEvent } from '@app-types/session';
+import useCaptionsRestartFailedNotice from '@components/MeetingRoom/CaptionsButton/hooks/useCaptionsRestartFailedNotice';
 
 const useMeetingRoom = () => {
   const videoClient = runtime$.useVideoClient();
@@ -169,26 +168,12 @@ const useMeetingRoom = () => {
     }
   }, [accessStatus]);
 
-  useEffect(() => {
-    if (!vonageVideoClient) return undefined;
-
-    const handleCaptionsSignal = ({ data, from }: SignalEvent) => {
-      if (from) return;
-
-      const { result: payload } = tryCatch(() => JSON.parse(data ?? '') as { event?: string });
-
-      if (payload?.event !== 'restartFailed' || !isUserCaptionsEnabled) return;
-
-      setIsUserCaptionsEnabled(false);
-      setCaptionsErrorResponse(t('captions.restartFailed'));
-    };
-
-    vonageVideoClient.on('signal:captions', handleCaptionsSignal);
-
-    return () => {
-      vonageVideoClient.off('signal:captions', handleCaptionsSignal);
-    };
-  }, [vonageVideoClient, t, isUserCaptionsEnabled]);
+  useCaptionsRestartFailedNotice({
+    vonageVideoClient,
+    isUserCaptionsEnabled,
+    setIsUserCaptionsEnabled,
+    setCaptionsErrorResponse,
+  });
 
   useRedirectOnPublisherError({
     publishingError,
