@@ -1,0 +1,20 @@
+README.md
+  h_c939f8fae0de97 84
+backend/routes/video/VONAGE_HOOKS_CONCLUSIONS.md
+  h_c939f8fae0de97 57
+docs/FEATURES.md
+  h_c939f8fae0de97 14
+docs/SESSION_MIGRATION.md
+  h_c939f8fae0de97 3,7,11,17,19,21,27,30,33-34,38-39,41,43-88,92-97,111,113-117,121-123,125-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ce9a463bcfb5a7a193d238df346538a4856e16ac",
+  "prompts": {},
+  "humans": {
+    "h_c939f8fae0de97": {
+      "author": "Hossein Movahed <hr.movahed6@gmail.com>"
+    }
+  }
+}
