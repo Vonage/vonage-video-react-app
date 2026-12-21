@@ -102,6 +102,8 @@ Include the origin the app is served from when it differs from the backend's, an
 | `CAPTIONS_TRANSLATION_LEVEL` | `FINALS_ONLY` \| `CONFIDENT_PARTIALS` \| `WINDOWED_PARTIALS` \| `ALL_PARTIALS` | How often captions are translated. Higher levels translate more partial captions and cost more. |
 | `CAPTIONS_TARGET_LANGUAGE_CODE` | BCP-47 code, e.g. `es-ES` | Session-level translation language for every participant. A language picked in the Captions settings tab overrides it, and choosing "Original" there reverts to this language instead of the spoken one. |
 
+Enabling captions (with or without translation) requires its own short-lived, moderator-role token, separate from the one each participant uses to join. Its expiry is generated automatically to cover the full captions session — [`captionOptions.maxDuration`](https://developer.vonage.com/en/video/guides/live-caption), which defaults to `CAPTIONS_MAX_DURATION_SECONDS` in [`backend/routes/video/constants/captionsMaxDurationSeconds.ts`](../backend/routes/video/constants/captionsMaxDurationSeconds.ts) (14,400 seconds / 4 hours) — plus a margin, so there is no variable to set for it: raising `maxDuration` raises the token's lifetime with it.
+
 #### Vonage Cloud Runtime (VCR)
 
 | Variable | Required | Description |

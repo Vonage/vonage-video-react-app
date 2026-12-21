@@ -492,6 +492,8 @@ describe('createVideoHandler', () => {
         statusCallbackUrl: 'https://example.com/callback',
       };
 
+      const nowSeconds = Math.floor(Date.now() / 1000);
+
       await request(app)
         .post('/video/enableCaptions')
         .send({
@@ -505,6 +507,15 @@ describe('createVideoHandler', () => {
         expect.any(String),
         captionOptions
       );
+
+      const [, tokenOptions] = h.generateClientTokenSpy.mock.calls.at(-1) as unknown as [
+        string,
+        { expireTime: number },
+      ];
+      expect(tokenOptions.expireTime).toBeGreaterThanOrEqual(
+        nowSeconds + captionOptions.maxDuration
+      );
+      expect(tokenOptions.expireTime).toBeLessThan(nowSeconds + captionOptions.maxDuration + 120);
     });
 
     it('should return an error response when enabling captions fails', async () => {
