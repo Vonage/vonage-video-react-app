@@ -1,0 +1,23 @@
+backend/videoService/opentokVideoService.ts
+  s_a2d5f0a3d9e019::t_62bf82c51c4080 6
+backend/videoService/vonageVideoService.ts
+  s_a2d5f0a3d9e019::t_62bf82c51c4080 13
+backend/routes/video/constants/enableCaptions.ts
+  s_a2d5f0a3d9e019::t_62bf82c51c4080 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "775675798fbc9b63e960891df87ac8e3ab4b460f",
+  "prompts": {},
+  "sessions": {
+    "s_a2d5f0a3d9e019": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c8a4123a-9680-4eab-910b-30eb511d40a6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Hossein Movahed <hr.movahed6@gmail.com>"
+    }
+  }
+}

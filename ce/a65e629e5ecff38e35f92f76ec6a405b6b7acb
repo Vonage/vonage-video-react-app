@@ -1,0 +1,38 @@
+libs/api/src/handlers/helpers/computeCaptionsTokenExpireTime.test.ts
+  s_2d3cefaa5abbea::t_bb0abf09699a99 1-22
+libs/api/src/handlers/createEphemeralToken.ts
+  s_2d3cefaa5abbea::t_54471145c0ddd8 17
+  s_2d3cefaa5abbea::t_9ab09df60bdcbd 18-19
+  s_2d3cefaa5abbea::t_085ea64855b625 16
+libs/api/src/handlers/enableCaptions.ts
+  s_2d3cefaa5abbea::t_7acd71a2b9e097 6,16-19
+libs/api/src/handlers/helpers/computeCaptionsTokenExpireTime.ts
+  s_2d3cefaa5abbea::t_d5e3780f9f29d5 7-8
+  s_2d3cefaa5abbea::t_8a5495fd8d039c 1-6,9-16
+libs/api/src/handlers/ensureCaptionsEnabled.ts
+  s_2d3cefaa5abbea::t_fd1a1e5d33dc69 10
+  s_2d3cefaa5abbea::t_ac4540920ba075 27-30
+libs/api/src/routing/videoRouter/createVideoRouter.test.ts
+  s_2d3cefaa5abbea::t_b3de6b68aca39b 495-496,510
+  s_2d3cefaa5abbea::t_7183a8f4da034a 511
+  s_2d3cefaa5abbea::t_9185d11d45d6c3 512-518
+docs/CONFIGURATION.md
+  s_2d3cefaa5abbea::t_3e1648f69c6928 105
+  s_2d3cefaa5abbea::t_554d1326657a72 106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cea65e629e5ecff38e35f92f76ec6a405b6b7acb",
+  "prompts": {},
+  "sessions": {
+    "s_2d3cefaa5abbea": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_9473d44e-e65a-479a-90b1-e5b8bec4210f",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

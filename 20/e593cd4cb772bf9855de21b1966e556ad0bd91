@@ -1,0 +1,14 @@
+scripts/generateEnv.ts
+  h_c939f8fae0de97 204,224-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "20e593cd4cb772bf9855de21b1966e556ad0bd91",
+  "prompts": {},
+  "humans": {
+    "h_c939f8fae0de97": {
+      "author": "Hossein Movahed <hr.movahed6@gmail.com>"
+    }
+  }
+}

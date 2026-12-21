@@ -1,0 +1,27 @@
+frontend/src/Context/screenShare/screenShare$.tsx
+  h_737cf808c1c597 35,43,56-57,61,289-297
+  s_f66479d892b10f::t_f89ccb12c5b6bc 33,41-42
+  s_f66479d892b10f::t_5df350b831d038 40
+  h_737cf808c1c597 24,77,86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "96cd2d70f3513362b5475b3fdd0ec9d1ed745dad",
+  "prompts": {},
+  "humans": {
+    "h_737cf808c1c597": {
+      "author": "OscarFava <Oscar.Fava@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_f66479d892b10f": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_7440eaf1-6a48-4df4-9912-1cf812ef8a83",
+        "model": "auto"
+      },
+      "human_author": "OscarFava <Oscar.Fava@vonage.com>"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+integration-tests/tests/deviceAccess.spec.ts
+  h_9cf21c851a7c99 85,93
+integration-tests/tests/waitingRoom.spec.ts
+  h_9cf21c851a7c99 267,297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f053f88e22cd8a33ef71cf4f175aefa67f917085",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}

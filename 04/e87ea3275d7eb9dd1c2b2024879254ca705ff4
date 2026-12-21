@@ -1,0 +1,23 @@
+backend/routes/video/constants/enableCaptions.ts
+  s_7454a6bce1476e::t_0e6c887d326087 3
+backend/videoService/opentokVideoService.ts
+  s_7454a6bce1476e::t_540db55831cdc9 6
+backend/videoService/vonageVideoService.ts
+  s_7454a6bce1476e::t_e9e0cad7a9ebc4 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "04e87ea3275d7eb9dd1c2b2024879254ca705ff4",
+  "prompts": {},
+  "sessions": {
+    "s_7454a6bce1476e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58cd3fb6-d7bc-4036-b043-f94654f4a69e",
+        "model": "unknown"
+      },
+      "human_author": "Hossein Movahed <hr.movahed6@gmail.com>"
+    }
+  }
+}

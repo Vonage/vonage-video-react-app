@@ -1,0 +1,45 @@
+backend/storage/inMemorySessionStorage/inMemorySessionStorage.test.ts
+  s_02042acd627533::t_a1440c282a2901 1
+  s_02042acd627533::t_1ec2c39272543b 109-155
+backend/routes/video/schemas/CaptionsHookPayload.schema.ts
+  s_02042acd627533::t_1ce81d684aaa5d 11
+backend/storage/vcrSessionStorage.ts
+  s_02042acd627533::t_9eff30cdb7cf82 157-178
+  s_02042acd627533::t_92a362df2fffad 14
+backend/storage/inMemorySessionStorage/inMemorySessionStorage.ts
+  s_02042acd627533::t_f2378e3efd1d9f 130-132
+  s_02042acd627533::t_863d4ce55f51eb 4-5,12
+  s_02042acd627533::t_20e60036c022c4 45
+  s_02042acd627533::t_f9f62432ca7695 137,139-140,144
+  s_02042acd627533::t_9b1502f2c82905 120-129,133-136,138,141-143,145-146
+backend/tests/session.test.ts
+  s_02042acd627533::t_066d73a80635cb 476-483,488-670
+  s_02042acd627533::t_dae190c2995a12 41
+  s_02042acd627533::t_106c533e79ea8b 484-487
+backend/routes/video/video.ts
+  s_02042acd627533::t_e06d4e11b03318 290-291,298,301-304
+  s_02042acd627533::t_c4683a476d5f40 179,199-219
+  s_02042acd627533::t_f89c3d3210a582 13
+backend/storage/sessionStorage.ts
+  s_02042acd627533::t_c2d7e2caeb7e21 16-18
+backend/routes/video/helpers/index.ts
+  s_02042acd627533::t_d78107b69a45d8 2
+backend/routes/video/helpers/restartCaptionsAfterServerRotation.ts
+  s_02042acd627533::t_04ed6ec18e762f 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dc37bf88422bd218cb030af6ccb630a026d56eda",
+  "prompts": {},
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": null
+    }
+  }
+}

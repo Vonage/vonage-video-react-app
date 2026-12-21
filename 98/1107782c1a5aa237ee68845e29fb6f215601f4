@@ -1,0 +1,32 @@
+frontend/src/components/MeetingRoom/ChatButton/ChatButton.tsx
+  h_9cf21c851a7c99 7-8
+frontend/src/components/MeetingRoom/ChatButton/testIds.ts
+  h_9cf21c851a7c99 1-4
+frontend/src/components/MeetingRoom/ChatInput/ChatInput.tsx
+  h_9cf21c851a7c99 8-10,88
+frontend/src/components/MeetingRoom/ChatInput/testIds.ts
+  h_9cf21c851a7c99 1-3
+frontend/src/components/MeetingRoom/ChatMessage/ChatMessage.tsx
+  h_9cf21c851a7c99 9-11,43,64,73,85
+frontend/src/components/MeetingRoom/ChatMessage/testIds.ts
+  h_9cf21c851a7c99 1-6
+frontend/src/components/MeetingRoom/FormattedMessageBody/FormattedMessageBody.spec.tsx
+  h_9cf21c851a7c99 36-37
+frontend/src/components/MeetingRoom/FormattedMessageBody/FormattedMessageBody.tsx
+  h_9cf21c851a7c99 33-38,47
+integration-tests/fixtures/testWithLogging.ts
+  h_9cf21c851a7c99 44
+integration-tests/tests/chat.spec.ts
+  h_9cf21c851a7c99 1-9,11,14-16,123-373
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "981107782c1a5aa237ee68845e29fb6f215601f4",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}

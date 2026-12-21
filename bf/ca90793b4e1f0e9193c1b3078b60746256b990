@@ -1,0 +1,26 @@
+frontend/src/components/MeetingRoom/RightPanel/RightPanel.tsx
+  h_9cf21c851a7c99 11-13,37
+frontend/src/components/MeetingRoom/RightPanel/testIds.ts
+  h_9cf21c851a7c99 1-3
+frontend/src/components/MeetingRoom/ToolbarOverflowButton/ToolbarOverflowButton.tsx
+  h_9cf21c851a7c99 8,10
+frontend/src/components/MeetingRoom/ToolbarOverflowButton/testIds.ts
+  h_9cf21c851a7c99 1-4
+frontend/src/components/MeetingRoom/ToolbarOverflowMenu/ToolbarOverflowMenu.tsx
+  h_9cf21c851a7c99 22,24
+frontend/src/components/MeetingRoom/ToolbarOverflowMenu/testIds.ts
+  h_9cf21c851a7c99 1-3
+integration-tests/tests/chat.spec.ts
+  h_9cf21c851a7c99 9-14,131-132,165,271-275,314-319,343-344,360
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bfca90793b4e1f0e9193c1b3078b60746256b990",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}

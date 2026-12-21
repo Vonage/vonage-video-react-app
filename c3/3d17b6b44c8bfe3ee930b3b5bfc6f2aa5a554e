@@ -1,0 +1,19 @@
+backend/routes/video/constants/captionsMaxDurationSeconds.ts
+  s_2d3cefaa5abbea::t_61c0448da98482 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c33d17b6b44c8bfe3ee930b3b5bfc6f2aa5a554e",
+  "prompts": {},
+  "sessions": {
+    "s_2d3cefaa5abbea": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_9473d44e-e65a-479a-90b1-e5b8bec4210f",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

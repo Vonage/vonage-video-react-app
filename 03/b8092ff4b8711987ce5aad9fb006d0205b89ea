@@ -1,0 +1,18 @@
+frontend/src/components/MeetingRoom/ExitButton/ExitButton.tsx
+  h_9cf21c851a7c99 7-9,39
+frontend/src/components/MeetingRoom/ExitButton/testIds.ts
+  h_9cf21c851a7c99 1-3
+integration-tests/tests/visualComparisons.spec.ts
+  h_9cf21c851a7c99 21-42,48,541-725
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "03b8092ff4b8711987ce5aad9fb006d0205b89ea",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}

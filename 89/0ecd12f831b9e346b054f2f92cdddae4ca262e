@@ -1,0 +1,16 @@
+libs/common/manifest.json
+  h_2499cc15b3806e 2
+libs/common/package.json
+  h_2499cc15b3806e 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "890ecd12f831b9e346b054f2f92cdddae4ca262e",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

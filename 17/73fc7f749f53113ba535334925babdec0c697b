@@ -1,0 +1,25 @@
+libs/api/src/handlers/helpers/computeCaptionsTokenExpireTime.ts
+  s_2d3cefaa5abbea::t_d94381e52218c7 2,11
+libs/common/src/constants/index.ts
+  s_2d3cefaa5abbea::t_261f28d963199f 4
+libs/common/src/constants/captionsMaxDurationSeconds.ts
+  s_2d3cefaa5abbea::t_f28e69832af3a7 1
+backend/routes/video/constants/captionsMaxDurationSeconds.ts
+  s_2d3cefaa5abbea::t_9c973e784abae8 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1773fc7f749f53113ba535334925babdec0c697b",
+  "prompts": {},
+  "sessions": {
+    "s_2d3cefaa5abbea": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_9473d44e-e65a-479a-90b1-e5b8bec4210f",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

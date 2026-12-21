@@ -1,0 +1,19 @@
+backend/Dockerfile
+  s_65bb80b637e466::t_b6cba13177caa4 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "510b7e306074b61005e8ee2a949984fd1bc41736",
+  "prompts": {},
+  "sessions": {
+    "s_65bb80b637e466": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_41d98cc9-6fdd-416c-af34-e87d78ff2d74",
+        "model": "auto"
+      },
+      "human_author": "Manuel Vera <manuel.veranieto@vonage.com>"
+    }
+  }
+}

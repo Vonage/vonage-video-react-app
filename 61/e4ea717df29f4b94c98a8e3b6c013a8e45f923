@@ -1,0 +1,14 @@
+integration-tests/tests/visualComparisons.spec.ts
+  h_9cf21c851a7c99 591
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "61e4ea717df29f4b94c98a8e3b6c013a8e45f923",
+  "prompts": {},
+  "humans": {
+    "h_9cf21c851a7c99": {
+      "author": "rserebrennykov <roman.serebrennykov@vonage.com>"
+    }
+  }
+}

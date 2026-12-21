@@ -1,0 +1,21 @@
+frontend/src/utils/VonageVideoClient/vonageVideoClient.ts
+  s_02042acd627533::t_88a03850cc4c8b 607
+backend/routes/video/helpers/sendCaptionsRestartedSignal.ts
+  s_02042acd627533::t_ee69f101116dd8 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "985a87872810377592e4867b4436b39debd43b71",
+  "prompts": {},
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}

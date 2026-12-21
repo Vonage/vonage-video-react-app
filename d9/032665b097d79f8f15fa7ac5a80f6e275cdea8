@@ -1,0 +1,26 @@
+backend/routes/video/helpers/restartCaptionsAfterServerRotation.test.ts
+  s_02042acd627533::t_d61ed80e8f628f 1-69
+backend/storage/vcrSessionStorage.test.ts
+  s_02042acd627533::t_52525f2054244a 48-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d9032665b097d79f8f15fa7ac5a80f6e275cdea8",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_02042acd627533": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_78edd04d-1f60-4620-82e5-3005531ee9dd",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
