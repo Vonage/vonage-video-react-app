@@ -500,6 +500,157 @@ describe('VonageVideoClient', () => {
     });
   });
 
+  describe('own captions subscriber destroyed', () => {
+    const mockPublisher: Publisher = {
+      id: 'publisher-id',
+    } as unknown as Publisher;
+
+    it('clears the own captions subscriber when destroyed, without resubscribing', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockSubscribePromise.mockClear();
+
+      const ownCaptionsSubscriberChanges: (Subscriber | null)[] = [];
+      vonageVideoClient?.on('ownCaptionsSubscriberChanged', (subscriber) => {
+        ownCaptionsSubscriberChanges.push(subscriber);
+      });
+
+      mockSubscriber.emit('destroyed');
+      await wait(0);
+
+      expect(mockSubscribePromise).not.toHaveBeenCalled();
+      expect(ownCaptionsSubscriberChanges).toEqual([null]);
+    });
+
+    it('ignores a destroyed event from a subscriber that has already been replaced', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+      const newHiddenSubscriber = Object.assign(new EventEmitter(), {
+        id: 'new-hidden-subscriber',
+      }) as unknown as TestSubscriber;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockSubscribePromise.mockResolvedValueOnce(newHiddenSubscriber);
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restarted' }),
+      });
+      await wait(0);
+
+      const ownCaptionsSubscriberChanges: (Subscriber | null)[] = [];
+      vonageVideoClient?.on('ownCaptionsSubscriberChanged', (subscriber) => {
+        ownCaptionsSubscriberChanges.push(subscriber);
+      });
+
+      mockSubscriber.emit('destroyed');
+      await wait(0);
+
+      expect(ownCaptionsSubscriberChanges).toEqual([]);
+    });
+
+    it('does not clear anything when the hidden subscriber is destroyed after unpublishing', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      vonageVideoClient?.unpublish(streamPublisher);
+      mockSubscribePromise.mockClear();
+
+      const ownCaptionsSubscriberChanges: (Subscriber | null)[] = [];
+      vonageVideoClient?.on('ownCaptionsSubscriberChanged', (subscriber) => {
+        ownCaptionsSubscriberChanges.push(subscriber);
+      });
+
+      mockSubscriber.emit('destroyed');
+      await wait(0);
+
+      expect(mockSubscribePromise).not.toHaveBeenCalled();
+      expect(ownCaptionsSubscriberChanges).toEqual([]);
+    });
+  });
+
+  describe('own captions restarted signal', () => {
+    const mockPublisher: Publisher = {
+      id: 'publisher-id',
+    } as unknown as Publisher;
+
+    it('resubscribes to the local stream when the backend signals captions were restarted', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockSubscribePromise.mockClear();
+
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restarted' }),
+      });
+      await wait(0);
+
+      expect(mockSubscribePromise).toHaveBeenCalledWith(mockStream, expect.anything(), {
+        audioVolume: 0,
+      });
+    });
+
+    it('unsubscribes the existing hidden subscriber before resubscribing, when it has not been destroyed yet', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockUnsubscribe.mockClear();
+
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restarted' }),
+      });
+      await wait(0);
+
+      expect(mockUnsubscribe).toHaveBeenCalledWith(mockSubscriber);
+    });
+
+    it('does not resubscribe for a captions signal with an unrelated event', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockSubscribePromise.mockClear();
+
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restartFailed' }),
+      });
+      await wait(0);
+
+      expect(mockSubscribePromise).not.toHaveBeenCalled();
+    });
+
+    it('ignores a restarted signal sent by a participant instead of the backend', async () => {
+      const mockStream = { streamId: 'own-stream' } as unknown as Stream;
+      const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+
+      await vonageVideoClient?.connect();
+      await vonageVideoClient?.publish(streamPublisher);
+      mockSubscribePromise.mockClear();
+
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restarted' }),
+        from: { connectionId: 'some-other-participant' },
+      });
+      await wait(0);
+
+      expect(mockSubscribePromise).not.toHaveBeenCalled();
+    });
+  });
+
   it('unpublish should unpublish a stream from the session', async () => {
     const mockPublisher: Publisher = {
       id: 'publisher-id',

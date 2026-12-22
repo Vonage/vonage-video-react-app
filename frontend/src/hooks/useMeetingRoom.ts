@@ -14,6 +14,7 @@ import useSessionKeyParam from './useSessionKeyParam';
 import { screenShare$ } from '@Context';
 import frontendLogger from '../logger';
 import attempt from '@common/execution/attempt';
+import useCaptionsRestartFailedNotice from '@components/MeetingRoom/CaptionsButton/hooks/useCaptionsRestartFailedNotice';
 
 const useMeetingRoom = () => {
   const videoClient = runtime$.useVideoClient();
@@ -63,6 +64,7 @@ const useMeetingRoom = () => {
     recordingAlreadyNotified,
     archiveIdStartedBySelf,
     transcriptionArchiveId,
+    vonageVideoClient,
   } = useSessionContext();
 
   const { toggleShareScreen } = screenShare$.use.actions();
@@ -165,6 +167,13 @@ const useMeetingRoom = () => {
       window.location.reload();
     }
   }, [accessStatus]);
+
+  useCaptionsRestartFailedNotice({
+    vonageVideoClient,
+    isUserCaptionsEnabled,
+    setIsUserCaptionsEnabled,
+    setCaptionsErrorResponse,
+  });
 
   useRedirectOnPublisherError({
     publishingError,

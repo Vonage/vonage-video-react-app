@@ -8,6 +8,7 @@ const CaptionsHookPayloadSchema = z
     projectId: z.string(),
     sessionId: SessionIdSchema,
 
+    event: z.string().optional(),
     status: CaptionsStatusSchema,
 
     createdAt: z.number(),

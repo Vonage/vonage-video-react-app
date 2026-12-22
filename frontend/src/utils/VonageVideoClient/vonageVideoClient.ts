@@ -22,6 +22,7 @@ import {
 import createMovingAvgAudioLevelTracker from '../movingAverageAudioLevelTracker';
 import idempotentCallbackWithRetry from '@common/execution/idempotentCallbackWithRetry';
 import isErrorLike from '@common/assertions/isErrorLike';
+import tryCatch from '@common/execution/tryCatch';
 import frontendLogger from '../../logger';
 import { decodeSessionKey } from '@common/helpers';
 
@@ -64,6 +65,7 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
   private readonly credential: Credential;
   public readonly sessionId: string;
   private hiddenSubscriber: Subscriber | null = null;
+  private localPublisher: Publisher | null = null;
   private readonly streams = new Map<string, Stream>();
   private readonly subscribersByStreamId = new Map<string, Set<Subscriber>>();
   private disconnected = false;
@@ -424,6 +426,9 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
    */
   private handleSignal = (event: SignalEvent) => {
     const { type } = event;
+    if (type === 'signal:captions') {
+      this.handleCaptionsSignal(event);
+    }
     if (type === 'signal:chat' || type === 'signal:emoji' || type === 'signal:captions') {
       this.emit(type, event);
     }
@@ -514,6 +519,7 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
     }
 
     this.disconnected = true;
+    this.localPublisher = null;
 
     try {
       if (this.hiddenSubscriber) {
@@ -565,24 +571,78 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
       throw new Error(`${errorName}: ${errorMessage}`, { cause: error });
     }
 
-    // the following is needed for the local subscriber to be able to receive captions
-    // More information: https://developer.vonage.com/en/video/guides/live-caption#receiving-your-own-live-captions
-    if (publisher.stream) {
-      try {
-        this.hiddenSubscriber = await this.clientSession.subscribe.promise(
-          publisher.stream,
-          document.createElement('div'),
-          { audioVolume: 0 }
-        );
+    this.localPublisher = publisher;
 
-        this.emit('ownCaptionsSubscriberChanged', this.hiddenSubscriber);
-      } catch (error) {
-        frontendLogger.reportError(error, {
-          eventSource: 'vonageVideoClient.publish.hiddenSubscriber',
-          partnerId: this.applicationId,
-        });
-      }
+    if (publisher.stream) {
+      await this.subscribeOwnCaptions(publisher.stream);
     }
+  };
+
+  /**
+   * More information: https://developer.vonage.com/en/video/guides/live-caption#receiving-your-own-live-captions
+   * @param {Stream} stream - The local publisher's stream.
+   * @private
+   */
+  private subscribeOwnCaptions = async (stream: Stream): Promise<void> => {
+    if (this.hiddenSubscriber) {
+      this.clientSession.unsubscribe(this.hiddenSubscriber);
+      this.hiddenSubscriber = null;
+    }
+
+    const { result: subscriber, error } = await tryCatch(() =>
+      this.clientSession.subscribe.promise(stream, document.createElement('div'), {
+        audioVolume: 0,
+      })
+    );
+
+    if (error || !subscriber) {
+      frontendLogger.reportError(error, {
+        eventSource: 'vonageVideoClient.publish.hiddenSubscriber',
+        partnerId: this.applicationId,
+      });
+      return;
+    }
+
+    subscriber.on('destroyed', () => this.handleOwnCaptionsSubscriberDestroyed(subscriber));
+    this.hiddenSubscriber = subscriber;
+    this.emit('ownCaptionsSubscriberChanged', this.hiddenSubscriber);
+  };
+
+  /**
+   * A server rotation destroys this subscriber with no other event signaling it.
+   * @private
+   */
+  private handleOwnCaptionsSubscriberDestroyed = (destroyedSubscriber: Subscriber): void => {
+    if (this.hiddenSubscriber !== destroyedSubscriber) {
+      return;
+    }
+
+    this.hiddenSubscriber = null;
+    this.emit('ownCaptionsSubscriberChanged', null);
+  };
+
+  /**
+   * @param {SignalEvent} event - The captions signal event received from the session.
+   * @private
+   */
+  private handleCaptionsSignal = ({ data, from }: SignalEvent): void => {
+    if (from) {
+      return;
+    }
+
+    const { result: payload } = tryCatch(() => JSON.parse(data ?? '') as { event?: string });
+
+    if (payload?.event !== 'restarted') {
+      return;
+    }
+
+    const stream = this.localPublisher?.stream;
+
+    if (this.disconnected || !stream) {
+      return;
+    }
+
+    void this.subscribeOwnCaptions(stream);
   };
 
   /**
@@ -604,6 +664,8 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
    * @param {Publisher} publisher - The publisher object to be unpublished.
    */
   unpublish = (publisher: Publisher) => {
+    this.localPublisher = null;
+
     // Clean up the hidden subscriber used for captions
     if (this.hiddenSubscriber) {
       this.clientSession.unsubscribe(this.hiddenSubscriber);

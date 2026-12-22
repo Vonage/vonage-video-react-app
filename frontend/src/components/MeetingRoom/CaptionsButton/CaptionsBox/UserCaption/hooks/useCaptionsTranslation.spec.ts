@@ -31,6 +31,21 @@ describe('useCaptionsTranslation', () => {
 
     expect(subscriber.setCaptionsTranslationLanguage).not.toHaveBeenCalled();
   });
+
+  it('does not crash the app when the subscriber throws reading its current language', () => {
+    const subscriber = {
+      stream: { streamId: 'stream-1' },
+      getCaptionsTranslationLanguage: () => {
+        throw new TypeError(
+          "Cannot read properties of null (reading 'captionsTranslationLanguage')"
+        );
+      },
+      setCaptionsTranslationLanguage: vi.fn(),
+    } as unknown as Subscriber;
+
+    expect(() => renderHook(() => useCaptionsTranslation(subscriber))).not.toThrow();
+    expect(subscriber.setCaptionsTranslationLanguage).not.toHaveBeenCalled();
+  });
 });
 
 function makeSubscriber(): Subscriber {

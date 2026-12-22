@@ -38,7 +38,7 @@ await mockVonageVideoSdk({
 
 const startServer = (await import('../server')).default;
 const sessionService = getSessionStorageService();
-type MockedVideoInstance = { startArchive: Mock };
+type MockedVideoInstance = { startArchive: Mock; enableCaptions: Mock; disableCaptions: Mock };
 
 const { Video: VideoMock } = (await import('@vonage/video')) as unknown as {
   Video: Mock<unknown[], MockedVideoInstance>;
@@ -473,6 +473,336 @@ describe.each([['InMemorySessionStorage', new InMemorySessionStorage()]])(
             expect(singletonVideoInstance.startArchive).not.toHaveBeenCalled();
           });
         });
+
+        describe('server rotation captions recovery', () => {
+          beforeEach(async () => {
+            await sessionService.setSession({
+              roomName,
+              sessionKey: validSessionKey,
+              sessionId: validSessionId,
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: null,
+            });
+            singletonVideoInstance.enableCaptions.mockClear();
+          });
+
+          it('/hooks/session with reason=serverRotation sets captionsRestartFlag, preserves captionsId and does not disable captions', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            singletonVideoInstance.disableCaptions.mockClear();
+
+            const response = await request(server)
+              .post('/v2/hooks/session')
+              .set('Content-Type', 'application/json')
+              .send(
+                createSessionHookPayload({ event: 'sessionDestroyed', reason: 'serverRotation' })
+              );
+
+            const captionsRestartFlag = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+            const captionsIdAfterRotation = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsRestartFlag).toEqual('captions-id-active');
+            expect(captionsIdAfterRotation).toEqual('captions-id-active');
+            expect(singletonVideoInstance.disableCaptions).not.toHaveBeenCalled();
+          });
+
+          it('/hooks/session with reason other than serverRotation disables captions and clears captionsId', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            singletonVideoInstance.disableCaptions.mockClear();
+
+            const response = await request(server)
+              .post('/v2/hooks/session')
+              .set('Content-Type', 'application/json')
+              .send(createSessionHookPayload({ event: 'sessionDestroyed', reason: 'other' }));
+
+            const captionsIdAfter = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(singletonVideoInstance.disableCaptions).toHaveBeenCalledWith(
+              'captions-id-active'
+            );
+            expect(captionsIdAfter).toBeNull();
+          });
+
+          it('/hooks/session with reason other than serverRotation clears a leftover captionsRestartFlag', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/session')
+              .set('Content-Type', 'application/json')
+              .send(createSessionHookPayload({ event: 'sessionDestroyed', reason: 'other' }));
+
+            const captionsRestartFlagAfter = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsRestartFlagAfter).toBeNull();
+          });
+
+          it('/hooks/session with reason=serverRotation and no captionsId sets no flag', async () => {
+            await sessionService.setCaptionsId({ sessionId: validSessionId, captionsId: null });
+
+            const response = await request(server)
+              .post('/v2/hooks/session')
+              .set('Content-Type', 'application/json')
+              .send(
+                createSessionHookPayload({ event: 'sessionDestroyed', reason: 'serverRotation' })
+              );
+
+            const captionsRestartFlag = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsRestartFlag).toBeNull();
+          });
+
+          it('matching sessionStatus stopped webhook restarts captions and clears the flag', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                realSessionLevelStoppedPayload({
+                  sessionId: validSessionId,
+                  captionsId: 'captions-id-active',
+                })
+              );
+
+            const captionsRestartFlag = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+            const captionsId = await sessionService.getCaptionsId({ sessionId: validSessionId });
+
+            expect(response.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).toHaveBeenCalledTimes(1);
+            expect(captionsRestartFlag).toBeNull();
+            expect(captionsId).toBeNull();
+          });
+
+          it('captions self-healed by Vonage after a migration are disabled and then restarted for the active streams', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            singletonVideoInstance.disableCaptions.mockClear();
+            singletonVideoInstance.enableCaptions.mockClear();
+
+            const selfHealedResponse = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                realSelfHealedAfterMigrationPayload({
+                  sessionId: validSessionId,
+                  captionsId: 'captions-id-active',
+                })
+              );
+
+            expect(selfHealedResponse.statusCode).toEqual(200);
+            expect(singletonVideoInstance.disableCaptions).toHaveBeenCalledWith(
+              'captions-id-active'
+            );
+            expect(singletonVideoInstance.enableCaptions).not.toHaveBeenCalled();
+
+            const restartResponse = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                realSessionLevelStoppedPayload({
+                  sessionId: validSessionId,
+                  captionsId: 'captions-id-active',
+                })
+              );
+
+            expect(restartResponse.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).toHaveBeenCalledTimes(1);
+          });
+
+          it('the same stopped webhook sent twice only restarts captions once', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const payload = createCaptionsHookPayload({
+              event: 'sessionStatus',
+              status: 'stopped',
+              captionsId: 'captions-id-active',
+            });
+
+            await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(payload);
+            const secondResponse = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(payload);
+
+            expect(secondResponse.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).toHaveBeenCalledTimes(1);
+          });
+
+          it('a stopped webhook without a flag does NOT restart captions', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                createCaptionsHookPayload({
+                  event: 'sessionStatus',
+                  status: 'stopped',
+                  captionsId: 'captions-id-active',
+                })
+              );
+
+            expect(response.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).not.toHaveBeenCalled();
+          });
+
+          it('a stopped webhook with a captionsId different from the flag does NOT restart captions', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+            await sessionService.setCaptionsRestartFlag({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                createCaptionsHookPayload({
+                  event: 'sessionStatus',
+                  status: 'stopped',
+                  captionsId: 'captions-id-unrelated',
+                })
+              );
+
+            const captionsRestartFlagAfter = await sessionService.getCaptionsRestartFlag({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(singletonVideoInstance.enableCaptions).not.toHaveBeenCalled();
+            expect(captionsRestartFlagAfter).toEqual('captions-id-active');
+          });
+
+          it('a stopped webhook with a captionsId different from the stored one leaves the stored id untouched', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-stored',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                createCaptionsHookPayload({
+                  event: 'sessionStatus',
+                  status: 'stopped',
+                  captionsId: 'captions-id-unrelated',
+                })
+              );
+
+            const captionsIdAfter = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsIdAfter).toEqual('captions-id-stored');
+          });
+
+          it('a per-stream stopped webhook carrying the job captionsId does NOT clear the stored captionsId', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                realPerStreamStoppedPayload({
+                  sessionId: validSessionId,
+                  captionsId: 'captions-id-active',
+                  streamId: 'stream-id-1',
+                })
+              );
+
+            const captionsIdAfter = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsIdAfter).toEqual('captions-id-active');
+          });
+
+          it('a per-stream failure while the session is still transcribing is a no-op', async () => {
+            await sessionService.setCaptionsId({
+              sessionId: validSessionId,
+              captionsId: 'captions-id-active',
+            });
+
+            const response = await request(server)
+              .post('/v2/hooks/captions')
+              .set('Content-Type', 'application/json')
+              .send(
+                realPerStreamFailedWhileTranscribingPayload({
+                  sessionId: validSessionId,
+                  captionsId: 'captions-id-active',
+                  streamId: 'stream-id-1',
+                })
+              );
+
+            const captionsIdAfter = await sessionService.getCaptionsId({
+              sessionId: validSessionId,
+            });
+
+            expect(response.statusCode).toEqual(200);
+            expect(captionsIdAfter).toEqual('captions-id-active');
+          });
+        });
       });
     });
   }
@@ -482,6 +812,123 @@ function getMockedVideoInstances(): MockedVideoInstance[] {
   return VideoMock.mock.results
     .filter((result) => result.type === 'return')
     .map((result) => result.value);
+}
+
+/**
+ * Payload shape captured from a real Vonage session-level "stopped" captions webhook during
+ * manual server rotation testing (ngrok), with only sessionId/captionsId parameterized.
+ */
+function realSessionLevelStoppedPayload({
+  sessionId,
+  captionsId,
+}: {
+  sessionId: string;
+  captionsId: string;
+}) {
+  return {
+    captionsId,
+    reason: 'Session migration in progress.',
+    sessionId,
+    event: 'sessionStatus',
+    status: 'stopped',
+    provider: 'aws-transcribe',
+    languageCode: 'en-US',
+    targetLanguageCode: 'en-US',
+    projectId: '21cac582-688a-406e-8ab6-91bcbe6a0491',
+    createdAt: 1797371306,
+    updatedAt: 1797371420,
+    group: 'captions',
+  };
+}
+
+/**
+ * Payload shape captured from a real Vonage session-level "started" captions webhook, sent when
+ * Vonage restarts the captions job itself after a server rotation, keeping the same captionsId.
+ */
+function realSelfHealedAfterMigrationPayload({
+  sessionId,
+  captionsId,
+}: {
+  sessionId: string;
+  captionsId: string;
+}) {
+  return {
+    captionsId,
+    reason: 'Session restarted due to session migration',
+    sessionId,
+    event: 'sessionStatus',
+    status: 'started',
+    provider: 'aws-transcribe',
+    languageCode: 'en-US',
+    targetLanguageCode: 'en-US',
+    projectId: '21cac582-688a-406e-8ab6-91bcbe6a0491',
+    createdAt: 1797371306,
+    updatedAt: 1797371420,
+    group: 'captions',
+  };
+}
+
+/**
+ * Payload shape captured from a real Vonage per-stream "stopped" captions webhook during manual
+ * testing, sent when a single participant's stream stops while the captions job otherwise
+ * keeps running for the rest of the session.
+ */
+function realPerStreamStoppedPayload({
+  sessionId,
+  captionsId,
+  streamId,
+}: {
+  sessionId: string;
+  captionsId: string;
+  streamId: string;
+}) {
+  return {
+    captionsId,
+    reason: 'Stopped captioning stream.',
+    sessionId,
+    languageCode: 'en-US',
+    duration: 114,
+    createdAt: 1797371306,
+    provider: 'aws-transcribe',
+    stream: { streamId, streamStatus: 'stopped' },
+    event: 'streamStatus',
+    projectId: '21cac582-688a-406e-8ab6-91bcbe6a0491',
+    targetLanguageCode: 'en-US',
+    status: 'stopped',
+    updatedAt: 1797371420,
+    group: 'captions',
+  };
+}
+
+/**
+ * Payload shape captured from a real Vonage webhook sent when a single stream fails to be
+ * captioned while the session's top-level status is still "transcribing" for the other streams.
+ */
+function realPerStreamFailedWhileTranscribingPayload({
+  sessionId,
+  captionsId,
+  streamId,
+}: {
+  sessionId: string;
+  captionsId: string;
+  streamId: string;
+}) {
+  return {
+    captionsId,
+    reason: 'failed to caption the audio stream',
+    sessionId,
+    languageCode: 'en-US',
+    duration: 182,
+    createdAt: 1797437085,
+    provider: 'aws-transcribe',
+    stream: { streamId, streamStatus: 'failed' },
+    event: 'streamStatus',
+    projectId: '21cac582-688a-406e-8ab6-91bcbe6a0491',
+    targetLanguageCode: 'en-US',
+    status: 'transcribing',
+    updatedAt: 1797437268,
+    group: 'captions',
+  };
 }
 
 function createCaptionsHookPayload(overrides: Partial<Record<string, unknown>> = {}) {
