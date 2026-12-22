@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render as renderBase, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render as renderBase, screen, within } from '@testing-library/react';
+import type { SubscriberWrapper } from '../../../types/session';
 import { ReactElement } from 'react';
 import Chat from './Chat';
 import type { ChatMessageType, ChatMessageId } from '@app-types/chat';
@@ -59,6 +60,39 @@ describe('Chat', () => {
       '11:40 AM'
     );
     expect(chatMessages[0].textContent).toMatch('Hello all');
+  });
+
+  it('addresses the next message to the sender when replying to a private message', () => {
+    expect.assertions(3);
+    const privateMessage: ChatMessageType = {
+      id: 'message-private' as ChatMessageId,
+      participantName: 'Alex',
+      timestamp: 1726587657728,
+      message: 'Psst',
+      privacy: { kind: 'received', senderConnectionId: 'c1' },
+    };
+    render(<Chat handleClose={() => {}} isOpen />, {
+      sessionContext: {
+        __interceptor: (context: SessionContextType) => {
+          if (context) {
+            context.messages = [privateMessage];
+            context.subscriberWrappers = [
+              {
+                isScreenshare: false,
+                subscriber: { stream: { name: 'Alex', connection: { connectionId: 'c1' } } },
+              } as unknown as SubscriberWrapper,
+            ];
+          }
+        },
+      },
+    });
+
+    expect(screen.getByPlaceholderText('Send a message')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+
+    expect(screen.getByPlaceholderText('Private message to Alex')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('renders messages that share a timestamp without duplicate React keys', () => {

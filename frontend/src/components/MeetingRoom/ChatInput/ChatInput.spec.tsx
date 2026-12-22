@@ -4,6 +4,7 @@ import { ReactElement } from 'react';
 import { makeTestProvider, providers, type ProviderOptions } from '@test/providers';
 import ChatInput from './ChatInput';
 import type { ChatMessageType, ChatMessageId } from '@app-types/chat';
+import type { SubscriberWrapper } from '@app-types/session';
 
 const testMessages: ChatMessageType[] = [
   {
@@ -27,7 +28,7 @@ describe('ChatInput', () => {
   });
 
   it('renders the chat input field', () => {
-    render(<ChatInput />, {
+    render(<ChatInput selectedRecipient={null} />, {
       sessionContext: {
         __interceptor: (context) => {
           if (context) {
@@ -41,7 +42,7 @@ describe('ChatInput', () => {
   });
 
   it('does not send a message when composing', () => {
-    render(<ChatInput />, {
+    render(<ChatInput selectedRecipient={null} />, {
       sessionContext: {
         __interceptor: (context) => {
           if (context) {
@@ -62,7 +63,7 @@ describe('ChatInput', () => {
   });
 
   it('sends a message on Enter when not composing', () => {
-    render(<ChatInput />, {
+    render(<ChatInput selectedRecipient={null} />, {
       sessionContext: {
         __interceptor: (context) => {
           if (context) {
@@ -76,11 +77,11 @@ describe('ChatInput', () => {
     fireEvent.change(input, { target: { value: testMessages[0].message } });
     fireEvent.keyDown(input, { key: 'Enter', shiftKey: false });
 
-    expect(sendChatMessageMock).toHaveBeenCalledWith(testMessages[0].message);
+    expect(sendChatMessageMock).toHaveBeenCalledWith(testMessages[0].message, undefined);
   });
 
   it('does not send a message on Enter if Shift is pressed', () => {
-    render(<ChatInput />, {
+    render(<ChatInput selectedRecipient={null} />, {
       sessionContext: {
         __interceptor: (context) => {
           if (context) {
@@ -98,7 +99,7 @@ describe('ChatInput', () => {
   });
 
   it('trims whitespace before sending a message', () => {
-    render(<ChatInput />, {
+    render(<ChatInput selectedRecipient={null} />, {
       sessionContext: {
         __interceptor: (context) => {
           if (context) {
@@ -112,11 +113,11 @@ describe('ChatInput', () => {
     fireEvent.change(input, { target: { value: `   ${testMessages[0].message}   ` } });
     fireEvent.keyDown(input, { key: 'Enter', shiftKey: false });
 
-    expect(sendChatMessageMock).toHaveBeenCalledWith(`${testMessages[0].message}`);
+    expect(sendChatMessageMock).toHaveBeenCalledWith(`${testMessages[0].message}`, undefined);
   });
 
   it('does not send an empty message', () => {
-    render(<ChatInput />, {
+    render(<ChatInput selectedRecipient={null} />, {
       sessionContext: {
         __interceptor: (context) => {
           if (context) {
@@ -134,7 +135,7 @@ describe('ChatInput', () => {
   });
 
   it('clears the input once the message is sent successfully', async () => {
-    render(<ChatInput />, {
+    render(<ChatInput selectedRecipient={null} />, {
       sessionContext: {
         __interceptor: (context) => {
           if (context) {
@@ -151,10 +152,42 @@ describe('ChatInput', () => {
     await waitFor(() => expect(input.value).toBe(''));
   });
 
+  it('sends to the chosen person alone', async () => {
+    expect.assertions(1);
+    render(<ChatInput selectedRecipient={{ connectionId: 'c1', name: 'Alex' }} />, {
+      sessionContext: withParticipant({ connectionId: 'c1', name: 'Alex' }),
+    });
+    const input = screen.getByPlaceholderText('Private message to Alex');
+
+    fireEvent.change(input, { target: { value: 'Psst' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+
+    await waitFor(() =>
+      expect(sendChatMessageMock).toHaveBeenCalledWith('Psst', {
+        connectionId: 'c1',
+        name: 'Alex',
+        connection: { connectionId: 'c1' },
+      })
+    );
+  });
+
+  it('keeps the text and sends nothing when the chosen person has left', () => {
+    render(<ChatInput selectedRecipient={{ connectionId: 'c1', name: 'Alex' }} />, {
+      sessionContext: withParticipant({ connectionId: 'c2', name: 'Sam' }),
+    });
+    const input = screen.getByPlaceholderText<HTMLInputElement>('Private message to Alex');
+
+    fireEvent.change(input, { target: { value: 'Psst' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+
+    expect(sendChatMessageMock).not.toHaveBeenCalled();
+    expect(input.value).toBe('Psst');
+  });
+
   it('keeps the typed text when the message fails to send', async () => {
     expect.assertions(1);
     sendChatMessageMock.mockRejectedValueOnce(new Error('signal failed'));
-    render(<ChatInput />, {
+    render(<ChatInput selectedRecipient={null} />, {
       sessionContext: {
         __interceptor: (context) => {
           if (context) {
@@ -176,6 +209,28 @@ describe('ChatInput', () => {
     expect(input.value).toBe(testMessages[0].message);
   });
 });
+
+function withParticipant({
+  connectionId,
+  name,
+}: {
+  connectionId: string;
+  name: string;
+}): ProviderOptions['SessionContext'] {
+  return {
+    __interceptor: (context) => {
+      if (context) {
+        context.sendChatMessage = sendChatMessageMock;
+        context.subscriberWrappers = [
+          {
+            isScreenshare: false,
+            subscriber: { stream: { name, connection: { connectionId } } },
+          } as unknown as SubscriberWrapper,
+        ];
+      }
+    },
+  };
+}
 
 type RenderOptions = {
   userContext?: ProviderOptions['UserContext'];

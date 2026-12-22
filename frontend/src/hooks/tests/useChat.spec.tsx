@@ -1,5 +1,6 @@
 import { act, renderHook as renderHookBase } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Connection } from '@vonage/client-sdk-video';
 import useChat from '../useChat';
 import { notifications$ } from '@core/stores';
 import { makeTestProvider, ProviderOptions, providers } from '@test/providers';
@@ -101,6 +102,100 @@ describe('useChat', () => {
       data: '{"participantName":"Local User","text":"Hello there!"}',
       retryAfterReconnect: true,
     });
+  });
+
+  it('sends a private message only to the chosen connection and keeps a copy for the sender', async () => {
+    expect.assertions(3);
+    const { result } = renderHook(() => useChat({ signal: mockSignal }), {
+      userContext: { value: { defaultSettings: { name: 'Local User' } } },
+    });
+    const connection = { connectionId: 'connection-alex' } as Connection;
+
+    await act(async () => {
+      await result.current.sendChatMessage('Just for you', {
+        connectionId: 'connection-alex',
+        name: 'Alex',
+        connection,
+      });
+    });
+
+    expect(mockSignal).toHaveBeenCalledWith({
+      type: 'chat',
+      data: '{"participantName":"Local User","text":"Just for you","isPrivate":true}',
+      to: connection,
+      retryAfterReconnect: true,
+    });
+    expect(result.current.messages).toHaveLength(1);
+    expect(result.current.messages[0]).toMatchObject({
+      participantName: 'Local User',
+      message: 'Just for you',
+      privacy: { kind: 'sent', recipientName: 'Alex' },
+    });
+  });
+
+  it('does not add a copy of a message to everyone, as it comes back as a signal', async () => {
+    expect.assertions(1);
+    const { result } = renderHook(() => useChat({ signal: mockSignal }));
+
+    await act(async () => {
+      await result.current.sendChatMessage('Hello everyone');
+    });
+
+    expect(result.current.messages).toHaveLength(0);
+  });
+
+  it('does not keep a copy of a private message that failed to send', async () => {
+    expect.assertions(1);
+    mockSignal.mockRejectedValueOnce(new Error('signal failed'));
+    const { result } = renderHook(() => useChat({ signal: mockSignal }));
+
+    await act(async () => {
+      await result.current
+        .sendChatMessage('Just for you', {
+          connectionId: 'connection-alex',
+          name: 'Alex',
+          connection: { connectionId: 'connection-alex' } as Connection,
+        })
+        .catch(() => {});
+    });
+
+    expect(result.current.messages).toHaveLength(0);
+  });
+
+  it('marks a received private message with the connection to answer it on', () => {
+    const { result } = renderHook(() => useChat({ signal: mockSignal }));
+
+    act(() => {
+      result.current.onChatMessage(
+        '{"participantName":"Alex","text":"Psst","isPrivate":true}',
+        'connection-alex'
+      );
+    });
+
+    expect(result.current.messages[0]).toMatchObject({
+      participantName: 'Alex',
+      message: 'Psst',
+      privacy: { kind: 'received', senderConnectionId: 'connection-alex' },
+    });
+  });
+
+  it('shows a message as public when it is not marked private or has no sender to answer', () => {
+    const { result } = renderHook(() => useChat({ signal: mockSignal }));
+
+    act(() => {
+      result.current.onChatMessage('{"participantName":"Alex","text":"Hi all"}', 'connection-alex');
+      result.current.onChatMessage('{"participantName":"Sam","text":"Hi","isPrivate":true}');
+      result.current.onChatMessage(
+        '{"participantName":"Kim","text":"Hi","isPrivate":"yes"}',
+        'connection-kim'
+      );
+    });
+
+    expect(result.current.messages.map(({ privacy }) => privacy)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ]);
   });
 
   it('sendChatMessage should do nothing when signal is unavailable', () => {
