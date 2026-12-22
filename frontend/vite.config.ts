@@ -8,49 +8,9 @@ import checker from 'vite-plugin-checker';
 import tailwindcss from '@tailwindcss/vite';
 import * as path from 'node:path';
 import fs from 'node:fs';
+import appEnvKeys from './appEnvKeys';
 
 const VITEST_WEB_SOCKET_PORT = 51205;
-
-// Explicitly list every key the Env class reads.
-// In test mode we skip all custom vars so the Env class defaults apply
-const appEnvKeys = [
-  'I18N_FALLBACK_LANGUAGE',
-  'I18N_SUPPORTED_LANGUAGES',
-  'ENABLE_REPORT_ISSUE',
-  'ALLOW_BACKGROUND_EFFECTS',
-  'ALLOW_CAMERA_CONTROL',
-  'ALLOW_VIDEO_ON_JOIN',
-  'ALLOW_ADVANCED_NOISE_SUPPRESSION',
-  'ALLOW_AUDIO_ON_JOIN',
-  'ALLOW_MICROPHONE_CONTROL',
-  'MEETING_ROOM_ALLOW_ADVANCED_SETTINGS',
-  'WAITING_ROOM_ALLOW_ADVANCED_SETTINGS',
-  'WAITING_ROOM_ALLOW_DEVICE_SELECTION',
-  'ALLOW_ARCHIVING',
-  'ALLOW_POST_CALL_TRANSCRIPTION',
-  'ALLOW_CAPTIONS',
-  'ALLOW_CAPTION_TRANSLATION',
-  'ALLOW_CHAT',
-  'MEETING_ROOM_ALLOW_DEVICE_SELECTION',
-  'ALLOW_EMOJIS',
-  'ALLOW_MINI_MODE',
-  'ALLOW_SCREEN_SHARE',
-  'SHOW_PARTICIPANT_LIST',
-  'BYPASS_WAITING_ROOM',
-  'DEFAULT_RESOLUTION',
-  'DEFAULT_LAYOUT_MODE',
-  'PUBLISHER_MAX_RESOLUTION',
-  'NOTIFICATION_DURATION_MS',
-  'MIN_CUSTOM_VIDEO_BITRATE_BPS',
-  'MAX_CUSTOM_VIDEO_BITRATE_BPS',
-  'SUPPORTED_FRAME_RATES',
-  'ARCHIVES_REFRESH_INTERVAL_MS',
-  'API_URL',
-  'TUNNEL_DOMAIN',
-  'SHOW_VIDEO_STATS',
-  'VONAGE_VIDEO_HOST',
-  'AUTH_ENABLED',
-] as const;
 
 const vitestConfig: VitestUserConfigInterface = defineVitestConfig({
   test: {
@@ -167,6 +127,7 @@ export default defineConfig(({ mode }) => {
 
   const appEnvObject = {
     MODE: mode,
+    // In test mode we skip all custom vars so the Env class defaults apply
     ...(isTest ? {} : Object.fromEntries(appEnvKeys.map((key) => [key, fileEnv[key] ?? env[key]]))),
   };
 

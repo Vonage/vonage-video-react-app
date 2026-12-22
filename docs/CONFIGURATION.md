@@ -16,8 +16,11 @@ Frontend settings (chat, captions, recording, …) live in `app-config.json`, an
 | Change colours and fonts | Edit `theme.json`, run `pnpm sync:theme-tokens`, restart `pnpm dev` ([UI Customization](#ui-customization)) |
 | Change credentials, allowed origins or sign-in | Edit `backend/.env` and restart the backend ([Backend](#backend-backendenv)) |
 | Check my `app-config.json` and `theme.json` | `pnpm validate:config`, against the schemas in `specs/` that iOS and Android share |
+| Check that `env.sh` and `appEnvKeys` are up to date | `pnpm sync:env --check`; it writes nothing and CI runs it on every config change |
 
 After `pnpm sync:env`, `git diff env.sh` should show only your change. Never edit `env.sh` by hand; the next sync overwrites it.
+
+`pnpm sync:env --check` fails when `env.sh` differs from what `pnpm sync:env` would write, and when an `x-envVar` in the schema is missing from `appEnvKeys`. It prints the first differing line of `env.sh` and the missing names.
 
 ### My change does nothing
 
@@ -143,7 +146,7 @@ How a setting gets to the app:
 1. **`app-config.json`**, the same shape as on Android and iOS.
 2. **`pnpm sync:env`** writes **`env.sh`**, which also loads **`env.defaults.sh`**.
 3. The frontend reads them **at startup**, with `frontend/.env` on top.
-4. Only names in `appEnvKeys` (`frontend/vite.config.ts`) reach the browser.
+4. Only names in `appEnvKeys` (`frontend/appEnvKeys.ts`) reach the browser.
 5. `frontend/src/env.ts` validates them and fills in defaults; components read `env.ALLOW_CHAT` and so on.
 
 `app-config.json` uses grouped, nested keys instead of flat variable names. For example:

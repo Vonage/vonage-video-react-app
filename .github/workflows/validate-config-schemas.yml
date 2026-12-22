@@ -11,6 +11,10 @@ on:
       - 'theme.example.json'
       - 'prebuilds.json'
       - 'scripts/validateConfig.ts'
+      - 'scripts/generateEnv.ts'
+      - 'env.sh'
+      - 'frontend/appEnvKeys.ts'
+      - 'frontend/vite.config.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/validate-config-schemas.yml'
@@ -22,6 +26,10 @@ on:
       - 'theme.example.json'
       - 'prebuilds.json'
       - 'scripts/validateConfig.ts'
+      - 'scripts/generateEnv.ts'
+      - 'env.sh'
+      - 'frontend/appEnvKeys.ts'
+      - 'frontend/vite.config.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/validate-config-schemas.yml'
@@ -53,3 +61,5 @@ jobs:
         run: pnpm install --ignore-scripts --frozen-lockfile
       - name: Validate app-config.json and theme.json
         run: pnpm validate:config
+      - name: Check env.sh and appEnvKeys
+        run: pnpm sync:env --check
