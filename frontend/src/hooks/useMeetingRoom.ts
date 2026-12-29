@@ -36,6 +36,7 @@ const useMeetingRoom = () => {
     publishingError,
     isVideoEnabled,
     publisherOptions,
+    publishCaptions,
   } = usePublisherContext();
 
   const {
@@ -170,6 +171,7 @@ const useMeetingRoom = () => {
 
   useCaptionsRestartFailedNotice({
     vonageVideoClient,
+    publishCaptions,
     isUserCaptionsEnabled,
     setIsUserCaptionsEnabled,
     setCaptionsErrorResponse,

@@ -12,6 +12,7 @@ vi.mock('react-i18next', () => ({
 describe('useCaptionsRestartFailedNotice', () => {
   const setIsUserCaptionsEnabled = vi.fn();
   const setCaptionsErrorResponse = vi.fn();
+  const publishCaptions = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -24,6 +25,7 @@ describe('useCaptionsRestartFailedNotice', () => {
     renderHook(() =>
       useCaptionsRestartFailedNotice({
         vonageVideoClient: fakeVonageVideoClient as unknown as VonageVideoClient,
+        publishCaptions,
         isUserCaptionsEnabled: true,
         setIsUserCaptionsEnabled,
         setCaptionsErrorResponse,
@@ -41,6 +43,7 @@ describe('useCaptionsRestartFailedNotice', () => {
     expect(setIsUserCaptionsEnabled).toHaveBeenCalledWith(false);
     expect(setCaptionsErrorResponse).toHaveBeenCalledWith('captions.restartFailed');
     expect(subscribeToCaptions).toHaveBeenCalledWith(false);
+    expect(publishCaptions).toHaveBeenCalledWith(false);
   });
 
   it('ignores a restart-failed notice for a user who never turned captions on', () => {
@@ -49,6 +52,7 @@ describe('useCaptionsRestartFailedNotice', () => {
     renderHook(() =>
       useCaptionsRestartFailedNotice({
         vonageVideoClient: fakeVonageVideoClient as unknown as VonageVideoClient,
+        publishCaptions,
         isUserCaptionsEnabled: false,
         setIsUserCaptionsEnabled,
         setCaptionsErrorResponse,
@@ -74,6 +78,7 @@ describe('useCaptionsRestartFailedNotice', () => {
       ({ isUserCaptionsEnabled }) =>
         useCaptionsRestartFailedNotice({
           vonageVideoClient: fakeVonageVideoClient as unknown as VonageVideoClient,
+          publishCaptions,
           isUserCaptionsEnabled,
           setIsUserCaptionsEnabled,
           setCaptionsErrorResponse,

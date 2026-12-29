@@ -1,6 +1,7 @@
 import { act, waitFor, renderHook as renderHookBase } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import EventEmitter from 'events';
+import type { Publisher } from '@vonage/client-sdk-video';
 import useMeetingRoom from '../useMeetingRoom';
 import { makeTestProvider, ProviderOptions, providers } from '@test/providers';
 import { MemoryRouter } from 'react-router-dom';
@@ -236,6 +237,40 @@ describe('useMeetingRoom', () => {
         'Captions were turned off. Turn them on again to continue.'
       );
     });
+  });
+
+  it('stops publishing captions after a failed captions restart, so a later restart does not publish them again', () => {
+    const publishCaptions = vi.fn().mockResolvedValue(undefined);
+    const fakePublisher = Object.assign(new EventEmitter(), { publishCaptions });
+    const fakeVonageVideoClient = Object.assign(new EventEmitter(), {
+      subscribeToCaptions: vi.fn(),
+    });
+
+    const { result, publisherContext } = renderHook(() => useMeetingRoom(), {
+      publisherContext: { initialValue: { publisher: fakePublisher as unknown as Publisher } },
+      sessionContext: {
+        __interceptor: (ctx) => {
+          if (ctx) ctx.vonageVideoClient = fakeVonageVideoClient as unknown as VonageVideoClient;
+        },
+      },
+    });
+
+    act(() => {
+      publisherContext.current.publishCaptions(true);
+      result.current.captionsState.setIsUserCaptionsEnabled(true);
+    });
+    act(() => {
+      fakeVonageVideoClient.emit('signal:captions', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restartFailed' }),
+        from: null,
+      });
+    });
+    act(() => {
+      fakeVonageVideoClient.emit('captionsRestarted');
+    });
+
+    expect(publishCaptions.mock.calls).toEqual([[true], [false]]);
   });
 
   it('ignores a failed captions restart for a user who never turned captions on', () => {
