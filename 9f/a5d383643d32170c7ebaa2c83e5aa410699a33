@@ -1,0 +1,35 @@
+frontend/src/Context/PublisherProvider/usePublisher/usePublisher.tsx
+  s_afd5cc9334aa5d::t_b7db0e0bb60679 134,141
+  h_2499cc15b3806e 1,452-453,461-476
+docs/SESSION_MIGRATION.md
+  h_2499cc15b3806e 87
+frontend/src/utils/VonageVideoClient/vonageVideoClient.spec.ts
+  s_afd5cc9334aa5d::t_45205e029d1a4e 615,618,623,634-637
+frontend/src/Context/PublisherProvider/usePublisher/usePublisher.spec.tsx
+  s_afd5cc9334aa5d::t_cc82528703740b 608-633
+  h_2499cc15b3806e 18
+frontend/src/utils/VonageVideoClient/vonageVideoClient.ts
+  s_afd5cc9334aa5d::t_a35929e30de26c 48
+  s_afd5cc9334aa5d::t_f6c3afc0af8b13 669
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9fa5d383643d32170c7ebaa2c83e5aa410699a33",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_afd5cc9334aa5d": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_115cc8b4-d6d5-4b27-98ee-84120ca2a564",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
