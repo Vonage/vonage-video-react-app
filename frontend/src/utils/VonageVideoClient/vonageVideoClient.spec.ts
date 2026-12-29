@@ -242,6 +242,61 @@ describe('VonageVideoClient', () => {
       expect(nullSubscriber.listenerCount('destroyed')).toBe(0);
       expect(nullSubscriber.listenerCount('audioLevelUpdated')).toBe(0);
     });
+
+    it('applies the captions setting to remote subscribers again when the backend signals captions were restarted', async () => {
+      expect.assertions(1);
+      const subscribeToCaptions = vi.fn().mockResolvedValue(undefined);
+      const remoteSubscriber = Object.assign(new EventEmitter(), {
+        subscribeToCaptions,
+      }) as unknown as TestSubscriber;
+      mockSubscribe.mockReturnValue(remoteSubscriber);
+      await vonageVideoClient?.connect();
+      mockSession.emit('streamCreated', {
+        stream: { streamId: 'remote-stream' } as unknown as Stream,
+      });
+      await vonageVideoClient?.subscribeToCaptions(true);
+      subscribeToCaptions.mockClear();
+
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restarted' }),
+      });
+
+      expect(subscribeToCaptions).toHaveBeenCalledWith(true);
+    });
+
+    it('applies the captions setting to current subscribers and to the ones created later', async () => {
+      expect.assertions(3);
+      const subscribeToCaptions = vi.fn().mockResolvedValue(undefined);
+      const existingSubscriber = Object.assign(new EventEmitter(), {
+        subscribeToCaptions,
+      }) as unknown as TestSubscriber;
+      mockSubscribe.mockReturnValue(existingSubscriber);
+      await vonageVideoClient?.connect();
+
+      mockSession.emit('streamCreated', {
+        stream: { streamId: 'existing-stream' } as unknown as Stream,
+      });
+      await vonageVideoClient?.subscribeToCaptions(true);
+      mockSession.emit('streamCreated', {
+        stream: { streamId: 'new-stream' } as unknown as Stream,
+      });
+
+      expect(mockSubscribe).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({ streamId: 'existing-stream' }),
+        undefined,
+        expect.objectContaining({ subscribeToCaptions: false }),
+        expect.any(Function)
+      );
+      expect(subscribeToCaptions).toHaveBeenCalledWith(true);
+      expect(mockSubscribe).toHaveBeenLastCalledWith(
+        expect.objectContaining({ streamId: 'new-stream' }),
+        undefined,
+        expect.objectContaining({ subscribeToCaptions: true }),
+        expect.any(Function)
+      );
+    });
   });
 
   describe('resubscribeToStreamId', () => {
@@ -579,13 +634,15 @@ describe('VonageVideoClient', () => {
       id: 'publisher-id',
     } as unknown as Publisher;
 
-    it('resubscribes to the local stream when the backend signals captions were restarted', async () => {
+    it('resubscribes to the local stream and then reports the restart when the backend signals captions were restarted', async () => {
       const mockStream = { streamId: 'own-stream' } as unknown as Stream;
       const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+      const onCaptionsRestarted = vi.fn();
 
       await vonageVideoClient?.connect();
       await vonageVideoClient?.publish(streamPublisher);
       mockSubscribePromise.mockClear();
+      vonageVideoClient?.on('captionsRestarted', onCaptionsRestarted);
 
       mockSession.emit('signal', {
         type: 'signal:captions',
@@ -596,6 +653,10 @@ describe('VonageVideoClient', () => {
       expect(mockSubscribePromise).toHaveBeenCalledWith(mockStream, expect.anything(), {
         audioVolume: 0,
       });
+      expect(onCaptionsRestarted).toHaveBeenCalledOnce();
+      expect(mockSubscribePromise.mock.invocationCallOrder[0]).toBeLessThan(
+        onCaptionsRestarted.mock.invocationCallOrder[0]
+      );
     });
 
     it('unsubscribes the existing hidden subscriber before resubscribing, when it has not been destroyed yet', async () => {

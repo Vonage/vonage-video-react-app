@@ -45,6 +45,7 @@ type VonageVideoClientEvents = {
   subscriberDestroyed: [string];
   subscriberAudioLevelUpdated: [SubscriberAudioLevelUpdatedEvent];
   ownCaptionsSubscriberChanged: [Subscriber | null];
+  captionsRestarted: [];
   subscriptionError: [unknown];
   resubscribeFailed: [{ streamId: string; error: unknown }];
 };
@@ -69,6 +70,7 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
   private readonly streams = new Map<string, Stream>();
   private readonly subscribersByStreamId = new Map<string, Set<Subscriber>>();
   private disconnected = false;
+  private isCaptionsEnabled = false;
 
   /**
    * Creates an instance of VonageVideoClient.
@@ -160,6 +162,7 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
         nameDisplayMode: 'on',
       },
       insertDefaultUI: false,
+      subscribeToCaptions: this.isCaptionsEnabled,
     };
     try {
       const subscribe = () =>
@@ -283,6 +286,27 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
     });
 
     await this.subscribeToStream(stream, { isResubscribeAttempt: true });
+  };
+
+  subscribeToCaptions = async (isEnabled: boolean): Promise<void> => {
+    this.isCaptionsEnabled = isEnabled;
+
+    const subscribers = Array.from(this.subscribersByStreamId.values()).flatMap(
+      (subscribersForStream) => Array.from(subscribersForStream)
+    );
+
+    await Promise.all(
+      subscribers.map(async function applyCaptionsSubscription(subscriber) {
+        const { error } = await tryCatch(() => subscriber.subscribeToCaptions(isEnabled));
+
+        if (!error) return;
+
+        frontendLogger.reportError(error, {
+          eventSource: 'vonageVideoClient.subscribeToCaptions.error',
+          streamId: subscriber.stream?.streamId,
+        });
+      })
+    );
   };
 
   /**
@@ -636,13 +660,15 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
       return;
     }
 
+    void this.subscribeToCaptions(this.isCaptionsEnabled);
+
     const stream = this.localPublisher?.stream;
 
     if (this.disconnected || !stream) {
       return;
     }
 
-    void this.subscribeOwnCaptions(stream);
+    void this.subscribeOwnCaptions(stream).then(() => this.emit('captionsRestarted'));
   };
 
   /**

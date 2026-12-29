@@ -7,10 +7,12 @@ import type { CaptionsState } from '../CaptionsButton';
 
 export type CaptionsRestartFailedNoticeArgs = CaptionsState & {
   vonageVideoClient: VonageVideoClient | null;
+  publishCaptions: (isEnabled: boolean) => void;
 };
 
 const useCaptionsRestartFailedNotice = ({
   vonageVideoClient,
+  publishCaptions,
   isUserCaptionsEnabled,
   setIsUserCaptionsEnabled,
   setCaptionsErrorResponse,
@@ -24,6 +26,8 @@ const useCaptionsRestartFailedNotice = ({
 
     if (payload?.event !== 'restartFailed' || !isUserCaptionsEnabled) return;
 
+    publishCaptions(false);
+    void vonageVideoClient?.subscribeToCaptions(false);
     setIsUserCaptionsEnabled(false);
     setCaptionsErrorResponse(t('captions.restartFailed'));
   });

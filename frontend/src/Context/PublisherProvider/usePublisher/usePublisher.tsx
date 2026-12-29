@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, useEffectEvent } from 'react';
 import OT, {
   Publisher,
   Event,
@@ -56,6 +56,7 @@ export type PublisherContextType = {
   stream: Stream | null | undefined;
   toggleAudio: () => void;
   toggleVideo: () => void;
+  publishCaptions: (isEnabled: boolean) => void;
   changeBackground: (backgroundSelected: string) => void;
   unpublish: () => void;
   publisherOptions: PublisherProperties;
@@ -130,12 +131,14 @@ const usePublisher = (initialValue: PublisherContextInitialValue = {}): Publishe
   const isInitializingPublisherRef = useRef<boolean>(false);
   const reconnectingRef = useRef<boolean>(false);
   const consecutivePublishingFailureCountRef = useRef<number>(0);
+  const isPublishingCaptionsRef = useRef<boolean>(false);
 
   const {
     publish: sessionPublish,
     unpublish: sessionUnpublish,
     connected,
     reconnecting,
+    vonageVideoClient,
   } = useSessionContext();
   const [deviceAccess, setDeviceAccess] = useState<DeviceAccessStatus>({
     microphone: undefined,
@@ -445,6 +448,32 @@ const usePublisher = (initialValue: PublisherContextInitialValue = {}): Publishe
     setIsForceMuted(false);
   };
 
+  const publishCaptions = (isEnabled: boolean) => {
+    isPublishingCaptionsRef.current = isEnabled;
+
+    void publisherRef.current?.publishCaptions(isEnabled).catch(function reportPublishCaptionsError(
+      error: unknown
+    ) {
+      frontendLogger.reportError(error, { eventSource: 'usePublisher.publishCaptions.error' });
+    });
+  };
+
+  const republishCaptionsAfterRestart = useEffectEvent(() => {
+    if (!isPublishingCaptionsRef.current) return;
+
+    publishCaptions(true);
+  });
+
+  useEffect(() => {
+    if (!vonageVideoClient) return undefined;
+
+    vonageVideoClient.on('captionsRestarted', republishCaptionsAfterRestart);
+
+    return () => {
+      vonageVideoClient.off('captionsRestarted', republishCaptionsAfterRestart);
+    };
+  }, [vonageVideoClient]);
+
   useEffect(() => {
     const exceptionHandler = (exceptionEvent: ExceptionEvent) => {
       if (exceptionEvent.code === 1500) {
@@ -509,6 +538,7 @@ const usePublisher = (initialValue: PublisherContextInitialValue = {}): Publishe
     stream,
     toggleAudio,
     toggleVideo,
+    publishCaptions,
     changeBackground,
     unpublish,
     publisherOptions,

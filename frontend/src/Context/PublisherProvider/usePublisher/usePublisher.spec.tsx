@@ -15,6 +15,7 @@ import { StrictMode } from 'react';
 import { setupWindowNavigatorMock, makeMediaDeviceInfos } from '@web-test/fixtures';
 import mediaDevices$ from '@core/stores/mediaDevices';
 import frontendLogger from '../../../logger';
+import type VonageVideoClient from '@utils/VonageVideoClient';
 
 vi.mock('@vonage/client-sdk-video');
 
@@ -603,6 +604,32 @@ describe('usePublisher', () => {
 
       expect(destroySpy).toHaveBeenCalled();
     });
+  });
+
+  it('publishes captions again after a session migration only while they are on', () => {
+    const publishCaptionsSpy = vi.fn().mockResolvedValue(undefined);
+    Object.assign(mockPublisher, { publishCaptions: publishCaptionsSpy });
+    mockedInitPublisher.mockReturnValue(mockPublisher);
+    const fakeVonageVideoClient = new EventEmitter();
+    const { result } = renderHook(() => usePublisher(), {
+      sessionContext: {
+        __interceptor: (ctx) => {
+          if (ctx) ctx.vonageVideoClient = fakeVonageVideoClient as unknown as VonageVideoClient;
+        },
+      },
+    });
+
+    act(() => {
+      result.current.initializeLocalPublisher({});
+      result.current.publishCaptions(true);
+    });
+    act(() => {
+      fakeVonageVideoClient.emit('captionsRestarted');
+      result.current.publishCaptions(false);
+      fakeVonageVideoClient.emit('captionsRestarted');
+    });
+
+    expect(publishCaptionsSpy.mock.calls).toEqual([[true], [true], [false]]);
   });
 });
 

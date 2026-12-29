@@ -84,8 +84,9 @@ On the frontend:
 
 - Each client receives its own captions through a hidden, muted subscriber to its own stream. When that subscriber is destroyed, the client drops it and the "You" captions row disappears.
 - On `restarted`, each client that is still publishing subscribes to its own stream again and its own captions come back.
+- Then, if the user has captions on, the web client calls `publishCaptions(true)` again. The Web SDK (2.36.1) recreates the migrated stream with the captions state the publisher had when it first published, so without this call the stream is no longer transcribed.
 - On `restartFailed`, clients that had captions on turn them off and show _Captions error: Captions were turned off. Turn them on again to continue._ Clients with captions off show nothing.
-- Captions from other participants are expected to resume on the new job; no client code handles them.
+- Also on `restarted`, the web client sends the user's captions setting again to every subscriber of another participant's stream. The Web SDK (2.36.1) recreates each migrated subscription with the captions state that participant had when the subscriber was created, so without this a tab stops receiving the captions of anyone who turned captions on after it subscribed to them.
 
 ## Current limitations
 

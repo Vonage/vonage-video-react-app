@@ -61,7 +61,7 @@ const UserProvider = ({ children, value: initialUserState }: UserProviderProps):
       name,
       backgroundFilter,
       noiseSuppression,
-      publishCaptions: true,
+      publishCaptions: false,
       ...initialUserState?.defaultSettings,
     },
     issues: {
