@@ -90,6 +90,7 @@ export type SessionContextType = {
   emojiQueue: EmojiWrapper[];
   publish: (publisher: Publisher) => Promise<void>;
   unpublish: (publisher: Publisher) => void;
+  subscribeToCaptions: (isEnabled: boolean) => void;
   lastStreamUpdate: StreamPropertyChangedEvent | null;
   subscriptionError: Error | null;
 };
@@ -138,6 +139,7 @@ export const SessionContext = createContext<SessionContextType>({
   emojiQueue: [],
   publish: async () => Promise.resolve(),
   unpublish: () => {},
+  subscribeToCaptions: () => {},
   lastStreamUpdate: null,
   subscriptionError: null,
 });
@@ -665,6 +667,10 @@ const SessionProvider = ({
     [vonageVideoClient]
   );
 
+  const subscribeToCaptions = useCallback((isEnabled: boolean) => {
+    void vonageVideoClient.current?.subscribeToCaptions(isEnabled);
+  }, []);
+
   const value = useMemo(
     () => ({
       activeSpeakerId,
@@ -707,6 +713,7 @@ const SessionProvider = ({
       emojiQueue,
       publish,
       unpublish,
+      subscribeToCaptions,
       lastStreamUpdate,
       subscriptionError,
     }),
@@ -751,6 +758,7 @@ const SessionProvider = ({
       emojiQueue,
       publish,
       unpublish,
+      subscribeToCaptions,
       lastStreamUpdate,
       subscriptionError,
     ]

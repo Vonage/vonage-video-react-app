@@ -56,6 +56,7 @@ export type PublisherContextType = {
   stream: Stream | null | undefined;
   toggleAudio: () => void;
   toggleVideo: () => void;
+  publishCaptions: (isEnabled: boolean) => void;
   changeBackground: (backgroundSelected: string) => void;
   unpublish: () => void;
   publisherOptions: PublisherProperties;
@@ -445,6 +446,14 @@ const usePublisher = (initialValue: PublisherContextInitialValue = {}): Publishe
     setIsForceMuted(false);
   };
 
+  const publishCaptions = (isEnabled: boolean) => {
+    void publisherRef.current?.publishCaptions(isEnabled).catch(function reportPublishCaptionsError(
+      error: unknown
+    ) {
+      frontendLogger.reportError(error, { eventSource: 'usePublisher.publishCaptions.error' });
+    });
+  };
+
   useEffect(() => {
     const exceptionHandler = (exceptionEvent: ExceptionEvent) => {
       if (exceptionEvent.code === 1500) {
@@ -509,6 +518,7 @@ const usePublisher = (initialValue: PublisherContextInitialValue = {}): Publishe
     stream,
     toggleAudio,
     toggleVideo,
+    publishCaptions,
     changeBackground,
     unpublish,
     publisherOptions,

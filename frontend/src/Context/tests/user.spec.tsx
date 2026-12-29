@@ -40,7 +40,7 @@ describe('UserContext', () => {
         name: '',
         backgroundFilter: undefined,
         noiseSuppression: false,
-        publishCaptions: true,
+        publishCaptions: false,
       },
       issues: {
         reconnections: 0,

@@ -24,6 +24,7 @@ const useCaptionsRestartFailedNotice = ({
 
     if (payload?.event !== 'restartFailed' || !isUserCaptionsEnabled) return;
 
+    void vonageVideoClient?.subscribeToCaptions(false);
     setIsUserCaptionsEnabled(false);
     setCaptionsErrorResponse(t('captions.restartFailed'));
   });

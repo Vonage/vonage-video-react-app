@@ -242,6 +242,39 @@ describe('VonageVideoClient', () => {
       expect(nullSubscriber.listenerCount('destroyed')).toBe(0);
       expect(nullSubscriber.listenerCount('audioLevelUpdated')).toBe(0);
     });
+
+    it('applies the captions setting to current subscribers and to the ones created later', async () => {
+      expect.assertions(3);
+      const subscribeToCaptions = vi.fn().mockResolvedValue(undefined);
+      const existingSubscriber = Object.assign(new EventEmitter(), {
+        subscribeToCaptions,
+      }) as unknown as TestSubscriber;
+      mockSubscribe.mockReturnValue(existingSubscriber);
+      await vonageVideoClient?.connect();
+
+      mockSession.emit('streamCreated', {
+        stream: { streamId: 'existing-stream' } as unknown as Stream,
+      });
+      await vonageVideoClient?.subscribeToCaptions(true);
+      mockSession.emit('streamCreated', {
+        stream: { streamId: 'new-stream' } as unknown as Stream,
+      });
+
+      expect(mockSubscribe).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({ streamId: 'existing-stream' }),
+        undefined,
+        expect.objectContaining({ subscribeToCaptions: false }),
+        expect.any(Function)
+      );
+      expect(subscribeToCaptions).toHaveBeenCalledWith(true);
+      expect(mockSubscribe).toHaveBeenLastCalledWith(
+        expect.objectContaining({ streamId: 'new-stream' }),
+        undefined,
+        expect.objectContaining({ subscribeToCaptions: true }),
+        expect.any(Function)
+      );
+    });
   });
 
   describe('resubscribeToStreamId', () => {

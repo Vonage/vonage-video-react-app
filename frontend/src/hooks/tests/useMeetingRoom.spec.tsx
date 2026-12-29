@@ -207,7 +207,8 @@ describe('useMeetingRoom', () => {
   });
 
   it('turns off captions and shows an error when the backend reports a failed captions restart', async () => {
-    const fakeVonageVideoClient = new EventEmitter();
+    const subscribeToCaptions = vi.fn();
+    const fakeVonageVideoClient = Object.assign(new EventEmitter(), { subscribeToCaptions });
 
     const { result } = renderHook(() => useMeetingRoom(), {
       sessionContext: {

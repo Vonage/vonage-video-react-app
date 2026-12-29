@@ -4,12 +4,14 @@ import { Subscriber } from '@vonage/client-sdk-video';
 import { ReactElement } from 'react';
 import { SessionContextType } from '@Context/SessionProvider/session';
 import useSessionContext from '@hooks/useSessionContext';
+import usePublisherContext from '@hooks/usePublisherContext';
 import { SubscriberWrapper } from '@app-types/session';
 import { makeTestProvider, providers } from '@test/providers';
 import CaptionsButton, { CaptionsState, testIds } from './CaptionsButton';
 import type { VideoClient } from '@core/services';
 
 vi.mock('@hooks/useSessionContext');
+vi.mock('@hooks/usePublisherContext');
 
 const mockVideoClient: VideoClient = {
   ensureCaptionsEnabled: vi.fn(),
@@ -22,6 +24,8 @@ describe('CaptionsButton', () => {
   const mockHandleCloseMenu = vi.fn();
   const mockSetIsUserCaptionsEnabled = vi.fn();
   const mockSetCaptionsErrorResponse = vi.fn();
+  const mockSubscribeToCaptions = vi.fn();
+  const mockPublishCaptions = vi.fn();
 
   const mockCaptionsState = {
     isUserCaptionsEnabled: false,
@@ -60,8 +64,12 @@ describe('CaptionsButton', () => {
       subscriberWrappers: [createSubscriberWrapper('subscriber-1')],
       sessionKey: mockedSessionKey,
       connected: true,
+      subscribeToCaptions: mockSubscribeToCaptions,
     } as unknown as SessionContextType;
     mockUseSessionContext.mockReturnValue(sessionContext as unknown as SessionContextType);
+    vi.mocked(usePublisherContext).mockReturnValue({
+      publishCaptions: mockPublishCaptions,
+    } as unknown as ReturnType<typeof usePublisherContext>);
   });
 
   it('renders the button correctly', () => {
@@ -83,7 +91,22 @@ describe('CaptionsButton', () => {
       expect(mockVideoClient.ensureCaptionsEnabled).toHaveBeenCalledWith({
         sessionKey: mockedSessionKey,
       });
+      expect(mockPublishCaptions).toHaveBeenCalledWith(true);
+      expect(mockSubscribeToCaptions).toHaveBeenCalledWith(true);
     });
+  });
+  it('stops publishing and receiving captions when the button is pressed while they are on', () => {
+    render(
+      <CaptionsButton
+        handleClick={mockHandleCloseMenu}
+        captionsState={{ ...mockCaptionsState, isUserCaptionsEnabled: true }}
+      />
+    );
+    act(() => screen.getByTestId(testIds.button).click());
+
+    expect(mockPublishCaptions).toHaveBeenCalledWith(false);
+    expect(mockSubscribeToCaptions).toHaveBeenCalledWith(false);
+    expect(mockSetIsUserCaptionsEnabled).toHaveBeenCalledWith(false);
   });
 });
 

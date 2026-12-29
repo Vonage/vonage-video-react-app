@@ -2,6 +2,7 @@ import { Dispatch, ReactElement, SetStateAction } from 'react';
 import { AxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import useSessionContext from '@hooks/useSessionContext';
+import usePublisherContext from '@hooks/usePublisherContext';
 import ToolbarButton from '../ToolbarButton';
 import Tooltip from '@mui/material/Tooltip';
 import VividIcon from '@ui/components/VividIcon';
@@ -40,7 +41,8 @@ const CaptionsButton = ({
 }: CaptionsButtonProps): ReactElement => {
   const videoClient = runtime$.useVideoClient();
   const { t } = useTranslation();
-  const { sessionKey } = useSessionContext();
+  const { sessionKey, subscribeToCaptions } = useSessionContext();
+  const { publishCaptions } = usePublisherContext();
   const { isUserCaptionsEnabled, setIsUserCaptionsEnabled, setCaptionsErrorResponse } =
     captionsState;
   const title = isUserCaptionsEnabled ? t('captions.disable') : t('captions.enable');
@@ -57,11 +59,17 @@ const CaptionsButton = ({
     setIsUserCaptionsEnabled(false);
   };
 
+  const setCaptionsEnabled = (isEnabled: boolean) => {
+    publishCaptions(isEnabled);
+    subscribeToCaptions(isEnabled);
+    setIsUserCaptionsEnabled(isEnabled);
+  };
+
   const handleCaptionsEnable = async () => {
     try {
       await videoClient.ensureCaptionsEnabled({ sessionKey: sessionKey! });
 
-      setIsUserCaptionsEnabled(true);
+      setCaptionsEnabled(true);
     } catch (error) {
       if (error instanceof AxiosError) {
         // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
@@ -72,7 +80,7 @@ const CaptionsButton = ({
 
   const handleCaptionsDisable = () => {
     try {
-      setIsUserCaptionsEnabled(false);
+      setCaptionsEnabled(false);
     } catch (error) {
       if (error instanceof AxiosError) {
         // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
