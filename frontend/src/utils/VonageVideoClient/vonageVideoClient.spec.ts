@@ -612,13 +612,15 @@ describe('VonageVideoClient', () => {
       id: 'publisher-id',
     } as unknown as Publisher;
 
-    it('resubscribes to the local stream when the backend signals captions were restarted', async () => {
+    it('resubscribes to the local stream and then reports the restart when the backend signals captions were restarted', async () => {
       const mockStream = { streamId: 'own-stream' } as unknown as Stream;
       const streamPublisher = { ...mockPublisher, stream: mockStream } as unknown as Publisher;
+      const onCaptionsRestarted = vi.fn();
 
       await vonageVideoClient?.connect();
       await vonageVideoClient?.publish(streamPublisher);
       mockSubscribePromise.mockClear();
+      vonageVideoClient?.on('captionsRestarted', onCaptionsRestarted);
 
       mockSession.emit('signal', {
         type: 'signal:captions',
@@ -629,6 +631,10 @@ describe('VonageVideoClient', () => {
       expect(mockSubscribePromise).toHaveBeenCalledWith(mockStream, expect.anything(), {
         audioVolume: 0,
       });
+      expect(onCaptionsRestarted).toHaveBeenCalledOnce();
+      expect(mockSubscribePromise.mock.invocationCallOrder[0]).toBeLessThan(
+        onCaptionsRestarted.mock.invocationCallOrder[0]
+      );
     });
 
     it('unsubscribes the existing hidden subscriber before resubscribing, when it has not been destroyed yet', async () => {

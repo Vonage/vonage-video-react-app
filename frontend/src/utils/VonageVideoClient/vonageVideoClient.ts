@@ -45,6 +45,7 @@ type VonageVideoClientEvents = {
   subscriberDestroyed: [string];
   subscriberAudioLevelUpdated: [SubscriberAudioLevelUpdatedEvent];
   ownCaptionsSubscriberChanged: [Subscriber | null];
+  captionsRestarted: [];
   subscriptionError: [unknown];
   resubscribeFailed: [{ streamId: string; error: unknown }];
 };
@@ -665,7 +666,7 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
       return;
     }
 
-    void this.subscribeOwnCaptions(stream);
+    void this.subscribeOwnCaptions(stream).then(() => this.emit('captionsRestarted'));
   };
 
   /**
