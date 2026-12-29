@@ -1,0 +1,57 @@
+frontend/src/Context/PublisherProvider/usePublisher/usePublisher.tsx
+  h_2499cc15b3806e 59,449-456,521
+frontend/src/Context/SessionProvider/session.tsx
+  s_afd5cc9334aa5d::t_91e9735e5512da 670-673
+  h_2499cc15b3806e 142,716
+  s_afd5cc9334aa5d::t_7362364b16aeb5 761
+  s_afd5cc9334aa5d::t_162256a84a0710 93
+frontend/src/Context/tests/user.spec.tsx
+  s_afd5cc9334aa5d::t_cbf591b932b64c 43
+frontend/src/utils/VonageVideoClient/vonageVideoClient.spec.ts
+  s_afd5cc9334aa5d::t_2e3ffd702d9ca8 245-277
+frontend/src/utils/VonageVideoClient/vonageVideoClient.ts
+  s_afd5cc9334aa5d::t_1287754733d7eb 293
+  s_afd5cc9334aa5d::t_000c5f8097e2f4 72
+  h_2499cc15b3806e 164
+  s_afd5cc9334aa5d::t_9dea28170ceaa2 290-292,294-310
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsButton.spec.tsx
+  h_2499cc15b3806e 7,14,28,70-72,94,98-110
+  h_2499cc15b3806e 27,67,95
+frontend/src/hooks/tests/useMeetingRoom.spec.tsx
+  h_2499cc15b3806e 210-211
+frontend/src/components/MeetingRoom/CaptionsButton/hooks/useCaptionsRestartFailedNotice.spec.ts
+  h_2499cc15b3806e 43
+  s_afd5cc9334aa5d::t_5efa06effcafb8 21-22
+frontend/src/components/MeetingRoom/CaptionsButton/CaptionsButton.tsx
+  s_afd5cc9334aa5d::t_d7aad01d08ffa9 64
+  s_afd5cc9334aa5d::t_7223cf7bccad0d 62,65-66
+  h_2499cc15b3806e 5,44,72,83
+  s_afd5cc9334aa5d::t_f21c07a42ba1d2 63
+  s_afd5cc9334aa5d::t_7fa9265152f3ff 67
+  h_2499cc15b3806e 45
+frontend/src/components/MeetingRoom/CaptionsButton/hooks/useCaptionsRestartFailedNotice.ts
+  s_afd5cc9334aa5d::t_7c07dfc4a3b340 27
+frontend/src/Context/user.tsx
+  s_afd5cc9334aa5d::t_58089eebf176a0 64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e3e3c084f54b47f6e50d303fe531e1a5060a1965",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_afd5cc9334aa5d": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_115cc8b4-d6d5-4b27-98ee-84120ca2a564",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
