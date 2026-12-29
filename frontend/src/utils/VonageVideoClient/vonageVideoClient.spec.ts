@@ -243,6 +243,28 @@ describe('VonageVideoClient', () => {
       expect(nullSubscriber.listenerCount('audioLevelUpdated')).toBe(0);
     });
 
+    it('applies the captions setting to remote subscribers again when the backend signals captions were restarted', async () => {
+      expect.assertions(1);
+      const subscribeToCaptions = vi.fn().mockResolvedValue(undefined);
+      const remoteSubscriber = Object.assign(new EventEmitter(), {
+        subscribeToCaptions,
+      }) as unknown as TestSubscriber;
+      mockSubscribe.mockReturnValue(remoteSubscriber);
+      await vonageVideoClient?.connect();
+      mockSession.emit('streamCreated', {
+        stream: { streamId: 'remote-stream' } as unknown as Stream,
+      });
+      await vonageVideoClient?.subscribeToCaptions(true);
+      subscribeToCaptions.mockClear();
+
+      mockSession.emit('signal', {
+        type: 'signal:captions',
+        data: JSON.stringify({ event: 'restarted' }),
+      });
+
+      expect(subscribeToCaptions).toHaveBeenCalledWith(true);
+    });
+
     it('applies the captions setting to current subscribers and to the ones created later', async () => {
       expect.assertions(3);
       const subscribeToCaptions = vi.fn().mockResolvedValue(undefined);

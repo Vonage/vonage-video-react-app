@@ -660,6 +660,8 @@ class VonageVideoClient extends EventEmitter<VonageVideoClientEvents> {
       return;
     }
 
+    void this.subscribeToCaptions(this.isCaptionsEnabled);
+
     const stream = this.localPublisher?.stream;
 
     if (this.disconnected || !stream) {
