@@ -1,0 +1,23 @@
+frontend/src/utils/VonageVideoClient/vonageVideoClient.ts
+  s_afd5cc9334aa5d::t_f8aba4e4779d81 663-664
+frontend/src/utils/VonageVideoClient/vonageVideoClient.spec.ts
+  s_afd5cc9334aa5d::t_bfc60650e8d0fb 246-267
+docs/SESSION_MIGRATION.md
+  s_afd5cc9334aa5d::t_d5c82ae6b93217 89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "db95f297b65ecbd89ca947b2290008f5770f82e4",
+  "prompts": {},
+  "sessions": {
+    "s_afd5cc9334aa5d": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_115cc8b4-d6d5-4b27-98ee-84120ca2a564",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
