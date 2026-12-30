@@ -1,0 +1,28 @@
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsAudioTab/AdvancedSettingsAudioTab.tsx
+  h_2499cc15b3806e 54-55,121
+  s_a4ae645d166e6e::t_6ca6c71c74e575 9
+frontend/src/components/AdvancedSettingsDialog/components/AdvancedSettingsAudioTab/AdvancedSettingsAudioTab.spec.tsx
+  h_2499cc15b3806e 94-103
+  s_a4ae645d166e6e::t_74e3bde55533a5 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "99e54f3e57ae27c6cc5f4d07d153ed91a08ecf8c",
+  "prompts": {},
+  "humans": {
+    "h_2499cc15b3806e": {
+      "author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  },
+  "sessions": {
+    "s_a4ae645d166e6e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_ef6620fa-cf72-4430-9449-2064d5a326a0",
+        "model": "auto"
+      },
+      "human_author": "jorgesanmartin-vng <jorge.sanmartin@vonage.com>"
+    }
+  }
+}
