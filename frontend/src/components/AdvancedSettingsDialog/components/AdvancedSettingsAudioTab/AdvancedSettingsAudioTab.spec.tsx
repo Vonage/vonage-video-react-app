@@ -8,6 +8,7 @@ import { hasMediaProcessorSupport, type Publisher } from '@vonage/client-sdk-vid
 import { makeTestProvider, providers, type ProviderOptions } from '@test/providers';
 import { makeMediaDeviceInfos, setupWindowNavigatorMock } from '@web-test/fixtures';
 import advancedSettings$ from '@Context/AdvancedSettings';
+import { env } from '../../../../env';
 import AdvancedSettingsAudioTab from './AdvancedSettingsAudioTab';
 
 vi.mock('@vonage/client-sdk-video');
@@ -82,6 +83,16 @@ describe('AdvancedSettingsAudioTab', () => {
 
   it('hides advanced noise suppression when the media processor is not supported', () => {
     vi.mocked(hasMediaProcessorSupport).mockReturnValue(false);
+
+    render(<AdvancedSettingsAudioTab />);
+
+    expect(
+      screen.queryByRole('checkbox', { name: /advanced noise suppression/i })
+    ).not.toBeInTheDocument();
+  });
+
+  it('hides advanced noise suppression when allowAdvancedNoiseSuppression is false', () => {
+    env.partialUpdate({ ALLOW_ADVANCED_NOISE_SUPPRESSION: false });
 
     render(<AdvancedSettingsAudioTab />);
 

@@ -6,6 +6,7 @@ import advancedSettings$ from '@Context/AdvancedSettings';
 import useAdvancesSettingsHandlers from '@Context/AdvancedSettings/useAdvancesSettingsHandlers';
 import { SelectField, Field } from '@ui/components';
 import { ADVANCED_SETTINGS_AUDIO_BITRATE_MODE } from '../../schemas';
+import { env } from '../../../../env';
 
 const {
   setAudioBitrateMode,
@@ -50,6 +51,8 @@ const AdvancedSettingsAudioTab = (): ReactElement => {
     ({ autoGainControlEnabled }) => autoGainControlEnabled
   );
   const isAdvancedNoiseSuppressionSupported = hasMediaProcessorSupport('audio');
+  const shouldShowAdvancedNoiseSuppression =
+    isAdvancedNoiseSuppressionSupported && env.ALLOW_ADVANCED_NOISE_SUPPRESSION;
 
   const audioBitrateOptions = [
     {
@@ -115,7 +118,7 @@ const AdvancedSettingsAudioTab = (): ReactElement => {
         )}
       </div>
 
-      {isAdvancedNoiseSuppressionSupported && (
+      {shouldShowAdvancedNoiseSuppression && (
         <Field>
           <Field.Label htmlFor="advanced-settings-audio-advanced-noise-suppression">
             {t('advancedSettings.audio.advancedNoiseSuppression.label')}
